@@ -26,3 +26,6 @@
 
 - RC4 ABOMINATION — diez perfiles de guardianes, dos módulos destructibles por encuentro y hasta cuatro fases. Pendiente aceptación humana.
 - RC5 UNKNOWN — secretos y exploración.
+
+- RC5 UNKNOWN — señales, artefactos, tres frecuencias ocultas, miméticos y encuentros procedurales. Pendiente aceptación humana.
+- RC6 ROGUELITE — expediciones y artefactos equipables.

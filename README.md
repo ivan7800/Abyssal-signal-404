@@ -1,5 +1,5 @@
 # SPECTRAL ENGINE 404 + ABYSSAL SIGNAL 404
-## v1.0.0-rc.4 — ARSENAL (BEYOND THE VOID)
+## v1.0.0-rc.5 — ARSENAL (BEYOND THE VOID)
 
 No es una certificación GOLD. La publicación está bloqueada por defecto hasta confirmar derechos de redistribución. Consulta `docs/RELEASE.md`.
 
@@ -56,3 +56,6 @@ Selecciona TACTICAL: doce contratos disponibles desde el inicio. Los objetivos d
 
 ### RC4 ABOMINATION — guardianes de DESCENT
 Los diez encuentros de DESCENT tienen perfiles propios: siete nuevas anatomías procedurales y tres reinterpretaciones de los guardianes originales. Cada uno cuenta con dos módulos laterales de HP independiente (cian), realmente alcanzables mediante proyectiles. Destruirlos concede puntos y retrasa la siguiente cadencia de ataque, pero es opcional: el núcleo sigue siendo el objetivo de victoria. Las fases (2–4) tienen umbrales de vida y protección transitoria; los disparos potentes no pueden saltarlas. Las franjas anunciadas determinan daño y, en ataques concretos, ralentización, impulso lateral o pérdida de cordura. Diez señales sonoras sintetizadas. Se conserva TRANSMISSION y el editor de tres perfiles. No se añaden tipos de enemigos menores ni botín exclusivo en esta revisión.
+
+### RC5 UNKNOWN — archivo y frecuencias secretas
+DESCENT incluye diez señales y diez artefactos opcionales. Sigue los indicadores direccionales; cruza el hallazgo en la posición lateral indicada y con la altura adecuada. Tres artefactos exigen cordura ≤65%. Las señales rojas son miméticos: evítalos; el contacto consume cordura y puede dañar la nave. Los hallazgos solo se archivan tras una victoria. El archivo muestra diez registros, diez artefactos y tres frecuencias: Nereida (2 señales), Palimpsesto (5 señales y 2 artefactos), Cero (8 señales y 5 artefactos). UNKNOWN permite seleccionar estas rutas desbloqueadas y combatir guardianes existentes, sin avanzar DESCENT ni conceder fragmentos del hangar. Las apariciones de naves, observadores y señales de socorro se eligen con una semilla fija por ruta; son decorativas y desactivables con las anomalías visuales. Los hallazgos y los miméticos siguen visibles como objetos de juego. El archivo se guarda localmente y en las copias JSON. No se añade exploración libre ni un sistema de equipamiento de artefactos todavía.
