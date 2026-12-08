@@ -94,3 +94,18 @@ export function cinemaSpeak(message,speech,Utterance,volume){
  if(!who||!voice||typeof Utterance!=='function'||!Number.isFinite(volume)||volume<=0)return false;
  try{const u=new Utterance(who.text.slice(0,600));u.voice=voice;u.lang=voice.lang;u.pitch=who.pitch;u.rate=who.rate;u.volume=Math.min(1,volume);speech.cancel();speech.speak(u);return true;}catch{return false;}
 }
+
+// RC17: projected geometry for the hangar, independent of the live renderer.
+export function commandShipMesh(id,angle=0){
+ const q=cinemaShip(id),a=Number.isFinite(angle)?angle:0;
+ const pts=[[0,.22,q.nose],[0,q.canopy,-.35],[-q.span,.04,q.sweep],[q.span,.04,q.sweep],[0,.2,q.tail],[-.48,-.16,-.65],[.48,-.16,-.65]];
+ const proj=([x,y,z])=>{const u=x*Math.cos(a)+z*Math.sin(a),v=z*Math.cos(a)-x*Math.sin(a);return [150+u*43,85-y*45-v*22,v];};
+ const p=pts.map(proj),faces=[[0,1,2],[0,3,1],[2,1,4],[1,3,4],[0,2,5],[0,6,3],[2,4,5],[3,6,4],[5,4,6],[0,5,6]];
+ return faces.map((f,i)=>({points:f.map(j=>p[j].slice(0,2)),depth:f.reduce((s,j)=>s+p[j][2],0)/3,color:q.color.map(c=>Math.round(255*Math.min(1,c*(.66+(i%4)*.22))))})).sort((a,b)=>a.depth-b.depth);
+}
+export function commandMapState(cleared,dimension){
+ const n=Number.isInteger(cleared)?Math.max(0,Math.min(30,cleared)):0;
+ if(!Number.isInteger(dimension)||dimension<0||dimension>9)return null;
+ const completed=Math.max(0,Math.min(3,n-dimension*3));
+ return {completed,locked:dimension*3>n,target:dimension*3+Math.min(2,completed)};
+}

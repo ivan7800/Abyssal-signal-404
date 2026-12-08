@@ -55,3 +55,5 @@
 - RC15 CINEMATIC EXPERIENCE — prólogo, personajes, radio, expedientes y ocho epílogos. Síntesis local optativa; doblaje grabado y aceptación audiovisual pendientes.
 
 - RC16 SPECTRAL AUDIO — capas por dimensión, motor, estéreo y mezclas; escucha física pendiente.
+
+- RC17 COMMAND CENTER — mapa, visores, temas, controles y navegación por cruceta. Pendiente aceptación física; no hay vibración ni nuevo control de cámara.

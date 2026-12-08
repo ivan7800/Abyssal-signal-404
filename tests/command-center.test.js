@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {commandShipMesh,commandMapState,CINEMA_SHIPS} from '../src/abyss/cinematic.js';
+import {commandPrefs,commandPadInput,commandMenuStep,COMMAND_MAPPING} from '../src/engine/platform.js';
+import {readFileSync} from 'node:fs';
+test('six distinct projected ship meshes, bounded and rotatable',()=>{const seen=new Set();for(const q of CINEMA_SHIPS){const a=commandShipMesh(q.id,.4);assert.equal(a.length,10);assert.ok(a.every(f=>f.points.flat().every(Number.isFinite)&&f.color.every(v=>v>=0&&v<=255)));assert.notDeepEqual(a,commandShipMesh(q.id,1.4));seen.add(JSON.stringify(a));}assert.equal(seen.size,6);});
+test('map locks future dimensions and offers legal route targets',()=>{for(let n=0;n<=30;n++)for(let d=0;d<10;d++){const s=commandMapState(n,d);assert.equal(s.locked,d*3>n);assert.ok(s.completed>=0&&s.completed<=3);if(!s.locked)assert.ok(s.target<=n&&s.target<30);}assert.equal(commandMapState(0,10),null);});
+test('preferences reject duplicate mapping and clamp malformed values',()=>{assert.deepEqual(commandPrefs({mapping:{fire:1},deadzone:9,theme:'bad'}),{mapping:{...COMMAND_MAPPING},deadzone:.4,theme:'lazaro',touch:'auto'});});
+test('controller defaults, remaps, trigger alias and null pad',()=>{const buttons=Array.from({length:16},()=>({pressed:false}));buttons[7].pressed=true;assert.equal(commandPadInput({buttons},null).fire,true);buttons[7].pressed=false;buttons[1].pressed=true;const p=commandPadInput({buttons},{mapping:{fire:1,jump:0}});assert.equal(p.fire,true);assert.equal(p.jump,false);assert.equal(commandPadInput(null,null).axis,0);});
+test('menu controls are edge triggered',()=>{const buttons=Array.from({length:16},()=>({pressed:false}));buttons[13].pressed=true;const p=commandMenuStep({buttons});assert.equal(p.action,'down');assert.equal(commandMenuStep({buttons},p.now).action,null);assert.equal(commandMenuStep(null,p.now).action,null);});
+test('both game shells contain command controls',()=>{for(const p of ['index.html','JUGAR.html']){const c=readFileSync(p,'utf8');for(const id of ['commandCenter','commandMap','commandShip','commandWeapon','commandTheme','commandMapping','commandEnemy'])assert.ok(c.includes('id="'+id+'"'));}});
