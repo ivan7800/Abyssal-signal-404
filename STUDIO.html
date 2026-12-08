@@ -664,7 +664,7 @@ const TACTICAL_MISSIONS=Object.freeze(tacticalCards.map(([id,title,brief,require
   else if(kind==='pickup')add('repair',x,z,'primary');
   else add('gate',x,z,'primary');
   if(['sabotage','ambush'].includes(id))add('orb',x===0?5:-x,z+48);
-  if(['stealth','escape','escort','deadline'].includes(id))add('rock',x===0?5:-x,z+55);
+  if(['stealth','escape','escort','deadline'].includes(id))add('rock',j%2===0?9:-9,z+55);
  }
  add('gate',0,80,'secondary');add('gate',0,length-(id==='leviathan'?240:125),'secondary');
  if(id==='deadline'){for(const z of [290,610,820])add('boost',0,z);}
@@ -719,10 +719,10 @@ class TacticalGame extends AbyssGame{
  }
  get guidance(){
   if(!this.contract||this.boss)return '';
-  const o=this.contractTargets.find(o=>o.tacticalRole==='primary'&&!o.done);
+  const o=this.contractTargets.find(o=>!o.done&&o.z>this.z);
   if(!o)return 'EXTRACCIÓN →';
-  const x=this.contract.kind==='kill'?enemyPose(o,this.z,this.zones).x:o.x,d=lateralDelta(x,this.x,this.z,this.zones);
-  return (d<-1?'←':d>1?'→':'◆')+' '+Math.round(Math.max(0,o.z-this.z))+' m · '+(this.contract.kind==='kill'?'DISPARA':this.contract.kind==='pickup'?'RECOGE':'CRUZA');
+  const x=o.tacticalRole==='primary'&&this.contract.kind==='kill'?enemyPose(o,this.z,this.zones).x:o.x,d=lateralDelta(x,this.x,this.z,this.zones);
+  return (d<-1?'←':d>1?'→':'◆')+' '+Math.round(Math.max(0,o.z-this.z))+' m · '+(o.tacticalRole==='secondary'?'BONUS · CRUZA':this.contract.kind==='kill'?'DISPARA':this.contract.kind==='pickup'?'RECOGE':'CRUZA');
  }
  step(dt,input={}){
   if(this.status!=='playing')return;

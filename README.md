@@ -1,5 +1,5 @@
 # SPECTRAL ENGINE 404 + ABYSSAL SIGNAL 404
-## v1.0.0-rc.2 — ARSENAL (BEYOND THE VOID)
+## v1.0.0-rc.3 — ARSENAL (BEYOND THE VOID)
 
 No es una certificación GOLD. La publicación está bloqueada por defecto hasta confirmar derechos de redistribución. Consulta `docs/RELEASE.md`.
 
@@ -50,3 +50,6 @@ Node.js 22 y Python 3. `npm test` comprueba la regresión del motor y el prototi
 
 ### Procedencia y distribución
 El ZIP base no incluye licencia explícita. No se atribuye aquí una licencia sobre código heredado. Confirmar titularidad y autorización de redistribución, y elegir una licencia antes de publicar. No se incluyen recursos externos descargados. Ver `docs/QA.md` y `docs/ROADMAP.md`.
+
+### RC3 TACTICAL — contratos independientes
+Selecciona TACTICAL: doce contratos disponibles desde el inicio. Los objetivos de destrucción, paso por baliza y recogida de cápsulas/reliquias (modelos de reparación reutilizados) deben completarse antes de la extracción. Infiltración desactiva el autodisparo y falla al disparar o sufrir un impacto; huida acumula amenaza por balizas omitidas; escolta pierde integridad de formación; investigación exige cordura; contrarreloj tiene límite temporal; emboscada limita impactos. Persecución usa enemigos móviles y Leviatán reutiliza el guardián existente. El HUD indica dirección y distancia del siguiente objetivo o baliza secundaria. Dos balizas secundarias y los impactos determinan rangos S/A/B/C y puntos de bonificación. Récord independiente por contrato y dificultad, incluido en las copias JSON. No concede fragmentos ni desbloqueos de DESCENT. Se reutilizan recursos visuales y físicas de RC2; escolta y huida se representan mediante reglas y HUD, no modelos nuevos de nave o perseguidor. Los doce contratos son adicionales a las dos campañas.
