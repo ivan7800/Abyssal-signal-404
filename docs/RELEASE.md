@@ -39,3 +39,6 @@ Superar varios sectores encadenados, elegir cada tipo de reliquia y confirmar ca
 
 ## RC7 CHRONICLES — aceptación adicional
 Verificar el prólogo TRANSMISSION por separado. Completar los capítulos de DESCENT, recuperar expedientes, escoger las nueve decisiones y revisar las variantes del próximo umbral. Repetir un capítulo para completar documentos y comprobar los requisitos de cada final. Reiniciar solo CHRONICLES y verificar conservación de hangar, armas, récords y UNKNOWN. Revisar la lectura de radio y diario, pausa y accesibilidad. Mantener el requisito de autorización de redistribución.
+
+## RC8 CINEMATIC — aceptación adicional
+Comprobar las doce armas, las seis naves, los impactos, la derrota de los guardianes y las tarjetas de capítulo. Comparar las tres calidades y movimiento reducido en WebGL y Canvas 2D, observar legibilidad de HUD y menús en escritorio y móvil. Medir FPS en hardware físico. Revisar editor y guardados. Se conservan las condiciones de publicación y redistribución.

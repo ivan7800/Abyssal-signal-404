@@ -48,3 +48,6 @@ Pruebas de semilla y geometría, elección de reliquias, acumulación de efectos
 
 ## RC7 CHRONICLES
 Validación de los 30 capítulos y variantes de ruta, desbloqueo narrativo, recopilación por escaneos y victoria, decisiones, cinco desenlaces y migración de partidas. Consultar Actions para el resultado efectivo. El expediente narrativo empieza en el primer capítulo; no se inventan documentos para partidas antiguas. Quedan pendientes verificación de navegador, aceptación humana y hardware físico. Las escenas son textos de radio y menú, no cinemáticas ni voces grabadas.
+
+## RC8 CINEMATIC
+Pruebas de perfiles, geometría de proyectiles/naves, límites de partículas, iluminación acotada, niebla, tarjetas narrativas y código de integración. Consultar Actions para el resultado efectivo. El renderizado GPU y Canvas 2D requieren comprobación visual en navegador; la geometría finita no equivale a una captura ni garantiza compilación GLSL en una GPU física. No se modifica la simulación de combate.
