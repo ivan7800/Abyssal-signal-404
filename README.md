@@ -1,7 +1,7 @@
 # SPECTRAL ENGINE 404 + ABYSSAL SIGNAL 404
 ## v1.0.0-rc.10 — FINAL ACCEPTANCE (BEYOND THE VOID)
 
-No es una certificación GOLD. La publicación está bloqueada por defecto hasta confirmar derechos de redistribución. Consulta `docs/RELEASE.md`.
+No es una certificación GOLD. El propietario ha autorizado la publicación de RC10 el 8 de diciembre de 2026; el despliegue se limita a main y admite suspensión con PAGES_DISABLED=true. Consulta `docs/RELEASE.md`.
 
 Motor especializado en acción 3D sobre raíles y primer juego de referencia de terror cósmico. Derivado del ZIP de Hypersignal (2.0 GOLD, commit indicado por el archivo: `3f4ba4d91de6498a3a3244d374bab00ee5aecfc0`). El original no se modifica.
 

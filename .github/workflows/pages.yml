@@ -12,7 +12,9 @@ concurrency:
   cancel-in-progress: false
 jobs:
   build:
-    if: ${{ vars.REDISTRIBUTION_APPROVED == 'true' }}
+    # Owner confirmed redistribution and authorized RC10 deployment on 2026-12-08 (docs/RELEASE.md).
+    # Restrict deployment to main; administrators can suspend it with PAGES_DISABLED=true.
+    if: ${{ github.ref == 'refs/heads/main' && vars.PAGES_DISABLED != 'true' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
