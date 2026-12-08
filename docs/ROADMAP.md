@@ -57,3 +57,5 @@
 - RC16 SPECTRAL AUDIO — capas por dimensión, motor, estéreo y mezclas; escucha física pendiente.
 
 - RC17 COMMAND CENTER — mapa, visores, temas, controles y navegación por cruceta. Pendiente aceptación física; no hay vibración ni nuevo control de cámara.
+
+- RC18 DIRECTOR'S CUT — recuperación acotada de dos campañas, diagnóstico y calidad adaptativa. Balance completo, mandos físicos y rendimiento real pendientes.

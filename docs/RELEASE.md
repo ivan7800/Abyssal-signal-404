@@ -1,3 +1,7 @@
+# DIRECTOR'S CUT 1.0.0-rc.18 — candidata de recuperación y rendimiento
+
+Registro local de controles con límite de 36.000 pasos (5 minutos), intervalo de guardado de 5 s y guardado al pausar u ocultar. Reconstruye CHRONICLES y TRANSMISSION únicamente si coincide el progreso y el nivel está disponible. Si se alcanza el límite, se conserva la última captura de cinco minutos. No restaura mensajes de radio pendientes ni otros modos. No concede progreso durante la reconstrucción. FPS aproximados y calidad adaptativa voluntaria. No es GOLD; cifras de CI inferiores históricas.
+
 # COMMAND CENTER 1.0.0-rc.17 — candidata de interfaz
 
 Mapa de diez dimensiones, visor de nave proyectado en SVG, perfiles de armas, bestiario textual, temas y reasignación de mando. Preferencias independientes del progreso. Cruceta y A para navegación; se conservan teclado y controles existentes. Pendiente aceptación física. No es GOLD. Las cifras de CI inferiores son históricas.
