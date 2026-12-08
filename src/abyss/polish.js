@@ -22,6 +22,7 @@ export function polishImport(text){if(typeof text!=='string'||text.length>250000
 export function polishExport(save){return JSON.stringify({format:'abyssal-signal-save',version:1,progress:polishNormalize(save)},null,2);}
 
 // RC18: bounded, deterministic input journal; no arbitrary game-state deserialization.
+// Version 1 intentionally remains compatible with RC18; bump if simulation semantics change.
 export const DIRECTOR_LIMIT=36000;
 const directorKeys=['fire','jump','thrust','brake','evade','barrier','secondary','investigate'];
 export function directorFingerprint(save){return JSON.stringify([save.records,save.unlocked,save.chronicles,save.descent,save.hangar]);}
@@ -30,7 +31,7 @@ export function directorCreate(mode,index,difficulty,save){
  return {version:1,mode,index,difficulty,fingerprint:directorFingerprint(save),ticks:0,rows:[]};
 }
 export function directorRecord(j,input){
- if(!j||j.ticks>=DIRECTOR_LIMIT)return false;
+ if(!j||j.ticks>=DIRECTOR_LIMIT)return false;input=input&&typeof input==='object'?input:{};
  const axis=Number.isFinite(input.axis)?Math.max(-1,Math.min(1,input.axis)):0,mask=directorKeys.reduce((n,k,i)=>n+(input[k]?2**i:0),0),last=j.rows.at(-1);
  if(last&&last[0]===axis&&last[1]===mask)last[2]++;else j.rows.push([axis,mask,1]);j.ticks++;return true;
 }
@@ -50,7 +51,7 @@ export function directorReplay(g,j,cursor,budget=240){
 }
 export function directorPerf(state,dt,ceiling='high',adaptive=false){
  const levels=['low','balanced','high'],cap=Math.max(0,levels.indexOf(ceiling)),s=state??{fps:60,low:0,high:0,quality:levels[cap]};
- if(!Number.isFinite(dt)||dt<=0||dt>.25)return {...s,low:0,high:0,quality:adaptive?s.quality:levels[cap]};
+ if(!Number.isFinite(dt)||dt<=0||dt>.25)return {...s,low:0,high:0,quality:levels[adaptive?Math.max(0,Math.min(cap,levels.indexOf(s.quality))):cap]};
  const fps=s.fps+(1/dt-s.fps)*Math.min(1,dt*2);let i=Math.max(0,Math.min(cap,levels.indexOf(s.quality))),low=fps<38?s.low+dt:0,high=fps>56?s.high+dt:0;
  if(!adaptive){i=cap;low=high=0;}else if(low>=2&&i>0){i--;low=high=0;}else if(high>=10&&i<cap){i++;low=high=0;}
  return {fps,low,high,quality:levels[i]};

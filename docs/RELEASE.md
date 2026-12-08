@@ -1,3 +1,7 @@
+# FINAL AUDIT 1.0.0-rc.19 — candidata de estabilización
+
+Revisión de recuperación, audio, entradas, caché y documentación. Consultar docs/FINAL-AUDIT.md para criterios actualizados. Se conserva el formato de incursión RC18 porque la simulación no cambia; debe versionarse al cambiar su semántica. No es GOLD. No se declaran resultados CI de esta candidata hasta completarse.
+
 # DIRECTOR'S CUT 1.0.0-rc.18 — candidata de recuperación y rendimiento
 
 Registro local de controles con límite de 36.000 pasos (5 minutos), intervalo de guardado de 5 s y guardado al pausar u ocultar. Reconstruye CHRONICLES y TRANSMISSION únicamente si coincide el progreso y el nivel está disponible. Si se alcanza el límite, se conserva la última captura de cinco minutos. No restaura mensajes de radio pendientes ni otros modos. No concede progreso durante la reconstrucción. FPS aproximados y calidad adaptativa voluntaria. No es GOLD; cifras de CI inferiores históricas.
@@ -38,7 +42,7 @@ Candidata de estabilización del motor especializado en raíles SPECTRAL ENGINE 
 1. Extraer todo el ZIP. Abrir JUGAR.html o ejecutar start-windows.bat / bash start-linux.sh. Abrir STUDIO.html para el editor. No hace falta administrador.
 2. En un navegador actualizado de Windows o Linux, confirmar que el menú indica WEBGL cuando está disponible. Jugar la Academia completa; comprobar teclado y mando físico, sonido, pausa y reanudación, cambio de pantalla y pérdida de foco. Probar también el modo software y los tres niveles gráficos.
 3. Completar TRANSMISSION al menos una vez, comprobar decisiones, diario y finales; repetir para los tres finales. Completar DESCENT en una dificultad adecuada, comprobar armas y niveles; probar Supervivencia. Registrar duración, rendimiento y errores observados, no solo victorias.
-4. Exportar progreso JSON, cerrar navegador, abrir de nuevo, verificar guardado y restaurar la copia con confirmación. Probar copia inválida. El guardado a mitad de incursión no está implementado.
+4. Exportar progreso JSON, cerrar navegador, abrir de nuevo, verificar guardado y restaurar la copia con confirmación. Probar copia inválida. Nota histórica de RC10: desde RC18 existe recuperación acotada en CHRONICLES y TRANSMISSION.
 5. En STUDIO crear un nivel, editar objetos y zonas, guardar borrador, exportar, importar y probar. Confirmar que no cambia la campaña. Repetir con móvil y controles táctiles; mando del editor no implementado.
 6. Para la prueba HTTP local: `python3 -m http.server 8080 --bind 127.0.0.1` (Windows: `py -3 -m http.server 8080 --bind 127.0.0.1`). Visitar http://127.0.0.1:8080. Probar instalación PWA si el navegador la ofrece; precargar y comprobar offline tras completar la instalación. No se ha certificado PWA todavía.
 

@@ -59,3 +59,5 @@
 - RC17 COMMAND CENTER — mapa, visores, temas, controles y navegación por cruceta. Pendiente aceptación física; no hay vibración ni nuevo control de cámara.
 
 - RC18 DIRECTOR'S CUT — recuperación acotada de dos campañas, diagnóstico y calidad adaptativa. Balance completo, mandos físicos y rendimiento real pendientes.
+
+- RC19 FINAL AUDIT — correcciones de recuperación y audio; controles de regresión y matriz de aceptación. GOLD requiere evidencia humana y decisión de licencia.
