@@ -1,3 +1,7 @@
+## v1.0.0-rc.15 — CINEMATIC EXPERIENCE
+
+Prólogo reproducible de tres escenas, cuatro retratos vectoriales originales, identificación visual de interlocutores, expedientes estilizados, ocho epílogos adicionales y voz de radio optativa mediante síntesis local española cuando está disponible. Conserva los textos y desbloqueos originales; no incluye voces grabadas. No es GOLD.
+
 ## v1.0.0-rc.14 — TITANS
 
 Diez anatomías ampliadas, apéndices que reaccionan a fases y módulos destruidos, ataques especiales de fase final con franjas compartidas con la simulación, presentaciones y efectos de derrota diferenciados. Conserva colisiones, progreso y perfiles clásicos. Pendiente aceptación visual y equilibrio humano. No es GOLD.
