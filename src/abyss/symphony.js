@@ -33,7 +33,7 @@ const symphonyHz=n=>440*2**((n-69)/12);
 export function symphonyScene(g={}){
  const deep=Number.isInteger(g.mission?.dimension)&&g.mission.dimension>=0&&g.mission.dimension<10;
  const index=deep?g.mission.dimension:Math.max(0,Math.min(2,Number.isInteger(g.level)?g.level:0));
- const boss=!!g.boss,phase=boss&&g.bossPhase===2,stage=deep?Math.max(0,Math.min(2,g.mission.stage||0)):0;
+ const boss=!!g.boss,phase=boss&&g.bossPhase>=2,stage=deep?Math.max(0,Math.min(2,g.mission.stage||0)):0;
  const id=boss?(phase&&deep&&index===9?'finalDescent':phase&&!deep&&index===2?'finalStory':`b${index}`):deep?`d${index}`:['lazaro','corridor','flesh'][index];
  const fear=symphonyUnit(1-(Number.isFinite(g.sanity)?g.sanity:100)/100),speed=symphonyUnit(((g.speed||49)-49)/106);
  return {track:symphonyById.get(id),dimension:index,deep,stage,boss,phase,fear,intensity:symphonyUnit(.15+speed*.32+stage*.08+(boss?.28:0)+(phase?.22:0)+(g.attack?.1:0))};

@@ -1,7 +1,7 @@
 import {Renderer,visualProfile} from '../engine/render.js';
 import {enemyPose,isEnemy} from '../engine/core.js';
 import {AudioEngine} from '../engine/audio.js';
-import {attackBands,LEVIATHANS} from './leviathan.js';
+import {attackBands,LEVIATHANS,ABOMINATIONS} from './leviathan.js';
 import {perceptionIntensity,anomalyEnvelope} from './madness.js';
 import {symphonyScene,symphonyArrangement,symphonyAmbience} from './symphony.js';
 const palettes=[
@@ -23,10 +23,12 @@ export class AbyssRenderer extends Renderer{
  beam(a,p,q,r,c,sides=6){const dx=q[0]-p[0],dy=q[1]-p[1],dz=q[2]-p[2],len=Math.hypot(dx,dy,dz);if(len<1e-6)return;const d=[dx/len,dy/len,dz/len],ref=Math.abs(d[1])>.9?[1,0,0]:[0,1,0];const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];let u=cross(d,ref);u=scale(u,1/Math.hypot(...u));const v=cross(d,u);const at=(p,t)=>p.map((x,i)=>x+r*(u[i]*Math.cos(t)+v[i]*Math.sin(t)));for(let i=0;i<sides;i++){const t=i*TAU/sides,n=(i+1)*TAU/sides;this.quad(a,at(p,t),at(p,n),at(q,n),at(q,t),scale(c,.48+.48*(.5+.5*Math.cos(t-1))));}}
  eye(a,l,x,y,z,r,accent){this.diamond(a,x,y,z,r,[.21,.095,.10]);this.diamond(a,x,y,z-r*.76,r*.48,accent);this.diamond(a,x,y,z-r*1.08,r*.20,[.98,.83,.64]);}
  enemy(a,l,o,g,z){const p=darkPalette(g),red=[.96,.14,.12],bone=[.70,.57,.43],black=[.22,.13,.19];
+ if(o.bossPart){const c=g.guardian?.color??red;this.beam(a,[g.boss.x,1.4,z+.9],[o.x,1.4,z],.17,p.metal,6);this.ring(a,l,o.x,1.4,z,.94,.13,c,0);this.eye(a,l,o.x,1.4,z-.15,.72,[.34,.96,.91]);for(let i=0;i<o.hp;i++)this.diamond(a,o.x+(i-(o.hp-1)/2)*.34,2.48,z,.12,c);return;}
  if(!o.boss){const ai=a.length,li=l.length;super.enemy(a,l,o,g,z);for(const [buf,start] of [[a,ai],[l,li]])for(let i=start;i<buf.length;i+=6){const lum=Math.max(buf[i+3],buf[i+4],buf[i+5]);const c=blend(black,p.accent,lum*.55);buf[i+3]=c[0];buf[i+4]=c[1];buf[i+5]=c[2];}const pose=enemyPose(o,g.z,g.zones);this.eye(a,l,pose.x,pose.y,z-.65,.4,red);return;}
  this.leviathan(a,l,o,g,z);
  }
  leviathan(a,l,o,g,z){
+  if(g.guardian?.variant>=3){this.abomination(a,l,o,g,z);return;}
   const level=g.bossType??g.level,x=o.x,y=1.4,t=this.stable?0:g.bossClock,phase=g.bossPhase||1;
   const count=o.parts??LEVIATHANS[level].parts,red=[.99,.19,.12],ivory=[.68,.56,.43],metal=[.22,.31,.34],flesh=[.36,.10,.14],violet=[.30,.16,.38];
   const glow=g.phaseLock>0?[.98,.78,.42]:g.attack?[1,.34,.15]:red;
@@ -52,6 +54,38 @@ export class AbyssRenderer extends Renderer{
   // Visible pupil leans toward the player without shifting the actual target.
   const look=Math.max(-.25,Math.min(.25,(g.x-x)*.04));this.diamond(a,x+look,y,z-2.7,.22,[1,.86,.61]);
 
+ }
+ abomination(a,l,o,g,z){
+  const q=g.guardian,x=o.x,y=1.4,t=this.stable?0:g.bossClock,phase=g.bossPhase||1,c=q.color,p=darkPalette(g);
+  const dark=scale(c,.27),light=scale(c,.8),pt=(dx,dy,dz)=>[x+dx,y+dy,z+dz];
+  const beam=(u,v,r,col=dark)=>this.beam(a,pt(...u),pt(...v),r,col,6);
+  const ring=(r,dz,rot)=>this.ring(a,l,x,y,z+dz,r,.15,c,rot);
+  const diamond=(dx,dy,dz,r,col=dark)=>this.diamond(a,...pt(dx,dy,dz),r,col);
+  if(q.shape==='leviathan'){
+   for(let i=0;i<9;i++){const k=i/8,dz=i*1.35;diamond(Math.sin(t*.6+i*.5)*k,Math.sin(i*.7)*.8,dz,2.7-k*1.75,dark);for(const s of [-1,1])beam([0,.2,dz],[s*(3.3-k),1.2+Math.sin(t+i)*.3,dz+1],.35*(1-k*.6),light);}
+  }else if(q.shape==='monolith'){
+   for(const s of [-1,1])for(let i=0;i<4;i++){const dx=s*(1.9+i*.65);this.box(a,x+dx,y+1.6+i*.55,z+i*.45,.45,2.2+i*.55,.6,dark);beam([dx,3.7+i*.85,i*.45],[s*.7,6.6,2],.14,light);}
+   diamond(0,0,0,1.6,light);
+  }else if(q.shape==='cathedral'){
+   for(let j=0;j<4;j++)for(const s of [-1,1]){beam([s*3.4,-1,j*1.6],[s*3.1,3.1,j*1.6],.33);beam([s*3.1,3.1,j*1.6],[0,6.0,j*1.6],.30,light);}
+   for(let i=0;i<6;i++)diamond((i-2.5)*.8,3.5+Math.sin(i+t)*.22,0,.26,c);
+  }else if(q.shape==='ocelli'){
+   for(let i=0;i<12;i++){const ang=i*TAU/12+t*.3,rad=3.0+(i%2)*.65;const pp=pt(Math.cos(ang)*rad,Math.sin(ang)*rad*.74,1+i%3*.45);this.eye(a,l,...pp,.52,c);beam([0,0,1],[pp[0]-x,pp[1]-y,pp[2]-z],.15);}
+   ring(2.4,1,-t*.2);
+  }else if(q.shape==='machine'){
+   this.box(a,x,y,z+1,1.5,1.6,1.2,dark);
+   for(const s of [-1,1])for(let i=0;i<3;i++){const dy=i*1.15-.9;beam([s*1.2,dy,0],[s*3.3,dy+.5,1.8],.38,light);this.box(a,x+s*3.3,y+dy+.5,z+1.8,.47,.42,.8,dark);}
+   ring(2.8,2,t*.5);
+  }else if(q.shape==='eclipse'){
+   diamond(0,0,2,2.75,[.045,.055,.09]);
+   for(let i=0;i<3;i++)ring(3.3+i*.55,i*.75,(i%2?1:-1)*t*.55);
+   for(let i=0;i<14;i++){const ang=i*TAU/14+t*.25;diamond(Math.cos(ang)*4.4,Math.sin(ang)*3.1,1,.28+i%3*.08,light);}
+  }else{
+   diamond(0,0,2,2.3,dark);
+   for(let i=0;i<7;i++){const ang=i*TAU/7;let prev=[Math.cos(ang),Math.sin(ang),0];for(let j=1;j<=6;j++){const k=j/6,th=ang+Math.sin(t*.8+j*.8+i)*.3*k,r=1+4*k;const next=[Math.cos(th)*r,Math.sin(th)*r*.8,j*.9];beam(prev,next,.48*(1-.79*k),j%2?dark:light);prev=next;}}
+  }
+  for(let i=1;i<phase;i++)ring(1.7+i*.35,-.65+i*.3,t*.25*i);
+  this.eye(a,l,x,y,z-1.6,1.1,g.phaseLock>0?[1,.8,.42]:[1,.18,.13]);
  }
  gate(a,l,x,z){const c=[.40,.85,.82],metal=[.25,.38,.42];for(const side of [-1,1]){this.box(a,x+side*2.15,.28,z,.53,.28,.65,metal);let prev=[x+side*2.15,.3,z];for(const pt of [[x+side*2.3,2.6,z],[x+side*1.65,4.0,z],[x+side*.6,4.45,z]]){this.beam(a,prev,pt,.19,metal);this.line(l,[prev[0],prev[1],prev[2]-.22],[pt[0],pt[1],pt[2]-.22],c);prev=pt;}this.diamond(a,...prev,.19,c);}this.line(l,[x-1.6,.13,z],[x+1.6,.13,z],c);}
  customShip(a,l,g,p,reduced){const steel=g.ship?.color??[.43,.49,.51],dark=[.20,.26,.29],light=[.68,.74,.72],cyan=[.28,.86,.81];const nose=p(0,.23,1.9),ridge=p(0,.68,-.35),tail=p(0,.24,-1.3);for(const side of [-1,1]){const wing=p(side*1.6*(g.ship?.wing??1),.02,-.85),root=p(side*.43,.24,.68),rear=p(side*.42,.10,-1.25);this.tri(a,nose,root,ridge,steel);this.tri(a,root,wing,ridge,light);this.tri(a,wing,rear,ridge,dark);this.tri(a,rear,tail,ridge,steel);this.tri(a,wing,p(side*1.25,.25,-1.1),rear,steel);this.tri(a,nose,p(side*.23,.37,.45),p(side*.32,.58,-.38),[.14,.36,.38]);this.line(l,p(side*.23,.38,.45),p(side*.32,.59,-.38),cyan);this.line(l,wing,root,[.75,.39,.19]);this.quad(a,p(side*.24,.06,-1.35),p(side*.46,.06,-1.35),p(side*.46,.28,-1.35),p(side*.24,.28,-1.35),cyan);if(!reduced)this.tri(a,p(side*.24,.12,-1.36),p(side*.46,.12,-1.36),p(side*.35,.12,-2.3-(g.speed-49)*.013),cyan);}}
@@ -96,7 +130,7 @@ export class AbyssRenderer extends Renderer{
  }
 }
 export class AbyssAudio extends AudioEngine{
- event(e){if(e.startsWith('weapon-')){const spec={missile:[95,55,.24,'sawtooth'],plasma:[160,65,.19,'triangle'],laser:[910,320,.09,'sine'],chain:[680,145,.13,'square'],time:[250,72,.25,'sine'],singularity:[72,28,.32,'triangle'],entropy:[260,66,.19,'sawtooth'],antimatter:[52,110,.38,'triangle']}[e.slice(7)];if(!spec)return super.event('fire');const [f,to,d,type]=spec;this.tone({f,to,d,type,v:.04},this.ctx?.currentTime,'effects');return;}if(e.startsWith('madness-')){if(this.anomalies===false)return;const m={'madness-echo':[220,166,.9],'madness-breath':[54,42,1.5],'madness-ghost':[330,210,1.1],'madness-fold':[135,91,1.2],'madness-watcher':[65,37,1.6]}[e];if(m){const [f,to,d]=m,t=this.ctx?.currentTime;this.tone({f,to,d,type:'sine',v:.055},t,'effects');this.tone({f:f*1.013,to:to*1.02,d,type:'triangle',v:.024},t,'effects');}return;}const spec={'boss-warning':[150,440,.30,'triangle'],'boss-strike':[110,38,.44,'sawtooth'],'boss-phase':[75,310,.65,'triangle'],'boss-break':[220,44,.32,'square']}[e];if(!spec)return super.event(e);const [f,to,d,type]=spec;this.tone({f,to,d,type,v:.10},this.ctx?.currentTime,'effects');}
+ event(e){if(e.startsWith('guardian-')){const q=ABOMINATIONS[Number(e.slice(9))];if(q){this.tone({f:q.tone,to:q.tone*.62,d:.48,type:'triangle',v:.05},this.ctx?.currentTime,'effects');return;}}if(e.startsWith('weapon-')){const spec={missile:[95,55,.24,'sawtooth'],plasma:[160,65,.19,'triangle'],laser:[910,320,.09,'sine'],chain:[680,145,.13,'square'],time:[250,72,.25,'sine'],singularity:[72,28,.32,'triangle'],entropy:[260,66,.19,'sawtooth'],antimatter:[52,110,.38,'triangle']}[e.slice(7)];if(!spec)return super.event('fire');const [f,to,d,type]=spec;this.tone({f,to,d,type,v:.04},this.ctx?.currentTime,'effects');return;}if(e.startsWith('madness-')){if(this.anomalies===false)return;const m={'madness-echo':[220,166,.9],'madness-breath':[54,42,1.5],'madness-ghost':[330,210,1.1],'madness-fold':[135,91,1.2],'madness-watcher':[65,37,1.6]}[e];if(m){const [f,to,d]=m,t=this.ctx?.currentTime;this.tone({f,to,d,type:'sine',v:.055},t,'effects');this.tone({f:f*1.013,to:to*1.02,d,type:'triangle',v:.024},t,'effects');}return;}const spec={'boss-warning':[150,440,.30,'triangle'],'boss-strike':[110,38,.44,'sawtooth'],'boss-phase':[75,310,.65,'triangle'],'boss-break':[220,44,.32,'square']}[e];if(!spec)return super.event(e);const [f,to,d,type]=spec;this.tone({f,to,d,type,v:.10},this.ctx?.currentTime,'effects');}
 
  constructor(factory){super(factory);this.scene=null;this.ambientNext=0;this.pulse=0;}
  select(level){this.level=level;this.scene=null;this.clear('music');this.clear('ambient');this.step=0;this.next=0;this.ambientNext=0;this.pulse=0;}

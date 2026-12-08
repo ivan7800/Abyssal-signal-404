@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {AbyssGame} from '../src/abyss/game.js';
+import {AbyssRenderer,AbyssAudio} from '../src/abyss/art.js';
+import {ABOMINATIONS,guardianAttack,guardianPhase,guardianDamageLimit,attackBands} from '../src/abyss/leviathan.js';
+import {DESCENT_MISSIONS} from '../src/abyss/descent.js';
+const encounter=i=>{const n=i*3+2,g=new AbyssGame(n,'balanced',DESCENT_MISSIONS[n],{id:'standard',tier:1});g.z=g.routeLength-150;g.startBoss();g.nextAttack=100;return g;};
+test('ten unique guardian profiles with independent geometry and attack IDs',()=>{assert.equal(ABOMINATIONS.length,10);for(const key of ['shape','id','attack'])assert.equal(new Set(ABOMINATIONS.map(p=>p[key])).size,10);});
+test('all phases and attack patterns retain a safe lane',()=>{for(const p of ABOMINATIONS)for(let phase=1;phase<=p.phases;phase++)for(let n=0;n<4;n++)for(let x=-10;x<=10;x++){const a=guardianAttack(p,phase,n,x);assert.ok([-9,-7,-3,0,3,7,9].some(v=>attackBands(a).every(b=>Math.abs(v-b.x)>b.width+.4)),p.id);}});
+test('legacy TRANSMISSION has no RC4 weak points',()=>{const g=new AbyssGame();g.startBoss();assert.equal(g.guardian,null);assert.equal(g.objects.length,1);});
+test('two actual shootable modules with independent HP and destruction',()=>{const g=encounter(0),part=g.weakPoints[0],other=g.weakPoints[1],hp=g.boss.hp;g.x=part.x;for(let i=0;i<240&&!part.done;i++)g.step(1/120,{target:part.x,fire:true});assert.equal(part.hp,0);assert.ok(part.done);assert.equal(other.hp,other.maxHp);assert.equal(g.boss.hp,hp);assert.ok(g.bossDebris.length);assert.ok(g.events.includes('boss-break'));});
+test('phase thresholds prevent skipping via heavy fire',()=>{for(const p of ABOMINATIONS){const hp=40;let current=hp;for(let phase=1;phase<p.phases;phase++){current-=guardianDamageLimit(p,phase,current,hp,100);assert.equal(guardianPhase(p,current,hp),phase+1,p.id);}assert.ok(current>0);}});
+test('destroying modules delays next attack and leaves core winnable',()=>{const a=encounter(3),b=encounter(3);for(const p of b.weakPoints)b.damageEnemy(p,p,100);a.nextAttack=b.nextAttack=0;a.step(.01);b.step(.01);assert.ok(b.nextAttack>a.nextAttack);assert.ok(b.attack.duration>a.attack.duration);assert.ok(b.boss.hp>0);});
+test('distinct guardian meshes and module geometry finite',()=>{const r=Object.create(AbyssRenderer.prototype);const meshes=[];for(let i=0;i<10;i++){const g=encounter(i),a=[],l=[];r.leviathan(a,l,g.boss,g,48);for(const p of g.weakPoints)r.enemy(a,l,p,g,48);assert.ok(a.length&&l.length);assert.equal(a.length%18,0);assert.equal(l.length%12,0);assert.ok(a.every(Number.isFinite)&&l.every(Number.isFinite));meshes.push(JSON.stringify(a));}assert.equal(new Set(meshes).size,10);});
+test('ten encounter-specific audio cues',()=>{const a=new AbyssAudio(),tones=[];a.tone=s=>tones.push(s.f);for(let i=0;i<10;i++)a.event('guardian-'+i);assert.equal(new Set(tones).size,10);});

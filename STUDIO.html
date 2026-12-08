@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPECTRAL STUDIO 404</title><style>:root{color-scheme:dark;font:14px system-ui,sans-serif;background:#0b0e16;color:#e4e9f1;--panel:#131925;--line:#293547;--accent:#70e1d3}*{box-sizing:border-box}body{margin:0}header,footer{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:25px;margin:3px 0;letter-spacing:2px}h1 b{color:var(--accent)}sup{font-size:11px;color:#8f9dad}h2{font-size:15px;margin:8px 0 15px}small,.muted{color:#a1adbe;font-size:12px;line-height:1.55}main{display:grid;grid-template-columns:245px minmax(0,1fr) 275px;gap:12px;padding:12px}aside,.workspace{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}label{display:grid;gap:5px;margin:9px 0;color:#aab8ca;font-size:12px}input,select,textarea,button,a{font:inherit}input,select,textarea{width:100%;min-width:0;background:#0b111c;color:#eff4ff;border:1px solid #344256;border-radius:6px;padding:8px}input[type=checkbox]{width:auto}input[type=color]{height:38px;padding:3px}input[type=range]{accent-color:var(--accent)}textarea{min-height:75px;resize:vertical}button,a{cursor:pointer;padding:9px 12px;border:1px solid #38465c;border-radius:7px;background:#1d293a;color:#e5edf8;text-decoration:none}button:hover,a:hover{border-color:var(--accent)}button:disabled{opacity:.35;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.primary,button.active{background:#1b4d50;border-color:#4ac3b9;color:#b8fff5}form>button{width:100%;margin-top:5px}.pair,.toolbar,.transport,nav{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.pair>*{flex:1}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.preview-head h2{margin:5px 0 12px}#backend{font:11px monospace;color:var(--accent)}.viewport{position:relative;background:#05070d;border:1px solid #38465c;border-radius:8px;overflow:hidden;height:clamp(240px,36vw,460px)}#view{display:block;width:100%;height:100%}#overlay{position:absolute;top:10px;left:10px;right:10px;pointer-events:none;white-space:pre-line;font:12px/1.5 monospace;color:#f1fff8;text-shadow:0 1px 5px #000;background:#05080c99;padding:6px;border-radius:5px}.transport{margin-top:12px}.transport label{display:flex;align-items:center;margin:0}.timeline{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}#map{display:block;width:100%;height:140px;border-radius:6px;cursor:crosshair;background:#090e18}#status{padding:10px;border-left:3px solid var(--accent);background:#101721;overflow-wrap:anywhere}#status.error{border-color:#f17676;color:#ffb4b4}#counts{font:12px/1.7 monospace;color:#9eb1c5}hr{border:0;border-top:1px solid var(--line);margin:18px 0}.touch{display:flex;gap:6px;margin-top:8px}.touch button{flex:1;touch-action:none}footer{color:#8f9dad;font-size:12px}@media(max-width:1050px){main{grid-template-columns:220px minmax(0,1fr)}main>aside:last-child{grid-column:1/-1}}@media(max-width:650px){main{display:flex;flex-direction:column}header{align-items:flex-start;flex-direction:column}.workspace{order:-1}h1{font-size:20px}}
-</style></head><body><header><div><small>404 / CREATION TOOLS</small><h1>SPECTRAL <b>STUDIO</b> <sup>1.0 RC3</sup></h1></div><div class="toolbar"><a href="JUGAR.html">Campaña ↗</a><button id="export">Exportar JSON</button><button id="import">Importar JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div></header><main><aside><h2>Proyecto</h2><label>Plantilla<select id="preset"><option value="0">La señal</option><option value="1">El corredor</option><option value="2">La carne matemática</option></select></label><button id="load">Cargar plantilla</button><form id="project"><label>Nombre<input name="name" required maxlength="80"></label><label>Subtítulo<input name="subtitle" required maxlength="120"></label><label>Longitud<input name="length" type="number" min="400" max="6000" required></label><label>Entidad<select name="bossType"><option value="0">Receptor</option><option value="1">Testigo</option><option value="2">Boca</option></select></label><label>Nombre del jefe<input name="boss" required maxlength="80"></label><label>Vida del jefe<input name="hp" type="number" min="4" max="120" required></label><label>Material<select name="palette"><option value="0">Acero</option><option value="1">Obsidiana</option><option value="2">Carne</option></select></label><div class="pair"><label>Niebla<input name="fog" type="color"></label><label>Luz<input name="accent" type="color"></label></div><button>Aplicar proyecto</button></form><hr><h2>Generación procedural</h2><form id="generate"><label>Semilla<input name="seed" type="number" min="0" max="4294967295" value="404" required></label><label>Separación<input name="spacing" type="number" min="65" max="180" value="100" required></label><button>Regenerar objetos</button></form><p class="muted">Sustituye los objetos, conserva zonas, jefe y anomalías.</p></aside><section class="workspace"><div class="preview-head"><div><small>VIEWPORT / MOTOR REAL</small><h2 id="levelName">Vista 3D</h2></div><span id="backend">Inicializando</span></div><div class="viewport"><canvas id="view" aria-label="Vista tridimensional del nivel"></canvas><div id="overlay" aria-live="polite"></div></div><div class="transport"><button id="play" class="primary">▶ Probar nivel</button><button id="stop" disabled>■ Detener</button><button id="bossPreview">Ver jefe</button><label>Dificultad<select id="difficulty"><option value="relaxed">Exploración</option><option value="balanced">Incursión</option><option value="classic">Pesadilla</option></select></label><label><input id="sound" type="checkbox" checked> Audio</label></div><div class="touch"><button data-key="a">◀</button><button data-key="d">▶</button><button data-key="w">Salto</button><button data-key=" ">Fuego</button></div><p class="muted">A/D o flechas · Espacio: disparar · W: saltar · Esc: detener. La prueba no cambia el progreso de campaña.</p><div class="timeline"><div class="preview-head"><h2>Mapa longitudinal</h2><span id="cursorLabel"></span></div><canvas id="map" width="900" height="180" aria-label="Mapa del nivel"></canvas><label>Posición de cámara<input id="scrub" type="range" min="0" max="1000" value="0"></label><small>Azul: puertas · rojo: enemigos · dorado: otros objetos. Pulsa el mapa para mover la cámara.</small></div><p id="status" role="status">Listo.</p><div class="toolbar"><button id="undo">Deshacer</button><button id="redo">Rehacer</button><button id="saveLocal">Guardar borrador</button><button id="restoreLocal">Recuperar borrador</button></div></section><aside><h2>Inspector</h2><nav id="tabs"><button data-tab="zones" class="active">Zonas</button><button data-tab="objects">Objetos</button><button data-tab="anomalies">Ecos</button><button data-tab="messages">Radio</button></nav><label>Elemento<select id="items" size="7"></select></label><div class="toolbar"><button id="add">+ Añadir</button><button id="remove">Eliminar</button></div><form id="edit"></form><p class="muted">Aplica los cambios antes de exportar. Los cambios inválidos no alteran el nivel.</p><div id="counts"></div></aside></main><footer>SPECTRAL ENGINE 404 / Editor de niveles sobre raíles · v1.0.0-rc.3</footer><script type="module">
+</style></head><body><header><div><small>404 / CREATION TOOLS</small><h1>SPECTRAL <b>STUDIO</b> <sup>1.0 RC4</sup></h1></div><div class="toolbar"><a href="JUGAR.html">Campaña ↗</a><button id="export">Exportar JSON</button><button id="import">Importar JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div></header><main><aside><h2>Proyecto</h2><label>Plantilla<select id="preset"><option value="0">La señal</option><option value="1">El corredor</option><option value="2">La carne matemática</option></select></label><button id="load">Cargar plantilla</button><form id="project"><label>Nombre<input name="name" required maxlength="80"></label><label>Subtítulo<input name="subtitle" required maxlength="120"></label><label>Longitud<input name="length" type="number" min="400" max="6000" required></label><label>Entidad<select name="bossType"><option value="0">Receptor</option><option value="1">Testigo</option><option value="2">Boca</option></select></label><label>Nombre del jefe<input name="boss" required maxlength="80"></label><label>Vida del jefe<input name="hp" type="number" min="4" max="120" required></label><label>Material<select name="palette"><option value="0">Acero</option><option value="1">Obsidiana</option><option value="2">Carne</option></select></label><div class="pair"><label>Niebla<input name="fog" type="color"></label><label>Luz<input name="accent" type="color"></label></div><button>Aplicar proyecto</button></form><hr><h2>Generación procedural</h2><form id="generate"><label>Semilla<input name="seed" type="number" min="0" max="4294967295" value="404" required></label><label>Separación<input name="spacing" type="number" min="65" max="180" value="100" required></label><button>Regenerar objetos</button></form><p class="muted">Sustituye los objetos, conserva zonas, jefe y anomalías.</p></aside><section class="workspace"><div class="preview-head"><div><small>VIEWPORT / MOTOR REAL</small><h2 id="levelName">Vista 3D</h2></div><span id="backend">Inicializando</span></div><div class="viewport"><canvas id="view" aria-label="Vista tridimensional del nivel"></canvas><div id="overlay" aria-live="polite"></div></div><div class="transport"><button id="play" class="primary">▶ Probar nivel</button><button id="stop" disabled>■ Detener</button><button id="bossPreview">Ver jefe</button><label>Dificultad<select id="difficulty"><option value="relaxed">Exploración</option><option value="balanced">Incursión</option><option value="classic">Pesadilla</option></select></label><label><input id="sound" type="checkbox" checked> Audio</label></div><div class="touch"><button data-key="a">◀</button><button data-key="d">▶</button><button data-key="w">Salto</button><button data-key=" ">Fuego</button></div><p class="muted">A/D o flechas · Espacio: disparar · W: saltar · Esc: detener. La prueba no cambia el progreso de campaña.</p><div class="timeline"><div class="preview-head"><h2>Mapa longitudinal</h2><span id="cursorLabel"></span></div><canvas id="map" width="900" height="180" aria-label="Mapa del nivel"></canvas><label>Posición de cámara<input id="scrub" type="range" min="0" max="1000" value="0"></label><small>Azul: puertas · rojo: enemigos · dorado: otros objetos. Pulsa el mapa para mover la cámara.</small></div><p id="status" role="status">Listo.</p><div class="toolbar"><button id="undo">Deshacer</button><button id="redo">Rehacer</button><button id="saveLocal">Guardar borrador</button><button id="restoreLocal">Recuperar borrador</button></div></section><aside><h2>Inspector</h2><nav id="tabs"><button data-tab="zones" class="active">Zonas</button><button data-tab="objects">Objetos</button><button data-tab="anomalies">Ecos</button><button data-tab="messages">Radio</button></nav><label>Elemento<select id="items" size="7"></select></label><div class="toolbar"><button id="add">+ Añadir</button><button id="remove">Eliminar</button></div><form id="edit"></form><p class="muted">Aplica los cambios antes de exportar. Los cambios inválidos no alteran el nivel.</p><div id="counts"></div></aside></main><footer>SPECTRAL ENGINE 404 / Editor de niveles sobre raíles · v1.0.0-rc.4</footer><script type="module">
 const GRAPHICS = Object.freeze({low:.75,balanced:1,high:1.6});
 function graphicsScale(preset='balanced',dpr=1,software=false){
   const limit=Object.hasOwn(GRAPHICS,preset)?GRAPHICS[preset]:GRAPHICS.balanced;
@@ -573,6 +573,56 @@ function attackBands(attack){return attack?.bands??(attack?[{x:attack.x,width:2.
 function leviathanParts(level,hp,maxHp){const n=LEVIATHANS[level].parts;return Math.max(1,Math.ceil(n*Math.max(0,hp)/maxHp));}
 function leviathanPosition(level,phase,clock){const p=LEVIATHANS[level];return phase===1&&level===0?0:Math.sin(clock*p.rate)*(phase===2?p.amp:p.amp*.45);}
 
+/* ABOMINATION: independent DESCENT encounter profiles. Legacy story profiles remain unchanged. */
+const guardianCards=[
+ ['receptor','El receptor','reactor',2,4.2,0.65,4.1,3,'beam',[.38,.73,.81],150],
+ ['witness','El testigo','orbital',3,4.5,0.60,4.15,3,'mirrors',[.78,.53,.91],220],
+ ['maw','La boca de Lázaro','jaw',3,4.3,0.72,4.0,3,'jaw',[.89,.23,.27],92],
+ ['abyssal','El abisal','leviathan',3,4.9,0.48,4.3,4,'gravity',[.24,.67,.91],56],
+ ['architect','El arquitecto','monolith',2,4.4,0.51,4.2,3,'lattice',[.92,.68,.27],340],
+ ['cantor','El cantor','cathedral',3,4.8,0.44,4.3,3,'resonance',[.83,.77,.55],180],
+ ['choir','El coro de ojos','ocelli',4,4.6,0.69,4.1,4,'gaze',[.87,.35,.68],260],
+ ['demiurge','El demiurgo','machine',3,4.6,0.55,4.2,4,'forge',[.98,.49,.21],130],
+ ['sun','El último sol','eclipse',3,4.9,0.47,4.3,4,'eclipse',[.53,.68,.99],78],
+ ['root','La raíz','root',4,4.9,0.52,4.4,4,'fracture',[.89,.22,.46],46]
+];
+const ABOMINATIONS=Object.freeze(guardianCards.map(([id,name,shape,phases,span,rate,cadence,partHp,attack,color,tone],variant)=>Object.freeze({id,name,shape,phases,span,rate,cadence,partHp,attack,color:Object.freeze(color),tone,variant})));
+function guardianPhase(profile,hp,maxHp){
+ const cut=Math.max(0,Math.min(maxHp,hp));
+ let phase=1;for(let p=1;p<profile.phases;p++)if(cut<=Math.floor(maxHp*(1-p/profile.phases)))phase=p+1;
+ return phase;
+}
+function guardianDamageLimit(profile,phase,hp,maxHp,damage){
+ if(phase>=profile.phases)return damage;
+ return Math.min(damage,Math.max(0,hp-Math.floor(maxHp*(1-phase/profile.phases))));
+}
+function guardianPosition(profile,phase,clock){
+ if(profile.variant===0&&phase===1)return 0;
+ const amplitude=Math.min(3.2,1.15+phase*.47);
+ return Math.sin(clock*profile.rate)*amplitude;
+}
+function guardianWeakPoints(profile){
+ return [-1,1].map((side,i)=>({id:1000+i,kind:'anchor',bossPart:true,side,x:side*profile.span,z:0,hp:profile.partHp,maxHp:profile.partHp,done:false}));
+}
+function guardianAttack(profile,phase,number,playerX,broken=0){
+ const lane=(x,width)=>({x:bound(x),width});let bands,label,type=profile.attack;
+ const alternate=number%2===1,wide=Math.min(.55,(phase-1)*.18),side=number%4<2?-1:1;
+ switch(type){
+ case 'beam': bands=[lane(playerX,2.4+wide)];label='HAZ DEL RECEPTOR · CAMBIA DE CARRIL';break;
+ case 'mirrors':bands=alternate?[lane(0,3.8+wide)]:[lane(-7,2.7),lane(7,2.7)];label=alternate?'IRIS · SAL DEL CENTRO':'ESPEJOS · BUSCA EL CENTRO';break;
+ case 'jaw':bands=alternate?[lane(-5,2.1),lane(5,2.1)]:[lane(0,4.2+wide)];label=alternate?'TENTÁCULOS · BUSCA UN HUECO':'MANDÍBULA · SAL DEL CENTRO';break;
+ case 'gravity':bands=[lane(alternate?0:playerX,3.1+wide)];label='MAREA GRAVITATORIA · ABANDONA LA ZONA';break;
+ case 'lattice':bands=[lane(side*5,2.5+wide),lane(-side*1,1.65)];label='MUROS INVERTIDOS · CRUZA EL HUECO';break;
+ case 'resonance':bands=alternate?[lane(-7,2.9),lane(7,2.9)]:[lane(0,3.9+wide)];label='SALMO DESTRUCTIVO · EVITA LAS ONDAS';break;
+ case 'gaze':bands=[lane(playerX,2.3+wide),lane(side*7,1.5)];label='MIRADA DEL CORO · ROMPE EL CONTACTO';break;
+ case 'forge':bands=[lane(side*5.5,3.2+wide)];label='PRENSA DEL DEMIURGO · CAMBIA DE LADO';break;
+ case 'eclipse':bands=alternate?[lane(-6,2.7),lane(6,2.7)]:[lane(0,4.0+wide)];label='ECLIPSE · HUYE DE LA SOMBRA';break;
+ default:bands=alternate?[lane(-6.5,2.5),lane(6.5,2.5)]:[lane(playerX,2.8+wide)];label='FRACTURA PRIMORDIAL · BUSCA UNA SALIDA';
+ }
+ const duration=1.85+broken*.15;
+ return {type,label,bands,x:bands[0].x,remaining:duration,duration};
+}
+
 // Perception layer only: no ghost is inserted into the physics object list.
 const entries=[
  [['echo','LÁZARO: esa nave ya regresó. Tú no estabas dentro.'],['breath','La estructura respira. Los sensores no registran movimiento.'],['watcher','Recuerdo no registrado: alguien te observa desde el otro lado.']],
@@ -598,16 +648,18 @@ function anomalyEnvelope(event){if(!event)return 0;return clamp(Math.min(event.a
 class AbyssGame extends RailGame{
  constructor(index=0,difficulty='balanced',customMission=null,loadout=null){super();this.begin(index,difficulty,customMission,loadout);}
  begin(index=0,difficulty='balanced',customMission=null,loadout=null){
-  const mission=customMission??MISSIONS[index];if(!mission)throw new RangeError('Sector inválido');this.loadCourse(mission,index,difficulty);this.mission=mission;this.bossType=mission.bossType??index;this.weaponProfile=descentFireProfile(loadout);this.routeLength=mission.length;this.sanity=100;this.madness=createMadness();this.scanCount=0;this.messageIndex=-1;this.radio=[];this.boss=null;this.attack=null;this.bossClock=0;this.attackNumber=0;this.bossPhase=0;this.nextAttack=0;this.bossHitAt=-Infinity;this.phaseLock=0;this.bossDebris=[];this.strike=null;this.ship=loadout?.ship??null;const u=loadout?.upgrades??{};this.sanityDrain=1-(u.focus??0)*.10;if(this.ship){this.difficulty.steer*=this.ship.steer*(1+(u.motor??0)*.04);this.difficulty.inv*=this.ship.inv*(1+(u.armor??0)*.08);for(const k of ['base','cruise','max'])this.difficulty[k]*=this.ship.speed;this.speed=this.difficulty.base;if(this.weaponProfile)this.weaponProfile.cadence*=1-(u.cooling??0)*.04;}this.steerBase=this.difficulty.steer;return this;
+  const mission=customMission??MISSIONS[index];if(!mission)throw new RangeError('Sector inválido');this.loadCourse(mission,index,difficulty);this.mission=mission;this.bossType=mission.bossType??index;this.weaponProfile=descentFireProfile(loadout);this.routeLength=mission.length;this.sanity=100;this.madness=createMadness();this.scanCount=0;this.messageIndex=-1;this.radio=[];this.boss=null;this.guardian=mission.bossEncounter!==false&&Number.isInteger(mission.bossVariant)?ABOMINATIONS[mission.bossVariant]??null:null;this.weakPoints=[];this.attack=null;this.bossClock=0;this.attackNumber=0;this.bossPhase=0;this.nextAttack=0;this.bossHitAt=-Infinity;this.phaseLock=0;this.bossDebris=[];this.strike=null;this.ship=loadout?.ship??null;const u=loadout?.upgrades??{};this.sanityDrain=1-(u.focus??0)*.10;if(this.ship){this.difficulty.steer*=this.ship.steer*(1+(u.motor??0)*.04);this.difficulty.inv*=this.ship.inv*(1+(u.armor??0)*.08);for(const k of ['base','cruise','max'])this.difficulty[k]*=this.ship.speed;this.speed=this.difficulty.base;if(this.weaponProfile)this.weaponProfile.cadence*=1-(u.cooling??0)*.04;}this.steerBase=this.difficulty.steer;return this;
  }
  get progress(){if(this.mission.bossEncounter===false)return Math.min(1,this.z/this.routeLength);return this.status==='won'?1:this.boss?.done?1:this.boss?.hp!==undefined ? .9+.1*(1-this.boss.hp/this.mission.hp):Math.min(.9,this.z/(this.routeLength-150)*.9);}
- get objective(){if(this.mission.bossEncounter===false)return 'Atraviesa las puertas y alcanza la salida';return this.boss?'Destruye el núcleo luminoso · evita las franjas':'Atraviesa las puertas y alcanza el núcleo';}
+ get objective(){if(this.mission.bossEncounter===false)return 'Atraviesa las puertas y alcanza la salida';return this.boss?(this.guardian?'Núcleo o módulos laterales · evita las franjas':'Destruye el núcleo luminoso · evita las franjas'):'Atraviesa las puertas y alcanza el núcleo';}
  startBoss(){
-  this.boss={id:999,kind:'anchor',boss:true,x:0,z:this.z+48,hp:this.mission.hp,done:false,parts:LEVIATHANS[this.bossType].parts};this.objects=[this.boss];this.cursor=0;this.bullets=[];this.length=1e9;this.bossClock=0;this.attack=null;this.bossPhase=1;this.nextAttack=LEVIATHANS[this.bossType].first;this.bossHitAt=-Infinity;this.phaseLock=0;this.bossDebris=[];this.strike=null;this.shields=Math.min(5,this.shields+1+(this.ship?.repair??0));this.radio.push('ENTIDAD DETECTADA · apunta al núcleo. Evita las franjas; saltar no protege.');
+  this.boss={id:999,kind:'anchor',boss:true,x:0,z:this.z+48,hp:this.mission.hp,done:false,parts:LEVIATHANS[this.bossType].parts};this.weakPoints=this.guardian?guardianWeakPoints(this.guardian):[];for(const p of this.weakPoints){p.x=this.boss.x+p.side*this.guardian.span;p.z=this.boss.z;}this.objects=[this.boss,...this.weakPoints];this.cursor=0;this.bullets=[];this.length=1e9;this.bossClock=0;this.attack=null;this.bossPhase=1;this.nextAttack=LEVIATHANS[this.bossType].first;this.bossHitAt=-Infinity;this.phaseLock=0;this.bossDebris=[];this.strike=null;this.shields=Math.min(5,this.shields+1+(this.ship?.repair??0));this.radio.push(this.guardian?'GUARDIÁN · núcleo vulnerable. Destruye los módulos laterales para ralentizar sus ataques.':'ENTIDAD DETECTADA · apunta al núcleo. Evita las franjas; saltar no protege.');
  }
  damageEnemy(o,pose,damage=1){
+  if(o.bossPart){if(o.done)return;super.damageEnemy(o,pose,damage);if(o.done){this.bossDebris.push({x:o.x,z:o.z,t:0,part:o.id-1000});this.emit('boss-break');this.radio.push('MÓDULO DESTRUIDO · cadencia enemiga reducida.');}return;}
   if(!o.boss)return super.damageEnemy(o,pose,damage);
   if(this.phaseLock>0||this.time-this.bossHitAt<.20)return;
+  if(this.guardian)damage=guardianDamageLimit(this.guardian,this.bossPhase,o.hp,this.mission.hp,damage);if(damage<=0)return;
   this.bossHitAt=this.time;const prev=o.parts;super.damageEnemy(o,pose,damage);
   o.parts=leviathanParts(this.bossType,o.hp,this.mission.hp);
   if(o.parts<prev){for(let i=o.parts;i<prev;i++)this.bossDebris.push({x:o.x,z:o.z,t:0,part:i});this.emit('boss-break');}
@@ -619,11 +671,12 @@ class AbyssGame extends RailGame{
   if(this.boss){
    if(this.strike&&(this.strike.remaining-=dt)<=0)this.strike=null;
    this.bossClock+=dt;this.phaseLock=Math.max(0,this.phaseLock-dt);
-   const phase=this.boss.hp<=this.mission.hp/2?2:1;
-   if(phase!==this.bossPhase){this.bossPhase=phase;this.phaseLock=.55;this.emit('boss-phase');this.radio.push('FASE II · LA ENTIDAD SE TRANSFORMA');}
-   this.boss.z=this.z+48;this.boss.x=leviathanPosition(this.bossType,this.bossPhase,this.bossClock);
-   if(!this.attack&&this.bossClock>=this.nextAttack){this.attack=leviathanAttack(this.bossType,this.bossPhase,this.attackNumber++,this.x,this.mission.bossVariant);this.nextAttack=this.bossClock+LEVIATHANS[this.bossType].cadence-(this.bossPhase===2?.35:0);this.emit('boss-warning');this.radio.push(this.attack.label);}
-   if(this.attack){this.attack.remaining-=dt;if(this.attack.remaining<=0){if(attackBands(this.attack).some(b=>Math.abs(lateralDelta(this.x,b.x,this.z,this.zones))<b.width))this.hit();this.emit('boss-strike');this.strike={bands:attackBands(this.attack),remaining:.28};this.attack=null;}}
+   const phase=this.guardian?guardianPhase(this.guardian,this.boss.hp,this.mission.hp):this.boss.hp<=this.mission.hp/2?2:1;
+   if(phase!==this.bossPhase){this.bossPhase=phase;this.phaseLock=.55;this.emit('boss-phase');this.radio.push('FASE '+phase+' · LA ENTIDAD SE TRANSFORMA');}
+   this.boss.z=this.z+48;this.boss.x=this.guardian?guardianPosition(this.guardian,this.bossPhase,this.bossClock):leviathanPosition(this.bossType,this.bossPhase,this.bossClock);
+   for(const p of this.weakPoints){p.x=this.boss.x+p.side*this.guardian.span;p.z=this.boss.z;}
+   if(!this.attack&&this.bossClock>=this.nextAttack){const broken=this.weakPoints.filter(p=>p.done).length;this.attack=this.guardian?guardianAttack(this.guardian,this.bossPhase,this.attackNumber++,this.x,broken):leviathanAttack(this.bossType,this.bossPhase,this.attackNumber++,this.x,this.mission.bossVariant);this.nextAttack=this.bossClock+(this.guardian?this.guardian.cadence-.16*(this.bossPhase-1)+broken*.55:LEVIATHANS[this.bossType].cadence-(this.bossPhase===2?.35:0));this.emit('boss-warning');if(this.guardian)this.emit('guardian-'+this.guardian.variant);this.radio.push(this.attack.label);}
+   if(this.attack){this.attack.remaining-=dt;if(this.attack.remaining<=0){if(attackBands(this.attack).some(b=>Math.abs(lateralDelta(this.x,b.x,this.z,this.zones))<b.width)){const shield=this.shields;this.hit();if(this.shields<shield&&this.guardian){if(this.attack.type==='gravity'){this.vx+=(this.boss.x-this.x)*.65;this.powers.slow=Math.max(this.powers.slow,.6);}if(['gaze','fracture','resonance'].includes(this.attack.type))this.sanity=clamp(this.sanity-8,0,100);}}this.emit('boss-strike');this.strike={bands:attackBands(this.attack),remaining:.28};this.attack=null;}}
    this.bossDebris=this.bossDebris.filter(d=>(d.t+=dt)<.85);
   }
   this.difficulty.steer=this.steerBase*(.85+.15*this.sanity/100);
@@ -631,7 +684,7 @@ class AbyssGame extends RailGame{
   if(this.gates>beforeGates){this.scanCount+=this.gates-beforeGates;this.sanity=clamp(this.sanity+7,0,100);}
   if(this.shields<beforeShields)this.sanity=clamp(this.sanity-16*(beforeShields-this.shields),0,100);
   if(this.z>this.routeLength*.31)this.sanity=clamp(this.sanity-dt*(this.boss?1.1:.35)*this.sanityDrain,0,100);
-  if(this.boss?.done&&this.boss.hp<=0&&this.status==='playing'){this.status='won';this.attack=null;this.strike=null;this.emit('win');this.radio.push('FRECUENCIA SELLADA.');}
+  if(this.boss?.done&&this.boss.hp<=0&&this.status==='playing'){this.status='won';for(const p of this.weakPoints)p.done=true;this.attack=null;this.strike=null;this.emit('win');this.radio.push('FRECUENCIA SELLADA.');}
   updateMadness(this,dt);
   // Pulse does not grant victory: a boss must lose its HP to the weapon.
   if(this.boss?.done&&this.boss.hp>0)this.boss.done=false;
@@ -780,7 +833,7 @@ const symphonyHz=n=>440*2**((n-69)/12);
 function symphonyScene(g={}){
  const deep=Number.isInteger(g.mission?.dimension)&&g.mission.dimension>=0&&g.mission.dimension<10;
  const index=deep?g.mission.dimension:Math.max(0,Math.min(2,Number.isInteger(g.level)?g.level:0));
- const boss=!!g.boss,phase=boss&&g.bossPhase===2,stage=deep?Math.max(0,Math.min(2,g.mission.stage||0)):0;
+ const boss=!!g.boss,phase=boss&&g.bossPhase>=2,stage=deep?Math.max(0,Math.min(2,g.mission.stage||0)):0;
  const id=boss?(phase&&deep&&index===9?'finalDescent':phase&&!deep&&index===2?'finalStory':`b${index}`):deep?`d${index}`:['lazaro','corridor','flesh'][index];
  const fear=symphonyUnit(1-(Number.isFinite(g.sanity)?g.sanity:100)/100),speed=symphonyUnit(((g.speed||49)-49)/106);
  return {track:symphonyById.get(id),dimension:index,deep,stage,boss,phase,fear,intensity:symphonyUnit(.15+speed*.32+stage*.08+(boss?.28:0)+(phase?.22:0)+(g.attack?.1:0))};
@@ -826,10 +879,12 @@ class AbyssRenderer extends Renderer{
  beam(a,p,q,r,c,sides=6){const dx=q[0]-p[0],dy=q[1]-p[1],dz=q[2]-p[2],len=Math.hypot(dx,dy,dz);if(len<1e-6)return;const d=[dx/len,dy/len,dz/len],ref=Math.abs(d[1])>.9?[1,0,0]:[0,1,0];const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];let u=cross(d,ref);u=scale(u,1/Math.hypot(...u));const v=cross(d,u);const at=(p,t)=>p.map((x,i)=>x+r*(u[i]*Math.cos(t)+v[i]*Math.sin(t)));for(let i=0;i<sides;i++){const t=i*TAU/sides,n=(i+1)*TAU/sides;this.quad(a,at(p,t),at(p,n),at(q,n),at(q,t),scale(c,.48+.48*(.5+.5*Math.cos(t-1))));}}
  eye(a,l,x,y,z,r,accent){this.diamond(a,x,y,z,r,[.21,.095,.10]);this.diamond(a,x,y,z-r*.76,r*.48,accent);this.diamond(a,x,y,z-r*1.08,r*.20,[.98,.83,.64]);}
  enemy(a,l,o,g,z){const p=darkPalette(g),red=[.96,.14,.12],bone=[.70,.57,.43],black=[.22,.13,.19];
+ if(o.bossPart){const c=g.guardian?.color??red;this.beam(a,[g.boss.x,1.4,z+.9],[o.x,1.4,z],.17,p.metal,6);this.ring(a,l,o.x,1.4,z,.94,.13,c,0);this.eye(a,l,o.x,1.4,z-.15,.72,[.34,.96,.91]);for(let i=0;i<o.hp;i++)this.diamond(a,o.x+(i-(o.hp-1)/2)*.34,2.48,z,.12,c);return;}
  if(!o.boss){const ai=a.length,li=l.length;super.enemy(a,l,o,g,z);for(const [buf,start] of [[a,ai],[l,li]])for(let i=start;i<buf.length;i+=6){const lum=Math.max(buf[i+3],buf[i+4],buf[i+5]);const c=blend(black,p.accent,lum*.55);buf[i+3]=c[0];buf[i+4]=c[1];buf[i+5]=c[2];}const pose=enemyPose(o,g.z,g.zones);this.eye(a,l,pose.x,pose.y,z-.65,.4,red);return;}
  this.leviathan(a,l,o,g,z);
  }
  leviathan(a,l,o,g,z){
+  if(g.guardian?.variant>=3){this.abomination(a,l,o,g,z);return;}
   const level=g.bossType??g.level,x=o.x,y=1.4,t=this.stable?0:g.bossClock,phase=g.bossPhase||1;
   const count=o.parts??LEVIATHANS[level].parts,red=[.99,.19,.12],ivory=[.68,.56,.43],metal=[.22,.31,.34],flesh=[.36,.10,.14],violet=[.30,.16,.38];
   const glow=g.phaseLock>0?[.98,.78,.42]:g.attack?[1,.34,.15]:red;
@@ -855,6 +910,38 @@ class AbyssRenderer extends Renderer{
   // Visible pupil leans toward the player without shifting the actual target.
   const look=Math.max(-.25,Math.min(.25,(g.x-x)*.04));this.diamond(a,x+look,y,z-2.7,.22,[1,.86,.61]);
 
+ }
+ abomination(a,l,o,g,z){
+  const q=g.guardian,x=o.x,y=1.4,t=this.stable?0:g.bossClock,phase=g.bossPhase||1,c=q.color,p=darkPalette(g);
+  const dark=scale(c,.27),light=scale(c,.8),pt=(dx,dy,dz)=>[x+dx,y+dy,z+dz];
+  const beam=(u,v,r,col=dark)=>this.beam(a,pt(...u),pt(...v),r,col,6);
+  const ring=(r,dz,rot)=>this.ring(a,l,x,y,z+dz,r,.15,c,rot);
+  const diamond=(dx,dy,dz,r,col=dark)=>this.diamond(a,...pt(dx,dy,dz),r,col);
+  if(q.shape==='leviathan'){
+   for(let i=0;i<9;i++){const k=i/8,dz=i*1.35;diamond(Math.sin(t*.6+i*.5)*k,Math.sin(i*.7)*.8,dz,2.7-k*1.75,dark);for(const s of [-1,1])beam([0,.2,dz],[s*(3.3-k),1.2+Math.sin(t+i)*.3,dz+1],.35*(1-k*.6),light);}
+  }else if(q.shape==='monolith'){
+   for(const s of [-1,1])for(let i=0;i<4;i++){const dx=s*(1.9+i*.65);this.box(a,x+dx,y+1.6+i*.55,z+i*.45,.45,2.2+i*.55,.6,dark);beam([dx,3.7+i*.85,i*.45],[s*.7,6.6,2],.14,light);}
+   diamond(0,0,0,1.6,light);
+  }else if(q.shape==='cathedral'){
+   for(let j=0;j<4;j++)for(const s of [-1,1]){beam([s*3.4,-1,j*1.6],[s*3.1,3.1,j*1.6],.33);beam([s*3.1,3.1,j*1.6],[0,6.0,j*1.6],.30,light);}
+   for(let i=0;i<6;i++)diamond((i-2.5)*.8,3.5+Math.sin(i+t)*.22,0,.26,c);
+  }else if(q.shape==='ocelli'){
+   for(let i=0;i<12;i++){const ang=i*TAU/12+t*.3,rad=3.0+(i%2)*.65;const pp=pt(Math.cos(ang)*rad,Math.sin(ang)*rad*.74,1+i%3*.45);this.eye(a,l,...pp,.52,c);beam([0,0,1],[pp[0]-x,pp[1]-y,pp[2]-z],.15);}
+   ring(2.4,1,-t*.2);
+  }else if(q.shape==='machine'){
+   this.box(a,x,y,z+1,1.5,1.6,1.2,dark);
+   for(const s of [-1,1])for(let i=0;i<3;i++){const dy=i*1.15-.9;beam([s*1.2,dy,0],[s*3.3,dy+.5,1.8],.38,light);this.box(a,x+s*3.3,y+dy+.5,z+1.8,.47,.42,.8,dark);}
+   ring(2.8,2,t*.5);
+  }else if(q.shape==='eclipse'){
+   diamond(0,0,2,2.75,[.045,.055,.09]);
+   for(let i=0;i<3;i++)ring(3.3+i*.55,i*.75,(i%2?1:-1)*t*.55);
+   for(let i=0;i<14;i++){const ang=i*TAU/14+t*.25;diamond(Math.cos(ang)*4.4,Math.sin(ang)*3.1,1,.28+i%3*.08,light);}
+  }else{
+   diamond(0,0,2,2.3,dark);
+   for(let i=0;i<7;i++){const ang=i*TAU/7;let prev=[Math.cos(ang),Math.sin(ang),0];for(let j=1;j<=6;j++){const k=j/6,th=ang+Math.sin(t*.8+j*.8+i)*.3*k,r=1+4*k;const next=[Math.cos(th)*r,Math.sin(th)*r*.8,j*.9];beam(prev,next,.48*(1-.79*k),j%2?dark:light);prev=next;}}
+  }
+  for(let i=1;i<phase;i++)ring(1.7+i*.35,-.65+i*.3,t*.25*i);
+  this.eye(a,l,x,y,z-1.6,1.1,g.phaseLock>0?[1,.8,.42]:[1,.18,.13]);
  }
  gate(a,l,x,z){const c=[.40,.85,.82],metal=[.25,.38,.42];for(const side of [-1,1]){this.box(a,x+side*2.15,.28,z,.53,.28,.65,metal);let prev=[x+side*2.15,.3,z];for(const pt of [[x+side*2.3,2.6,z],[x+side*1.65,4.0,z],[x+side*.6,4.45,z]]){this.beam(a,prev,pt,.19,metal);this.line(l,[prev[0],prev[1],prev[2]-.22],[pt[0],pt[1],pt[2]-.22],c);prev=pt;}this.diamond(a,...prev,.19,c);}this.line(l,[x-1.6,.13,z],[x+1.6,.13,z],c);}
  customShip(a,l,g,p,reduced){const steel=g.ship?.color??[.43,.49,.51],dark=[.20,.26,.29],light=[.68,.74,.72],cyan=[.28,.86,.81];const nose=p(0,.23,1.9),ridge=p(0,.68,-.35),tail=p(0,.24,-1.3);for(const side of [-1,1]){const wing=p(side*1.6*(g.ship?.wing??1),.02,-.85),root=p(side*.43,.24,.68),rear=p(side*.42,.10,-1.25);this.tri(a,nose,root,ridge,steel);this.tri(a,root,wing,ridge,light);this.tri(a,wing,rear,ridge,dark);this.tri(a,rear,tail,ridge,steel);this.tri(a,wing,p(side*1.25,.25,-1.1),rear,steel);this.tri(a,nose,p(side*.23,.37,.45),p(side*.32,.58,-.38),[.14,.36,.38]);this.line(l,p(side*.23,.38,.45),p(side*.32,.59,-.38),cyan);this.line(l,wing,root,[.75,.39,.19]);this.quad(a,p(side*.24,.06,-1.35),p(side*.46,.06,-1.35),p(side*.46,.28,-1.35),p(side*.24,.28,-1.35),cyan);if(!reduced)this.tri(a,p(side*.24,.12,-1.36),p(side*.46,.12,-1.36),p(side*.35,.12,-2.3-(g.speed-49)*.013),cyan);}}
@@ -899,7 +986,7 @@ class AbyssRenderer extends Renderer{
  }
 }
 class AbyssAudio extends AudioEngine{
- event(e){if(e.startsWith('weapon-')){const spec={missile:[95,55,.24,'sawtooth'],plasma:[160,65,.19,'triangle'],laser:[910,320,.09,'sine'],chain:[680,145,.13,'square'],time:[250,72,.25,'sine'],singularity:[72,28,.32,'triangle'],entropy:[260,66,.19,'sawtooth'],antimatter:[52,110,.38,'triangle']}[e.slice(7)];if(!spec)return super.event('fire');const [f,to,d,type]=spec;this.tone({f,to,d,type,v:.04},this.ctx?.currentTime,'effects');return;}if(e.startsWith('madness-')){if(this.anomalies===false)return;const m={'madness-echo':[220,166,.9],'madness-breath':[54,42,1.5],'madness-ghost':[330,210,1.1],'madness-fold':[135,91,1.2],'madness-watcher':[65,37,1.6]}[e];if(m){const [f,to,d]=m,t=this.ctx?.currentTime;this.tone({f,to,d,type:'sine',v:.055},t,'effects');this.tone({f:f*1.013,to:to*1.02,d,type:'triangle',v:.024},t,'effects');}return;}const spec={'boss-warning':[150,440,.30,'triangle'],'boss-strike':[110,38,.44,'sawtooth'],'boss-phase':[75,310,.65,'triangle'],'boss-break':[220,44,.32,'square']}[e];if(!spec)return super.event(e);const [f,to,d,type]=spec;this.tone({f,to,d,type,v:.10},this.ctx?.currentTime,'effects');}
+ event(e){if(e.startsWith('guardian-')){const q=ABOMINATIONS[Number(e.slice(9))];if(q){this.tone({f:q.tone,to:q.tone*.62,d:.48,type:'triangle',v:.05},this.ctx?.currentTime,'effects');return;}}if(e.startsWith('weapon-')){const spec={missile:[95,55,.24,'sawtooth'],plasma:[160,65,.19,'triangle'],laser:[910,320,.09,'sine'],chain:[680,145,.13,'square'],time:[250,72,.25,'sine'],singularity:[72,28,.32,'triangle'],entropy:[260,66,.19,'sawtooth'],antimatter:[52,110,.38,'triangle']}[e.slice(7)];if(!spec)return super.event('fire');const [f,to,d,type]=spec;this.tone({f,to,d,type,v:.04},this.ctx?.currentTime,'effects');return;}if(e.startsWith('madness-')){if(this.anomalies===false)return;const m={'madness-echo':[220,166,.9],'madness-breath':[54,42,1.5],'madness-ghost':[330,210,1.1],'madness-fold':[135,91,1.2],'madness-watcher':[65,37,1.6]}[e];if(m){const [f,to,d]=m,t=this.ctx?.currentTime;this.tone({f,to,d,type:'sine',v:.055},t,'effects');this.tone({f:f*1.013,to:to*1.02,d,type:'triangle',v:.024},t,'effects');}return;}const spec={'boss-warning':[150,440,.30,'triangle'],'boss-strike':[110,38,.44,'sawtooth'],'boss-phase':[75,310,.65,'triangle'],'boss-break':[220,44,.32,'square']}[e];if(!spec)return super.event(e);const [f,to,d,type]=spec;this.tone({f,to,d,type,v:.10},this.ctx?.currentTime,'effects');}
 
  constructor(factory){super(factory);this.scene=null;this.ambientNext=0;this.pulse=0;}
  select(level){this.level=level;this.scene=null;this.clear('music');this.clear('ambient');this.step=0;this.next=0;this.ambientNext=0;this.pulse=0;}
