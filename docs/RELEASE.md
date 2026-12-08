@@ -1,3 +1,7 @@
+# THE UNSPEAKABLE 1.0.0-rc.13 — candidata de horror
+
+Encuentros opcionales en dimensiones identificadas. R / R3 / ANA investiga una vez por encuentro si hay 30 energía; +8 cordura, nota de sesión. Sin penalización por ignorar. La opción de anomalías desactiva geometría y los ecos de audio tienen control separado; el aviso de análisis permanece legible. No es GOLD. Las cifras de CI inferiores son históricas.
+
 # COMBAT EVOLUTION 1.0.0-rc.12 — candidata de combate
 
 Controles opcionales: Mayús/LB impulso, Ctrl/LT freno, Q/X + dirección esquiva, E/Y barrera, F/RB misil. La energía y los enfriamientos se reinician en cada incursión. El impulso y el frenado se desactivan contra guardianes; la barrera absorbe un impacto, no concede invulnerabilidad permanente. Verificar controles reales y equilibrio. No es GOLD. Las cifras de CI inferiores son históricas.
