@@ -30,3 +30,6 @@ Completar los doce contratos, comprobar rangos y objetivos secundarios, fallar v
 
 ## RC4 ABOMINATION — aceptación adicional
 Derrotar los diez guardianes de DESCENT con distintos armamentos. Probar destrucción de cada módulo lateral por separado y victoria directa sobre núcleo, fases, efectos de ataques, legibilidad y sonido. Verificar regresión de TRANSMISSION, TACTICAL y supervivencia. No publicar Pages sin confirmación de los derechos.
+
+## RC5 UNKNOWN — aceptación adicional
+Recoger señales en las primeras rutas de cada dimensión, artefactos en las segundas, comprobar el umbral de cordura y los miméticos. Terminar con éxito para archivar; perder para comprobar que no se guardan. Desbloquear y completar las tres frecuencias, verificar que no avanzan DESCENT, exportar/importar el archivo y comprobar legibilidad y sonido. El despliegue conserva la protección de redistribución.

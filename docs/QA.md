@@ -39,3 +39,6 @@ Pruebas añadidas para los contratos, condiciones de fallo, persistencia y simul
 
 ## RC4 ABOMINATION
 Regresión de los diez perfiles, zonas seguras, impacto real contra módulos, umbrales, cadencia, geometría y audio. Consultar CI para resultado efectivo. Pendientes: evaluación humana y GPU física, mando y despliegue. Los módulos son dos blancos laterales, no hitboxes de todos los apéndices; el daño al núcleo no exige destruirlos.
+
+## RC5 UNKNOWN
+Pruebas de recogida real, bloqueo por cordura, miméticos, normalización, aislamiento de progresión, semilla reproducible, geometría y simulación de rutas secretas. Consultar Actions para el resultado efectivo. Pendiente evaluación visual, humana y hardware físico. Las apariciones no hostiles son decorativas; las rutas secretas reutilizan guardianes y recursos procedurales.
