@@ -54,3 +54,6 @@ Pruebas de perfiles, geometría de proyectiles/naves, límites de partículas, i
 
 ## RC9 ENDGAME
 Pruebas de logros y normalización, aislamiento de partidas personalizadas, registro de enemigos realmente derrotados, desbloqueo por final, simulación de 30 rutas NG+ y tres desafíos, importación STUDIO y copia de guardados. Consultar Actions para el resultado efectivo. Pendientes: pruebas reales de navegador, hardware, mando y autorización de redistribución. No se certifica GOLD.
+
+## RC10 FINAL ACCEPTANCE
+RC9 main: Quality 328/328, compilación reproducible; Pages omitido. RC10 incorpora regresiones de importación incompleta, perfiles inválidos, comprobación de módulos/HTML y navegación. Browser acceptance será una prueba independiente con Chromium automatizado, incluyendo PWA local; no equivale a hardware físico ni a una partida humana. Consultar el resultado real de cada workflow, no asumir éxito.

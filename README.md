@@ -1,5 +1,5 @@
 # SPECTRAL ENGINE 404 + ABYSSAL SIGNAL 404
-## v1.0.0-rc.9 — ARSENAL (BEYOND THE VOID)
+## v1.0.0-rc.10 — FINAL ACCEPTANCE (BEYOND THE VOID)
 
 No es una certificación GOLD. La publicación está bloqueada por defecto hasta confirmar derechos de redistribución. Consulta `docs/RELEASE.md`.
 
@@ -71,3 +71,6 @@ Iluminación local del suelo alrededor de proyectiles, puertas, impactos y guard
 
 ### RC9 ENDGAME
 Tras elegir un final de CHRONICLES se desbloquean Nueva partida+ (30 rutas reforzadas, +25% vida de guardianes, enemigos con HP adicional, sin suministros defensivos ni recuperación automática) y tres desafíos independientes: Apagón, Horda y Último eco. Se conservan naves, armas y mejoras, y los récords son independientes. El Registro del piloto incluye 50 logros, estadísticas desde RC9, dominio de las doce armas (cinco victorias con cada una), bestiario de 30 tipos de enemigos y fichas de 10 guardianes, finales registrados y dos distinciones por completar NG+ o los tres desafíos. Los logros de progreso histórico se derivan de los guardados existentes; no se inventan estadísticas de partidas anteriores. Las distinciones son reconocimientos de texto, no nuevas ventajas ni créditos. El modo STUDIO permite importar JSON de esquema 1 (máximo 500 KB) y jugar el mapa validado en una sesión independiente, sin registrar logros, economía o campaña ni ejecutar código del archivo. Los mapas no se incluyen en las copias de seguridad; se mantienen en memoria hasta cerrar la página. Reiniciar CHRONICLES conserva los finales previamente registrados. Todo el registro de progreso es local, no una clasificación online ni logros de Steam.
+
+### RC10 FINAL ACCEPTANCE
+Candidata de estabilización: protección frente a copias de seguridad incompletas, selección de armas inválidas, reanudación tras restauración del contexto, foco de controles, paso fijo detenido al terminar y menor frecuencia de renderizado en menú/pausa. No se declaran FPS ni certificación GOLD. Consulta el workflow Quality y Browser acceptance para el resultado efectivo y `docs/RELEASE.md` para los criterios manuales pendientes.
