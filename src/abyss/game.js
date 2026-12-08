@@ -71,7 +71,7 @@ export class AbyssGame extends RailGame{
   if(this.gates>beforeGates){this.scanCount+=this.gates-beforeGates;this.sanity=clamp(this.sanity+7,0,100);}
   if(this.shields<beforeShields)this.sanity=clamp(this.sanity-16*(beforeShields-this.shields),0,100);
   if(this.z>this.routeLength*.31)this.sanity=clamp(this.sanity-dt*(this.boss?1.1:.35)*this.sanityDrain,0,100);
-  if(this.boss?.done&&this.boss.hp<=0&&this.status==='playing'){this.status='won';for(const p of this.weakPoints)p.done=true;this.attack=null;this.strike=null;this.emit('win');this.radio.push('FRECUENCIA SELLADA.');}
+  if(this.boss?.done&&this.boss.hp<=0&&this.status==='playing'){this.status='won';for(const p of this.weakPoints)p.done=true;this.attack=null;this.strike=null;this.emit('win');if(this.guardian)this.emit('titan-defeat-'+this.guardian.variant);this.radio.push('FRECUENCIA SELLADA.');}
   updateMadness(this,dt);updateHorror(this,dt,input);
   // Pulse does not grant victory: a boss must lose its HP to the weapon.
   if(this.boss?.done&&this.boss.hp>0)this.boss.done=false;

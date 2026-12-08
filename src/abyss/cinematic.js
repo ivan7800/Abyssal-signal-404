@@ -1,3 +1,4 @@
+import {titanProfile} from './leviathan.js';
 // CINEMATIC: deterministic presentation only; never alters collision or simulation state.
 const cinemaClamp=(x,a,b)=>Math.max(a,Math.min(b,Number.isFinite(x)?x:a));
 const cinemaFreeze=rows=>Object.freeze(rows.map(r=>Object.freeze({...r,color:Object.freeze(r.color)})));
@@ -55,9 +56,9 @@ export function cinemaCollapse(age,budget){
  return Array.from({length:budget.collapse},(_,i)=>{const a=i*2.399963,dist=.8+t*(2+i%7*.75);return {x:Math.cos(a)*dist,y:Math.sin(a)*dist*.7+1.4,z:Math.cos(a*2.1)*dist,size:Math.max(.025,(.14+i%4*.09)*fade),fade};});
 }
 export function cinemaNotice(g,state){
- if(state==='result')return {title:g.status==='won'?'EXTRACCIÓN CONFIRMADA':'SEÑAL PERDIDA',detail:g.status==='won'?'Expediente actualizado · '+Math.round(g.score)+' puntos':'Integridad agotada · revisa tu estrategia'};
+ if(state==='result')return {title:g.status==='won'?'EXTRACCIÓN CONFIRMADA':'SEÑAL PERDIDA',detail:g.status==='won'?(g.boss?.done&&titanProfile(g.guardian)?titanProfile(g.guardian).ending+' · ':'Expediente actualizado · ')+Math.round(g.score)+' puntos':'Integridad agotada · revisa tu estrategia'};
  if(state!=='playing')return null;
- if(g.boss&&g.bossClock<2.2)return {title:g.mission.boss,detail:'CONTACTO · GUARDIÁN'};
+ if(g.boss&&g.bossClock<2.2)return {title:g.mission.boss,detail:'CONTACTO · '+(titanProfile(g.guardian)?.intro??'GUARDIÁN')};
  if(g.boss&&g.phaseLock>0)return {title:'FASE '+g.bossPhase,detail:'LA ENTIDAD SE TRANSFORMA'};
  if(g.time<2.6)return {title:g.mission.chronicleTitle??g.mission.name,detail:g.mission.subtitle??'INICIANDO INCURSIÓN'};
  return null;

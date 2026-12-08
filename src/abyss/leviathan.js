@@ -52,6 +52,7 @@ export function guardianWeakPoints(profile){
  return [-1,1].map((side,i)=>({id:1000+i,kind:'anchor',bossPart:true,side,x:side*profile.span,z:0,hp:profile.partHp,maxHp:profile.partHp,done:false}));
 }
 export function guardianAttack(profile,phase,number,playerX,broken=0){
+ if(phase===profile.phases&&number%4===3){const special=titanAttack(profile,number,playerX,broken);if(special)return special;}
  const lane=(x,width)=>({x:bound(x),width});let bands,label,type=profile.attack;
  const alternate=number%2===1,wide=Math.min(.55,(phase-1)*.18),side=number%4<2?-1:1;
  switch(type){
@@ -68,4 +69,31 @@ export function guardianAttack(profile,phase,number,playerX,broken=0){
  }
  const duration=1.85+broken*.15;
  return {type,label,bands,x:bands[0].x,remaining:duration,duration};
+}
+
+// TITANS: authored anatomy, final-phase telegraphs and defeat presentation.
+export const TITANS=Object.freeze([
+ ['reactor','Corazón de acero','Reactor despresurizado','Corona térmica',6,1.05,0],
+ ['orbital','Pupila imposible','Órbitas quebradas','Paralaje',5,1.14,1],
+ ['jaw','Mandíbula de Lázaro','Mandíbula colapsada','Dentellada',7,1.02,2],
+ ['leviathan','Marea viviente','Leviatán disuelto','Marea inversa',8,1.25,3],
+ ['monolith','Plano definitivo','Monolitos derrumbados','Prisma invertido',4,1.18,1],
+ ['cathedral','Bóveda de los muertos','Bóveda silenciada','Último salmo',5,1.24,2],
+ ['ocelli','Ojos del infinito','Coro cegado','Iris múltiple',9,1.12,0],
+ ['machine','Forja causal','Forja apagada','Prensa doble',6,1.16,3],
+ ['eclipse','Estrella sin luz','Eclipse extinguido','Corona del vacío',8,1.3,1],
+ ['root','Origen imposible','Membrana desgarrada','Cicatriz primordial',10,1.22,2]
+].map(([shape,intro,ending,attack,limbs,scale,pattern],id)=>Object.freeze({id,shape,intro,ending,attack,limbs,scale,pattern})));
+export function titanProfile(guardian){const i=guardian?.variant;return Number.isInteger(i)&&i>=0&&i<TITANS.length?TITANS[i]:null;}
+export function titanAttack(profile,number,playerX,broken=0){
+ const q=titanProfile(profile);if(!q)return null;
+ const side=number%8===3?-1:1,band=(x,width)=>({x:bound(x),width});
+ const bands=[[band(playerX,2.7),band(side*7,1.35)],[band(-7,2.2),band(7,2.2)],[band(0,4.4)],[band(side*4.8,2.5),band(-side*1.6,1.4)]][q.pattern];
+ const duration=2.15+Math.max(0,Math.min(2,broken))*.15;
+ return {type:'titan-'+q.id,label:q.attack.toUpperCase()+' · EVITA LAS FRANJAS',bands,x:bands[0].x,remaining:duration,duration};
+}
+export function titanCollapse(profile,age,count,reduced=false){
+ const q=titanProfile(profile);if(!q||!Number.isFinite(age)||age<0||age>=2.4)return [];
+ const n=Math.max(0,Math.min(48,Math.floor(count)||0)),fade=1-age/2.4,t=reduced?0:age;
+ return Array.from({length:n},(_,i)=>{const a=i*2.399963+q.id*.43,r=(.65+t*(2+i%5*.6))*q.scale,p=q.pattern;return {x:Math.cos(a)*r*(p===3?1.4:1),y:1.4+Math.sin(a)*r*(p===1?.4:.8)+(p===2?t*1.3:0),z:Math.sin(a*1.7)*r+(p===3?t*2:0),size:Math.max(.025,(.14+i%4*.06)*fade),fade};});
 }
