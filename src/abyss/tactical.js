@@ -2,7 +2,7 @@ import {AbyssGame} from './game.js';
 import {DESCENT_MISSIONS} from './descent.js';
 import {enemyPose,lateralDelta} from '../engine/core.js';
 
-const cards=[
+const tacticalCards=[
  ['assault','Asalto','Destruye tres núcleos hostiles',3,'kill'],
  ['escape','Huida','Cruza cuatro umbrales para romper la persecución',4,'gate'],
  ['rescue','Rescate','Recoge tres cápsulas de supervivientes',3,'pickup'],
@@ -16,7 +16,7 @@ const cards=[
  ['relic','Recolección','Recupera cuatro reliquias de energía',4,'pickup'],
  ['leviathan','Leviatán','Cruza tres umbrales internos y destruye el guardián',3,'gate']
 ];
-export const TACTICAL_MISSIONS=Object.freeze(cards.map(([id,title,brief,required,kind],i)=>{
+export const TACTICAL_MISSIONS=Object.freeze(tacticalCards.map(([id,title,brief,required,kind],i)=>{
  const base=DESCENT_MISSIONS[(i%10)*3+(id==='leviathan'?2:0)];
  const count=id==='escort'?4:required,length=1100+(id==='leviathan'?400:0),objects=[];
  const add=(kind,x,z,role)=>objects.push({kind,x,z,phase:0,...(role?{tacticalRole:role}:{})});
