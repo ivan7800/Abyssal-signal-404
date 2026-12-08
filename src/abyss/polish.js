@@ -20,3 +20,38 @@ export function polishImport(text){if(typeof text!=='string'||text.length>250000
  if(!Number.isInteger(r.unlocked)||r.unlocked<0||r.unlocked>2||!Number.isSafeInteger(r.best)||r.best<0||!Array.isArray(r.records)||!r.descent||!Array.isArray(r.descent.scores)||r.descent.scores.length>30||!r.descent.scores.every(n=>Number.isSafeInteger(n)&&n>=0)||typeof r.descent.weapon!=='string'||typeof r.training!=='boolean'||!r.survival||typeof r.survival!=='object'||Array.isArray(r.survival))throw new Error('Copia incompleta o dañada; no se ha modificado el progreso');
  return polishNormalize(r);}
 export function polishExport(save){return JSON.stringify({format:'abyssal-signal-save',version:1,progress:polishNormalize(save)},null,2);}
+
+// RC18: bounded, deterministic input journal; no arbitrary game-state deserialization.
+export const DIRECTOR_LIMIT=36000;
+const directorKeys=['fire','jump','thrust','brake','evade','barrier','secondary','investigate'];
+export function directorFingerprint(save){return JSON.stringify([save.records,save.unlocked,save.chronicles,save.descent,save.hangar]);}
+export function directorCreate(mode,index,difficulty,save){
+ if(!['story','descent'].includes(mode)||!Number.isInteger(index)||index<0||index>=(mode==='story'?3:30)||!['relaxed','balanced','classic'].includes(difficulty))return null;
+ return {version:1,mode,index,difficulty,fingerprint:directorFingerprint(save),ticks:0,rows:[]};
+}
+export function directorRecord(j,input){
+ if(!j||j.ticks>=DIRECTOR_LIMIT)return false;
+ const axis=Number.isFinite(input.axis)?Math.max(-1,Math.min(1,input.axis)):0,mask=directorKeys.reduce((n,k,i)=>n+(input[k]?2**i:0),0),last=j.rows.at(-1);
+ if(last&&last[0]===axis&&last[1]===mask)last[2]++;else j.rows.push([axis,mask,1]);j.ticks++;return true;
+}
+export function directorInput(row){return {axis:row[0],...Object.fromEntries(directorKeys.map((k,i)=>[k,!!(row[1]&(2**i))]))};}
+export function directorRead(raw,save){
+ if(typeof raw!=='string'||raw.length>1200000)return null;
+ try{const j=JSON.parse(raw),expected=directorCreate(j.mode,j.index,j.difficulty,save);if(!expected||j.version!==1||j.fingerprint!==expected.fingerprint||!Number.isInteger(j.ticks)||j.ticks<1||j.ticks>DIRECTOR_LIMIT||!Array.isArray(j.rows)||j.rows.length>j.ticks)return null;
+ let sum=0;for(const r of j.rows){if(!Array.isArray(r)||r.length!==3||!Number.isFinite(r[0])||Math.abs(r[0])>1||!Number.isInteger(r[1])||r[1]<0||r[1]>255||!Number.isInteger(r[2])||r[2]<1||r[2]>DIRECTOR_LIMIT)return null;sum+=r[2];if(sum>j.ticks)return null;}
+ return sum===j.ticks?{...expected,ticks:j.ticks,rows:j.rows}:null;}catch{return null;}
+}
+export function directorReplay(g,j,cursor,budget=240){
+ let remaining=Math.max(0,Math.min(600,Math.floor(budget)||0));
+ while(remaining--&&cursor.row<j.rows.length&&g.status==='playing'){
+  const r=j.rows[cursor.row];g.step(1/120,directorInput(r));g.events.length=0;g.radio.length=0;cursor.ticks++;cursor.offset++;if(cursor.offset===r[2]){cursor.row++;cursor.offset=0;}
+ }
+ return cursor.row===j.rows.length||g.status!=='playing';
+}
+export function directorPerf(state,dt,ceiling='high',adaptive=false){
+ const levels=['low','balanced','high'],cap=Math.max(0,levels.indexOf(ceiling)),s=state??{fps:60,low:0,high:0,quality:levels[cap]};
+ if(!Number.isFinite(dt)||dt<=0||dt>.25)return {...s,low:0,high:0,quality:adaptive?s.quality:levels[cap]};
+ const fps=s.fps+(1/dt-s.fps)*Math.min(1,dt*2);let i=Math.max(0,Math.min(cap,levels.indexOf(s.quality))),low=fps<38?s.low+dt:0,high=fps>56?s.high+dt:0;
+ if(!adaptive){i=cap;low=high=0;}else if(low>=2&&i>0){i--;low=high=0;}else if(high>=10&&i<cap){i++;low=high=0;}
+ return {fps,low,high,quality:levels[i]};
+}

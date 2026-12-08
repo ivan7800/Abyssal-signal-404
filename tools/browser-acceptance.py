@@ -87,6 +87,31 @@ def acceptance(browser, backend, name):
     file_input(page,"#backupImport","invalid.json",b'{"format":"abyssal-signal-save","version":1,"progress":{}}')
     expect(page.locator("#backupStatus")).to_contain_text("No se ha importado")
     assert page.evaluate("localStorage.getItem('abyssal-signal-404-v01')")==before
+    # RC18: actual pause, journal persistence, reload, deterministic recovery.
+    page.locator("#mission").select_option("0")
+    page.locator("#start").click()
+    state(page,"playing")
+    page.keyboard.down("Space")
+    page.wait_for_timeout(800)
+    page.keyboard.up("Space")
+    page.keyboard.press("Escape")
+    state(page,"paused")
+    page.wait_for_timeout(120)
+    journal=page.evaluate("JSON.parse(localStorage.getItem('abyssal-incursion-rc18-v1'))")
+    assert journal["mode"]=="descent" and journal["index"]==0 and journal["ticks"]>0
+    progress=page.locator("#progress").get_attribute("style")
+    page.reload()
+    ready(page,backend)
+    expect(page.locator("#directorRecovery")).to_be_visible()
+    page.locator("#directorResume").click()
+    state(page,"paused")
+    expect(page.locator("#progress")).to_have_attribute("style",progress)
+    expect(page.locator("#desc")).to_contain_text("Incursión recuperada")
+    assert page.evaluate("localStorage.getItem('abyssal-signal-404-v01')")==before
+    page.locator("#exit").click()
+    state(page,"menu")
+    assert page.evaluate("localStorage.getItem('abyssal-incursion-rc18-v1')") is None
+    print(name+": campaign journal recovered after reload without duplicating progression",flush=True)
     # Export an actual browser download.
     page.locator("details").filter(has=page.get_by_text("Copias de seguridad",exact=True)).locator("summary").click()
     with page.expect_download() as downloaded:
