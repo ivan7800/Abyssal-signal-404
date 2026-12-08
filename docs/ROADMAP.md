@@ -29,3 +29,6 @@
 
 - RC5 UNKNOWN — señales, artefactos, tres frecuencias ocultas, miméticos y encuentros procedurales. Pendiente aceptación humana.
 - RC6 ROGUELITE — expediciones y artefactos equipables.
+
+- RC6 ROGUELITE — generación por semilla, expediciones, desafío diario, Boss Rush, treinta reliquias en diez familias y especializaciones permanentes. Pendiente aceptación humana.
+- RC7 CHRONICLES — integración narrativa de DESCENT.

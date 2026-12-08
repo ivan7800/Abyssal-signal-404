@@ -33,3 +33,6 @@ Derrotar los diez guardianes de DESCENT con distintos armamentos. Probar destruc
 
 ## RC5 UNKNOWN — aceptación adicional
 Recoger señales en las primeras rutas de cada dimensión, artefactos en las segundas, comprobar el umbral de cordura y los miméticos. Terminar con éxito para archivar; perder para comprobar que no se guardan. Desbloquear y completar las tres frecuencias, verificar que no avanzan DESCENT, exportar/importar el archivo y comprobar legibilidad y sonido. El despliegue conserva la protección de redistribución.
+
+## RC6 ROGUELITE — aceptación adicional
+Superar varios sectores encadenados, elegir cada tipo de reliquia y confirmar cambios de atributos; comprobar abandono voluntario, derrota, desafío diario y los diez guardianes. Verificar los récords y las especializaciones en exportación/importación, la independencia de la economía de DESCENT y los controles en teclado, táctil y mando. Mantener el requisito de autorización de redistribución.

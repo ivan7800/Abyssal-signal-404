@@ -42,3 +42,6 @@ Regresión de los diez perfiles, zonas seguras, impacto real contra módulos, um
 
 ## RC5 UNKNOWN
 Pruebas de recogida real, bloqueo por cordura, miméticos, normalización, aislamiento de progresión, semilla reproducible, geometría y simulación de rutas secretas. Consultar Actions para el resultado efectivo. Pendiente evaluación visual, humana y hardware físico. Las apariciones no hostiles son decorativas; las rutas secretas reutilizan guardianes y recursos procedurales.
+
+## RC6 ROGUELITE
+Pruebas de semilla y geometría, elección de reliquias, acumulación de efectos, récords, especializaciones, migración JSON, desafío diario y Boss Rush. Consultar Actions para el resultado efectivo. Pendientes: pruebas humanas y hardware físico. Las reliquias son variantes de diez efectos, no treinta mecánicas independientes; no hay clasificación online ni persistencia de una expedición activa.
