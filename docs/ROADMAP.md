@@ -38,3 +38,6 @@
 
 - RC8 CINEMATIC — iluminación local, atmósfera, doce perfiles de proyectiles, seis siluetas, efectos y presentación narrativa no bloqueante. Pendiente aceptación visual y rendimiento físico.
 - RC9 ENDGAME — desafíos, estadísticas, nueva partida+ y contenido final.
+
+- RC9 ENDGAME — NG+ de treinta rutas, tres desafíos, cincuenta logros, registro, bestiario e importación de niveles STUDIO. Pendiente aceptación humana.
+- 1.0 GOLD — auditoría final y publicación autorizada.
