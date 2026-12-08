@@ -41,3 +41,6 @@
 @media(prefers-reduced-motion:reduce){#cinemaNotice,#panel{animation:none!important}}
 :root[data-motion=reduced] #panel,:root[data-motion=reduced] #cinemaNotice{animation:none!important}
 :root[data-motion=reduced] #panel button,:root[data-motion=reduced] .bar i{transition:none!important}
+
+/* ENDGAME archive */
+#endArchive p{margin:6px 0;line-height:1.55}#endReward{color:#9ce6dc;font-weight:700}#endArchive details{margin-top:8px}#endArchive .controls p{border-bottom:1px solid #66858a35;padding:4px 0}
