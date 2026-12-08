@@ -142,6 +142,7 @@ def mobile_acceptance(browser):
     expect(page.locator("#touch")).to_be_visible()
     session=ctx.new_cdp_session(page)
     for action,label in [("left","Muévete a la izquierda"),("right","Muévete a la derecha"),("fire","Dispara manualmente"),("jump","Salta")]:
+        assert page.locator('[data-action="'+action+'"]').count()==1
         box=page.locator('[data-action="'+action+'"]').bounding_box()
         point={"x":box["x"]+box["width"]/2,"y":box["y"]+box["height"]/2}
         session.send("Input.dispatchTouchEvent",{"type":"touchStart","touchPoints":[point]})
