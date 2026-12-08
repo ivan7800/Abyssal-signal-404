@@ -1,3 +1,8 @@
+# QA local — 1.0.0-rc.2 ARSENAL
+- 252/252 pruebas Node, 240 heredadas y 12 nuevas. Cubren desbloqueos, normalización, economía, los 20 rangos, copia de progreso, atributos de naves, efectos reales de cada arma y geometría finita.
+- Chromium en software: arranque, doce armas, seis naves, importación de guardado de prueba, compra de un rango, equipamiento, inicio y disparo, pausa y bloqueo de cambios durante pausa, arranque del editor. No se afirma que la partida de prueba sea una victoria real.
+- Pendiente escucha humana de nuevos efectos, WebGL físico, mando y móvil, rendimiento, despliegue y licencia de redistribución. Se conserva el bloqueo de Pages.
+
 # QA local — 1.0.0-rc.1 COMPLETE EDITION
 - Baseline 0.9: 234/234, repetidas en este entorno. RC1: 240/240, 0 fallos; seis pruebas adicionales (versionado, iconos y precaché, condición de distribución, saneamiento de campos, y simulación de 30 rutas en Exploración y Pesadilla). Incursión ya cubierta por pruebas heredadas. No se han medido FPS ni duración humana.
 - Correcciones: se rechaza restaurar progreso si el estado cambia a partida activa durante lectura asíncrona; Start de mando respeta botón deshabilitado; pausa con P mayúscula; indicador de backend actualizado al recuperar contexto; editor detiene prueba si se oculta la página. Los cambios de guardado no alteran su esquema.

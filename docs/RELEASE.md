@@ -1,4 +1,4 @@
-# Complete Edition 1.0.0-rc.1 — aceptación
+# ARSENAL 1.0.0-rc.2 — aceptación
 
 Candidata local del motor especializado en raíles SPECTRAL ENGINE 404 y su juego de referencia ABYSSAL SIGNAL 404. No es una certificación GOLD ni una autorización de distribución. Conserva los modos, la arquitectura y los identificadores de guardado de POLISH. No se declara una API estable de motor generalista.
 
@@ -11,10 +11,10 @@ Candidata local del motor especializado en raíles SPECTRAL ENGINE 404 y su jueg
 6. Para la prueba HTTP local: `python3 -m http.server 8080 --bind 127.0.0.1` (Windows: `py -3 -m http.server 8080 --bind 127.0.0.1`). Visitar http://127.0.0.1:8080. Probar instalación PWA si el navegador la ofrece; precargar y comprobar offline tras completar la instalación. No se ha certificado PWA todavía.
 
 ## Publicación
-El ZIP Hypersignal original no incluye LICENSE. Antes de subir incluso a un repositorio público, confirmar titularidad y permisos de redistribución, avisos y licencia aplicable. No se inventa una licencia. Mantener el repositorio local/privado hasta aclarar estos derechos. Si el usuario está autorizado, crear repositorio, subir el contenido extraído, ejecutar CI, configurar Pages como GitHub Actions y establecer la variable del repositorio `REDISTRIBUTION_APPROVED=true` solo tras confirmar autorización. La variable únicamente habilita el workflow; no sustituye los permisos jurídicos. Comprobar resultado de Actions, URL publicada, PWA y partidas reales. Ningún repositorio se ha creado ni publicado en esta entrega.
+El ZIP Hypersignal original no incluye LICENSE. Antes de subir incluso a un repositorio público, confirmar titularidad y permisos de redistribución, avisos y licencia aplicable. No se inventa una licencia. Mantener el repositorio local/privado hasta aclarar estos derechos. Si el usuario está autorizado, crear repositorio, subir el contenido extraído, ejecutar CI, configurar Pages como GitHub Actions y establecer la variable del repositorio `REDISTRIBUTION_APPROVED=true` solo tras confirmar autorización. La variable únicamente habilita el workflow; no sustituye los permisos jurídicos. Comprobar resultado de Actions, URL publicada, PWA y partidas reales. El repositorio de destino es https://github.com/ivan7800/Abyssal-signal-404. La comprobación de despliegue sigue siendo independiente de la subida de código.
 
 ## Criterios de promoción a GOLD
-- [x] Regresión Node: 240/240.
+- [x] Regresión Node: 252/252.
 - [x] Simulación de los 30 recorridos en las tres dificultades.
 - [x] HTML autónomo reproducible; juego y editor en Chromium software.
 - [ ] WebGL en hardware real y rendimiento.

@@ -8,5 +8,15 @@
 - 0.7 DESCENT — 30 rutas, diez dimensiones y guardianes, cuatro armas, tres rangos y cinco logros. Completada; supervivencia añadida en 0.9.
 - 0.8 COSMIC SYMPHONY — 25 partituras procedurales, capas adaptativas, ambiente, mezcla de tres canales. Completada.
 - 0.9 POLISH — Tutorial, supervivencia, copias y accesibilidad. Completada.
-- 1.0 RC1 — Auditoría de distribución y regresión. Candidata actual, pendiente de aceptación.
+- 1.0 RC1 — Auditoría de distribución y regresión. Base de aceptación.
 - 1.0 GOLD — Solo tras campaña completa, pruebas y aceptación de publicación. DESCENT tiene 30 rutas y diez dimensiones; los tres finales pertenecen a TRANSMISSION. Duración objetivo y aceptación humana no verificadas.
+
+## BEYOND THE VOID
+- RC2 ARSENAL: doce armas, seis naves, hangar, economía y veinte rangos. Primera ampliación.
+- RC3 TACTICAL: objetivos de misión variados.
+- RC4 ABOMINATION: guardianes únicos y puntos débiles.
+- RC5 UNKNOWN: secretos y exploración.
+- RC6 ROGUELITE: expediciones procedurales y artefactos.
+- RC7 CHRONICLES: narrativa ampliada.
+- RC8 CINEMATIC: efectos, interfaz y audio.
+- GOLD: aceptación humana y técnica.
