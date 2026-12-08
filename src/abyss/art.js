@@ -24,7 +24,7 @@ export class AbyssRenderer extends Renderer{
  eye(a,l,x,y,z,r,accent){this.diamond(a,x,y,z,r,[.21,.095,.10]);this.diamond(a,x,y,z-r*.76,r*.48,accent);this.diamond(a,x,y,z-r*1.08,r*.20,[.98,.83,.64]);}
  enemy(a,l,o,g,z){const p=darkPalette(g),red=[.96,.14,.12],bone=[.70,.57,.43],black=[.22,.13,.19];
  if(o.bossPart){const c=g.guardian?.color??red;this.beam(a,[g.boss.x,1.4,z+.9],[o.x,1.4,z],.17,p.metal,6);this.ring(a,l,o.x,1.4,z,.94,.13,c,0);this.eye(a,l,o.x,1.4,z-.15,.72,[.34,.96,.91]);for(let i=0;i<o.hp;i++)this.diamond(a,o.x+(i-(o.hp-1)/2)*.34,2.48,z,.12,c);return;}
- if(!o.boss){const ai=a.length,li=l.length;super.enemy(a,l,o,g,z);for(const [buf,start] of [[a,ai],[l,li]])for(let i=start;i<buf.length;i+=6){const lum=Math.max(buf[i+3],buf[i+4],buf[i+5]);const c=blend(black,p.accent,lum*.55);buf[i+3]=c[0];buf[i+4]=c[1];buf[i+5]=c[2];}const pose=enemyPose(o,g.z,g.zones);this.eye(a,l,pose.x,pose.y,z-.65,.4,red);return;}
+ if(!o.boss){if(o.elite){this.ring(a,l,o.x,1.4,z,1.9,.12,[1,.65,.16],0);}const ai=a.length,li=l.length;super.enemy(a,l,o,g,z);for(const [buf,start] of [[a,ai],[l,li]])for(let i=start;i<buf.length;i+=6){const lum=Math.max(buf[i+3],buf[i+4],buf[i+5]);const c=blend(black,p.accent,lum*.55);buf[i+3]=c[0];buf[i+4]=c[1];buf[i+5]=c[2];}const pose=enemyPose(o,g.z,g.zones);this.eye(a,l,pose.x,pose.y,z-.65,.4,red);return;}
  this.leviathan(a,l,o,g,z);
  }
  leviathan(a,l,o,g,z){

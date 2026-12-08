@@ -1,5 +1,5 @@
 # SPECTRAL ENGINE 404 + ABYSSAL SIGNAL 404
-## v1.0.0-rc.5 — ARSENAL (BEYOND THE VOID)
+## v1.0.0-rc.6 — ARSENAL (BEYOND THE VOID)
 
 No es una certificación GOLD. La publicación está bloqueada por defecto hasta confirmar derechos de redistribución. Consulta `docs/RELEASE.md`.
 
@@ -59,3 +59,6 @@ Los diez encuentros de DESCENT tienen perfiles propios: siete nuevas anatomías 
 
 ### RC5 UNKNOWN — archivo y frecuencias secretas
 DESCENT incluye diez señales y diez artefactos opcionales. Sigue los indicadores direccionales; cruza el hallazgo en la posición lateral indicada y con la altura adecuada. Tres artefactos exigen cordura ≤65%. Las señales rojas son miméticos: evítalos; el contacto consume cordura y puede dañar la nave. Los hallazgos solo se archivan tras una victoria. El archivo muestra diez registros, diez artefactos y tres frecuencias: Nereida (2 señales), Palimpsesto (5 señales y 2 artefactos), Cero (8 señales y 5 artefactos). UNKNOWN permite seleccionar estas rutas desbloqueadas y combatir guardianes existentes, sin avanzar DESCENT ni conceder fragmentos del hangar. Las apariciones de naves, observadores y señales de socorro se eligen con una semilla fija por ruta; son decorativas y desactivables con las anomalías visuales. Los hallazgos y los miméticos siguen visibles como objetos de juego. El archivo se guarda localmente y en las copias JSON. No se añade exploración libre ni un sistema de equipamiento de artefactos todavía.
+
+### RC6 ROGUELITE
+Tres modos: expedición libre (rutas encadenadas, límite técnico de 1.000.000 sectores), desafío diario de tres sectores con semilla de fecha UTC y dificultad Incursión fija, Boss Rush de diez guardianes consecutivos. Se mantienen integridad, cordura y puntuación entre sectores. Cada victoria ofrece hasta tres reliquias no repetidas; el jugador elige una, y sus efectos acumulables se aplican al siguiente sector. Treinta reliquias en diez familias con tres intensidades; una vez agotadas no aparecen nuevas ofertas. Tres especializaciones persistentes con rangos por profundidad de récord (cada tres sectores hasta rango III), solo para expedición libre. Cada artefacto descubierto en UNKNOWN habilita una reliquia inicial de nivel I de su familia correspondiente. Las rutas pueden incluir élites con +2 HP, fracturas o escasez de reparación. El desafío diario no usa bonificaciones permanentes ni reliquias iniciales. Récords locales separados y últimos 30 días en copias JSON. Volver al menú abandona la expedición; no existe guardado intermedio de la incursión ni clasificación online. La campaña, hangar y expedientes mantienen su progreso independiente.
