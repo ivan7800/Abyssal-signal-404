@@ -1,3 +1,7 @@
+## v1.0.0-rc.16 — SPECTRAL AUDIO
+
+Diez perfiles acústicos originales, capas adaptativas por cordura y combate, motores reactivos, panorama estéreo opcional, reducción temporal de música durante radio y cuatro mezclas seleccionables. Conserva las 25 composiciones y tres volúmenes independientes. Sin muestras externas. No es GOLD.
+
 ## v1.0.0-rc.15 — CINEMATIC EXPERIENCE
 
 Prólogo reproducible de tres escenas, cuatro retratos vectoriales originales, identificación visual de interlocutores, expedientes estilizados, ocho epílogos adicionales y voz de radio optativa mediante síntesis local española cuando está disponible. Conserva los textos y desbloqueos originales; no incluye voces grabadas. No es GOLD.

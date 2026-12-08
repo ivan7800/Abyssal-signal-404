@@ -1,3 +1,7 @@
+# SPECTRAL AUDIO 1.0.0-rc.16 — candidata sonora
+
+Cuatro mezclas: cinematográfica, atmosférica, táctica y clásica. Diez perfiles acústicos y sonidos de motor sintetizados; panorama estéreo si Web Audio lo permite, sin requerir recursos externos. Se mantiene la mezcla clásica y los controles originales. Verificar escucha, volumen y rendimiento en hardware físico. No es GOLD. Las cifras de CI inferiores son históricas.
+
 # CINEMATIC EXPERIENCE 1.0.0-rc.15 — candidata narrativa
 
 Prólogo accesible desde menú, retratos vectoriales, ocho epílogos asociados a finales existentes y voz española local opcional. Si no hay voz local, permanece texto y señal sonora. Comprobar lectura, pausa, silencio, móvil y voz física. No modifica desbloqueos ni copias. No es GOLD. Las cifras de CI inferiores son históricas.

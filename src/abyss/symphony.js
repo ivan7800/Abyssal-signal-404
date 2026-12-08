@@ -59,3 +59,39 @@ export function symphonyAmbience(scene,pulse){
  if(fear>.6&&pulse%2===0)notes.push({f:base*3.1,to:base*2.7,d:.7,v:.022,type:'triangle',attack:.12});
  return notes;
 }
+
+// RC16: authored soundscapes and optional adaptive layers, no external samples.
+export const SPECTRAL_SOUND=Object.freeze([
+ ['Metal inundado',48,1.52,'triangle',.82],['Cristal imposible',67,2.71,'sine',1.25],
+ ['Pulso orgánico',34,1.08,'triangle',.70],['Presión abisal',29,1.31,'sine',1.42],
+ ['Ciudad invertida',61,2.19,'triangle',.92],['Coro mineral',46,1.498,'sine',1.56],
+ ['Párpados',39,2.04,'triangle',.64],['Forja causal',54,1.73,'sawtooth',.76],
+ ['Ceniza estelar',31,2.93,'sine',1.66],['Membrana primordial',26,1.414,'triangle',1.30]
+].map(([name,base,ratio,type,decay],id)=>Object.freeze({id,name,base,ratio,type,decay})));
+export const SPECTRAL_MIXES=Object.freeze({
+ classic:Object.freeze({layers:0,engine:0,space:0,duck:0}),
+ cinematic:Object.freeze({layers:1,engine:1,space:1,duck:.35}),
+ ambient:Object.freeze({layers:1.15,engine:.65,space:.8,duck:.22}),
+ focused:Object.freeze({layers:.45,engine:.4,space:.65,duck:.48})
+});
+export function spectralMix(id){return Object.hasOwn(SPECTRAL_MIXES,id)?SPECTRAL_MIXES[id]:SPECTRAL_MIXES.cinematic;}
+export function spectralPan(x,origin=0){return Math.max(-1,Math.min(1,((Number.isFinite(x)?x:0)-(Number.isFinite(origin)?origin:0))/15));}
+export function spectralLayers(scene,pulse,game={},mix=spectralMix('cinematic')){
+ if(!mix.layers)return [];
+ const dim=Number.isInteger(scene.dimension)&&scene.dimension>=0&&scene.dimension<10?scene.dimension:0,q=SPECTRAL_SOUND[dim];
+ const fear=symphonyUnit(scene.fear),intensity=symphonyUnit(scene.intensity),p=Math.max(0,Math.floor(pulse)||0),side=p%2?1:-1;
+ const note=(f,to,d,v,type,pan=0,attack=.16)=>({f,to,d,v:Math.min(.075,v*mix.layers),type,pan:pan*mix.space,attack});
+ const out=[note(q.base,q.base*(.87+.08*fear),q.decay,.035,q.type,side*.35,.27)];
+ if(p%2===0)out.push(note(q.base*q.ratio,q.base*q.ratio*(1.025+fear*.02),q.decay*.85,.018,'sine',-side*.62,.32));
+ if(scene.boss&&p%2===0)out.push(note(q.base*2.1,q.base*.78,.54,.045,'triangle',spectralPan(game.boss?.x,game.x),.08));
+ if(fear>.5&&p%3===0)out.push(note(q.base*4.4,q.base*2.7,.88,.018,'sine',side*.75,.25));
+ if(scene.deep&&dim===5&&p%2===0)out.push(note(q.base*3,q.base*2.99,1.7,.012,'sine',0,.45));
+ if(intensity>.7&&p%3===1)out.push(note(q.base*5,q.base*1.6,.24,.018,'triangle',side*.3,.03));
+ return out;
+}
+export function spectralEngine(game={},mix=spectralMix('cinematic')){
+ if(!mix.engine)return [];
+ const speed=symphonyUnit(((Number.isFinite(game.speed)?game.speed:49)-40)/140),boost=!!game.combat?.thrust,base=35+speed*40+(boost?19:0),pan=spectralPan(game.x,0)*mix.space*.28;
+ return [{f:base,to:base*(boost?1.18:.97),d:.62,v:(boost?.043:.022)*mix.engine,type:'triangle',pan,attack:.16},
+ {f:base*2.01,to:base*1.95,d:.5,v:.009*mix.engine,type:'sine',pan:-pan,attack:.12}];
+}

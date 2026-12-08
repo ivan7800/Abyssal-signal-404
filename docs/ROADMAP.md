@@ -53,3 +53,5 @@
 - RC14 TITANS — anatomía reactiva, ataques finales y derrotas diferenciadas; pendiente aceptación física.
 
 - RC15 CINEMATIC EXPERIENCE — prólogo, personajes, radio, expedientes y ocho epílogos. Síntesis local optativa; doblaje grabado y aceptación audiovisual pendientes.
+
+- RC16 SPECTRAL AUDIO — capas por dimensión, motor, estéreo y mezclas; escucha física pendiente.
