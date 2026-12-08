@@ -1,0 +1,112 @@
+import {Renderer,visualProfile} from '../engine/render.js';
+import {enemyPose,isEnemy} from '../engine/core.js';
+import {AudioEngine} from '../engine/audio.js';
+import {attackBands,LEVIATHANS} from './leviathan.js';
+import {perceptionIntensity,anomalyEnvelope} from './madness.js';
+import {symphonyScene,symphonyArrangement,symphonyAmbience} from './symphony.js';
+const palettes=[
+ {name:'Óxido y acero',fog:[.021,.034,.045],floor:[.085,.115,.132],edge:[.25,.39,.43],accent:[.52,.83,.80],metal:[.19,.25,.28],tint:[.21,.57,.61]},
+ {name:'Obsidiana y hueso',fog:[.035,.023,.052],floor:[.10,.075,.13],edge:[.30,.23,.39],accent:[.78,.65,.49],metal:[.23,.17,.30],tint:[.50,.28,.66]},
+ {name:'Carne y ceniza',fog:[.055,.019,.024],floor:[.15,.06,.073],edge:[.43,.16,.20],accent:[.97,.41,.30],metal:[.33,.095,.13],tint:[.83,.18,.23]}
+];
+export const DARK_PALETTES=Object.freeze(palettes.map(p=>Object.freeze(Object.fromEntries(Object.entries(p).map(([k,v])=>[k,Array.isArray(v)?Object.freeze(v):v])))));
+const scale=(c,k)=>c.map(v=>v*k),blend=(a,b,t)=>a.map((v,i)=>v*(1-t)+b[i]*t);
+const TAU=Math.PI*2;
+export const darkPalette=g=>{const p=DARK_PALETTES[g.mission?.palette??g.level]||DARK_PALETTES[0];return g.mission?.lighting?{...p,...g.mission.lighting}:p;};
+export function darkVisual(g,reduced=false,enabled=true){const v=visualProfile(g,reduced,enabled),p=darkPalette(g);return {...v,fogColor:p.fog,tint:p.tint,cosmic:1,glow:enabled?(reduced?.16:.38):0,motion:reduced?0:v.motion*.35,focal:reduced?1.48:1.45-v.motion*.10,phase:0};}
+export function darkMaterial(style,j,row,p){const motif=['rails','diamond','triangles','cells','bands','circuit','chevrons','lattice'][style]||'rails';const v=.82+.17*((j+row)&1)+.09*Math.sin(row*.7+j*2);return {motif,fill:scale(p.floor,v),edge:scale(p.edge,j%3===0?.85:.48),detail:scale(p.accent,row%5===0?.48:.23)};}
+export class AbyssRenderer extends Renderer{
+ get customScenery(){return true;}
+ sceneProfile(g,reduced,enabled){const v=darkVisual(g,reduced,enabled);if(reduced||this.anomalies===false||g.boss||g.status!=='playing')return v;const e=g.madness?.active,k=perceptionIntensity(g.sanity),a=anomalyEnvelope(e);return {...v,focal:v.focal*(1+.025*k*Math.sin(g.time*.8)+((e?.kind==='fold')?.035*a*Math.sin(g.time*.65):0)),tint:blend(v.tint,[.65,.18,.28],Math.min(.3,k*.22+a*.08))};}
+ material(style,j,row,h,reduced,g){return darkMaterial(style,j,row,darkPalette(g))}
+ // Sculpted closed cross-section with faceted lighting; all decoration is non-colliding.
+ beam(a,p,q,r,c,sides=6){const dx=q[0]-p[0],dy=q[1]-p[1],dz=q[2]-p[2],len=Math.hypot(dx,dy,dz);if(len<1e-6)return;const d=[dx/len,dy/len,dz/len],ref=Math.abs(d[1])>.9?[1,0,0]:[0,1,0];const cross=(u,v)=>[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];let u=cross(d,ref);u=scale(u,1/Math.hypot(...u));const v=cross(d,u);const at=(p,t)=>p.map((x,i)=>x+r*(u[i]*Math.cos(t)+v[i]*Math.sin(t)));for(let i=0;i<sides;i++){const t=i*TAU/sides,n=(i+1)*TAU/sides;this.quad(a,at(p,t),at(p,n),at(q,n),at(q,t),scale(c,.48+.48*(.5+.5*Math.cos(t-1))));}}
+ eye(a,l,x,y,z,r,accent){this.diamond(a,x,y,z,r,[.21,.095,.10]);this.diamond(a,x,y,z-r*.76,r*.48,accent);this.diamond(a,x,y,z-r*1.08,r*.20,[.98,.83,.64]);}
+ enemy(a,l,o,g,z){const p=darkPalette(g),red=[.96,.14,.12],bone=[.70,.57,.43],black=[.22,.13,.19];
+ if(!o.boss){const ai=a.length,li=l.length;super.enemy(a,l,o,g,z);for(const [buf,start] of [[a,ai],[l,li]])for(let i=start;i<buf.length;i+=6){const lum=Math.max(buf[i+3],buf[i+4],buf[i+5]);const c=blend(black,p.accent,lum*.55);buf[i+3]=c[0];buf[i+4]=c[1];buf[i+5]=c[2];}const pose=enemyPose(o,g.z,g.zones);this.eye(a,l,pose.x,pose.y,z-.65,.4,red);return;}
+ this.leviathan(a,l,o,g,z);
+ }
+ leviathan(a,l,o,g,z){
+  const level=g.bossType??g.level,x=o.x,y=1.4,t=this.stable?0:g.bossClock,phase=g.bossPhase||1;
+  const count=o.parts??LEVIATHANS[level].parts,red=[.99,.19,.12],ivory=[.68,.56,.43],metal=[.22,.31,.34],flesh=[.36,.10,.14],violet=[.30,.16,.38];
+  const glow=g.phaseLock>0?[.98,.78,.42]:g.attack?[1,.34,.15]:red;
+  const point=(dx,dy,dz)=>[x+dx,y+dy,z+dz];
+  const joint=(p,q,r,c)=>{this.beam(a,p,q,r,c);this.line(l,p,q,scale(glow,.35));};
+  // The target stays centered on the inherited anchor hitbox; decorative anatomy is non-colliding.
+  if(level===0){
+   this.box(a,x,y,z,1.35,1.35,1.15,metal);this.ring(a,l,x,y,z-1.0,2.1,.22,ivory,t*.5);
+   for(let i=0;i<count;i++){const angle=i*TAU/6+t*.36,cs=Math.cos(angle),sn=Math.sin(angle),spread=phase===2?1.25:1;
+    const p=point(cs*1.35,sn*1.35,0),q=point(cs*2.7*spread,sn*2.25*spread,.8),r=point(cs*3.65*spread,sn*2.8*spread,-.2);joint(p,q,.32,metal);joint(q,r,.20,ivory);this.box(a,...r,.28,.28,.55,metal);this.diamond(a,r[0],r[1],r[2]-.65,.24,glow);
+   }
+  }else if(level===1){
+   this.diamond(a,x,y,z,2.05,violet);this.ring(a,l,x,y,z-.75,2.5,.18,ivory,-t*.65);
+   for(let i=0;i<count;i++){const angle=i*TAU/4+t*.6,rad=3.0+(phase===2?.75:0)+.20*Math.sin(t*2+i),p=point(Math.cos(angle)*rad,Math.sin(angle)*rad*.77,Math.sin(t+i)*.6);this.diamond(a,...p,.9,violet);this.eye(a,l,p[0],p[1],p[2]-.6,.46,glow);joint(point(0,0,.4),p,.11,ivory);}
+   for(let i=0;i<8;i++){const angle=i*TAU/8-t*.25;this.diamond(a,...point(Math.cos(angle)*2.1,Math.sin(angle)*1.8,1.2),.24,ivory);}
+  }else{
+   this.diamond(a,x,y,z+1,2.15,flesh);const gape=(phase===2?1.3:.85)+(g.attack?.type==='jaw'?.6:0)+.16*Math.sin(t*2);
+   for(const side of [-1,1]){let p=point(-2.2,side*.4,0);for(let i=0;i<9;i++){const a0=Math.PI*i/8,q=point(-2.2*Math.cos(a0),side*(.4+gape*Math.sin(a0)),0);joint(p,q,.36,flesh);this.beam(a,q,point(-2.2*Math.cos(a0),side*(.15+.55*gape*Math.sin(a0)),-.5),.17,ivory,4);p=q;}}
+   for(let i=0;i<count;i++){const angle=i*TAU/8;let p=point(Math.cos(angle)*1.45,Math.sin(angle)*1.15,.5);for(let j=1;j<=6;j++){const k=j/6,th=angle+.42*k+.30*Math.sin(t*2-k*4+i),radius=1.45+(phase===2?4.3:3.4)*k,q=point(Math.cos(th)*radius,Math.sin(th)*radius*.72,1.4*k+Math.sin(t*1.8-k*5+i)*.7);joint(p,q,.42*(1-.82*k),flesh);p=q;}this.diamond(a,...p,.19,ivory);}
+  }
+  if(g.mission?.bossVariant>=3){const v=g.mission.bossVariant,pal=darkPalette(g);for(let i=0;i<2+v%5;i++){const angle=i*TAU/(2+v%5)+t*.13;this.diamond(a,...point(Math.cos(angle)*(4.1+v*.09),Math.sin(angle)*3.1,1.8),.32+v*.025,pal.accent);}this.ring(a,l,x,y,z+1,3.4+v*.11,.12,pal.edge,t*.2);}
+  this.eye(a,l,x,y,z-1.35,1.12,glow);
+  // Visible pupil leans toward the player without shifting the actual target.
+  const look=Math.max(-.25,Math.min(.25,(g.x-x)*.04));this.diamond(a,x+look,y,z-2.7,.22,[1,.86,.61]);
+
+ }
+ gate(a,l,x,z){const c=[.40,.85,.82],metal=[.25,.38,.42];for(const side of [-1,1]){this.box(a,x+side*2.15,.28,z,.53,.28,.65,metal);let prev=[x+side*2.15,.3,z];for(const pt of [[x+side*2.3,2.6,z],[x+side*1.65,4.0,z],[x+side*.6,4.45,z]]){this.beam(a,prev,pt,.19,metal);this.line(l,[prev[0],prev[1],prev[2]-.22],[pt[0],pt[1],pt[2]-.22],c);prev=pt;}this.diamond(a,...prev,.19,c);}this.line(l,[x-1.6,.13,z],[x+1.6,.13,z],c);}
+ customShip(a,l,g,p,reduced){const steel=[.43,.49,.51],dark=[.20,.26,.29],light=[.68,.74,.72],cyan=[.28,.86,.81];const nose=p(0,.23,1.9),ridge=p(0,.68,-.35),tail=p(0,.24,-1.3);for(const side of [-1,1]){const wing=p(side*1.6,.02,-.85),root=p(side*.43,.24,.68),rear=p(side*.42,.10,-1.25);this.tri(a,nose,root,ridge,steel);this.tri(a,root,wing,ridge,light);this.tri(a,wing,rear,ridge,dark);this.tri(a,rear,tail,ridge,steel);this.tri(a,wing,p(side*1.25,.25,-1.1),rear,steel);this.tri(a,nose,p(side*.23,.37,.45),p(side*.32,.58,-.38),[.14,.36,.38]);this.line(l,p(side*.23,.38,.45),p(side*.32,.59,-.38),cyan);this.line(l,wing,root,[.75,.39,.19]);this.quad(a,p(side*.24,.06,-1.35),p(side*.46,.06,-1.35),p(side*.46,.28,-1.35),p(side*.24,.28,-1.35),cyan);if(!reduced)this.tri(a,p(side*.24,.12,-1.36),p(side*.46,.12,-1.36),p(side*.35,.12,-2.3-(g.speed-49)*.013),cyan);}}
+ draw(g,reduced=false,enabled=true){this.stable=reduced;return super.draw(g,reduced,enabled)}
+ decorate(a,l,g,reduced){const p=darkPalette(g),level=g.mission?.artType??g.level??0;const span=level===0?25:level===1?32:22,base=Math.floor(g.z/span);const detail=this.quality==='low'?0:1;
+ // Structures sit on the lateral margins, with open overhead silhouettes.
+ const anomaly=this.anomalies===false||g.boss?null:g.madness?.active;
+ const pulse=!reduced&&anomaly?.kind==='breath'?anomalyEnvelope(anomaly)*Math.sin(g.time*1.35):0;
+ for(let i=0;i<8;i++){const world=(base+i)*span,z=world-g.z;if(z<-8||z>180)continue;
+ for(const side of [-1,1]){
+  const x=side*(13.8+pulse*.65);
+  if(level===0){this.box(a,x,3.8,z,.8,3.8,.85,p.metal);this.box(a,x-side*.86,3.5,z,.08,2.5,.4,p.accent);this.beam(a,[x,7.6,z],[side*9.5,10.5,z],.55,p.metal,4);this.beam(a,[side*9.5,10.5,z],[side*.1,10.5,z],.38,p.metal,4);if(detail){for(let k=0;k<3;k++)this.box(a,x-side*.94,1.2+k*.65,z,.06,.12,.43,scale(p.accent,.6));this.beam(a,[x,7.3,z],[x,7.3,z+span],.17,p.edge,4);this.beam(a,[x,6.6,z],[x,6.6,z+span],.10,p.accent,4);for(let n=0;n<3;n++)this.box(a,x+side*.8,.9+n*.4,z+.9,.27,.15,.25,p.edge);}}
+  if(level===1){const tip=[side*10.8,8.5+Math.sin(world*.07),z+1];this.beam(a,[x,0,z],tip,1.05,p.metal,5);this.beam(a,tip,[side*5,12,z+3],.48,p.metal,5);this.diamond(a,side*13,4,z-2,.7,p.accent);if(detail)this.beam(a,[x,0,z+6],[side*11,5,z+4],.38,p.edge,5);}
+  if(level===2){let prev=[x,0,z];for(let k=1;k<=5;k++){const pt=[side*(13.8-k*.75+Math.sin(world*.11+k)*.45),k*1.55,z+Math.sin(k*.8)*2];this.beam(a,prev,pt,.83-k*.095,p.metal);this.line(l,prev,pt,p.edge);prev=pt;}this.eye(a,l,side*12.6,3.8,z-.7,.74,[.98,.19,.12]);if(detail)this.beam(a,[x,0,z+5],[side*11,4.4,z+3],.4,p.metal);}
+  for(let n=0;n<3;n++)this.quad(a,[x-side*1.1,.065,z+n*1.2],[x-side*1.45,.065,z+n*1.2],[x-side*1.45,.065,z+n*1.2+.65],[x-side*1.1,.065,z+n*1.2+.65],scale(p.accent,.75));
+ }
+ }
+ if(!reduced&&detail){for(let i=0;i<38;i++){const world=(Math.floor(g.z/5)+i)*5,z=world-g.z;const side=i%2?1:-1;const x=side*(11.9+1.2*Math.sin(world*.127));const y=1.1+3.2*(.5+.5*Math.sin(world*.31));this.diamond(a,x,y,z,.045+.045*(i%3),scale(p.accent,.55));}}
+ if(anomaly)this.drawAnomaly(a,l,g,anomaly,reduced);
+ if(g.attack){const c=[1,.14,.11];for(const {x,width} of attackBands(g.attack))for(let z=-2;z<80;z+=5){this.line(l,[x-width,.12,z],[x-width,.12,z+4],c);this.line(l,[x+width,.12,z],[x+width,.12,z+4],c);this.line(l,[x-width,.12,z],[x+width,.12,z],c);this.quad(a,[x-width,.075,z],[x+width,.075,z],[x+width,.075,z+.75],[x-width,.075,z+.75],[.56,.045,.045]);}}
+ if(g.strike){for(const {x,width} of g.strike.bands){const c=scale([.96,.28,.12],reduced?.45:.65*g.strike.remaining/.28);for(let z=0;z<65;z+=7){this.quad(a,[x-width,.09,z],[x+width,.09,z],[x+width,.09,z+5],[x-width,.09,z+5],c);if(!reduced)this.line(l,[x,.14,z],[x,2.4,z+3],c);}}}
+ for(const d of g.bossDebris??[]){const z=d.z-g.z;if(z<-5||z>100)continue;for(let i=0;i<(reduced?3:12);i++){const angle=d.part*2.4+i*2.4,dist=d.t*(3+i%4*2);this.diamond(a,d.x+Math.cos(angle)*dist,1.4+Math.sin(angle)*dist*.8,z+Math.sin(angle*2)*dist,.12*(1-d.t/.9),scale([.95,.36,.15],1-d.t/.9));}}
+
+ }
+ drawAnomaly(a,l,g,e,reduced){
+  const envelope=reduced?.7:anomalyEnvelope(e),t=reduced?0:e.age,side=e.side;
+  if(envelope<=0)return;
+  const c=scale([.32,.68,.77],.25+.65*envelope),dark=scale([.16,.20,.28],.4+.6*envelope);
+  if(e.kind==='ghost'){
+   // Wireframe ghost ship, high above the navigable surface; not a target.
+   const x=side*(10.8+.55*Math.sin(t)),y=5.4,z=46-1.6*t;
+   const pt=(dx,dy,dz)=>[x+dx,y+dy,z+dz];const nose=pt(0,0,3),tail=pt(0,0,-2),ridge=pt(0,1,-.4);
+   for(const sign of [-1,1]){const wing=pt(sign*3,0,-1.7);for(const [p,q] of [[nose,wing],[wing,tail],[wing,ridge],[ridge,nose]])this.line(l,p,q,c);this.tri(a,nose,wing,ridge,dark);}
+  }else if(e.kind==='watcher'){
+   const x=side*9.5,y=17,z=84;this.diamond(a,x,y,z,6.5,dark);this.ring(a,l,x,y,z-4,5.5,.20,c,t*.12);this.eye(a,l,x,y,z-6,3.8,scale([.62,.26,.68],envelope));
+   for(let i=0;i<6;i++){const angle=i*TAU/6+t*.08,p=[x+Math.cos(angle)*5,y+Math.sin(angle)*4,z],q=[x+Math.cos(angle+.2)*10,y+Math.sin(angle+.2)*8,z+5];this.beam(a,p,q,.45,dark,5);}
+  }else if(e.kind==='fold'||e.kind==='echo'){
+   for(let i=0;i<5;i++){const x=side*(14+i*.7),y=4+i*.9,z=36+i*12;this.ring(a,l,x,y,z,1.3+i*.3,.08,c,t*.09+i*.4);}
+  }else if(e.kind==='breath'){
+   for(let i=0;i<6;i++){const x=side*14,y=7+(reduced?0:Math.sin(t*1.35+i*.4)),z=25+i*18;this.eye(a,l,x,y,z,1.1,scale([.56,.30,.57],envelope));}
+  }
+ }
+}
+export class AbyssAudio extends AudioEngine{
+ event(e){if(e.startsWith('madness-')){if(this.anomalies===false)return;const m={'madness-echo':[220,166,.9],'madness-breath':[54,42,1.5],'madness-ghost':[330,210,1.1],'madness-fold':[135,91,1.2],'madness-watcher':[65,37,1.6]}[e];if(m){const [f,to,d]=m,t=this.ctx?.currentTime;this.tone({f,to,d,type:'sine',v:.055},t,'effects');this.tone({f:f*1.013,to:to*1.02,d,type:'triangle',v:.024},t,'effects');}return;}const spec={'boss-warning':[150,440,.30,'triangle'],'boss-strike':[110,38,.44,'sawtooth'],'boss-phase':[75,310,.65,'triangle'],'boss-break':[220,44,.32,'square']}[e];if(!spec)return super.event(e);const [f,to,d,type]=spec;this.tone({f,to,d,type,v:.10},this.ctx?.currentTime,'effects');}
+
+ constructor(factory){super(factory);this.scene=null;this.ambientNext=0;this.pulse=0;}
+ select(level){this.level=level;this.scene=null;this.clear('music');this.clear('ambient');this.step=0;this.next=0;this.ambientNext=0;this.pulse=0;}
+ pause(){super.pause();this.ambientNext=0;}
+ tickGame(game){const scene=symphonyScene(game),changed=this.scene?.track.id!==scene.track.id;this.scene=scene;this.track=scene.track;const c=this.ctx;if(!c||!this.active||!this.enabled||c.state!=='running')return;const t=c.currentTime;
+  if(changed){this.clear('music',.12);this.clear('ambient',.12);this.step=0;this.next=t+.12;this.ambientNext=t+.14;this.pulse=0;}
+  if(this.next<t-.18||this.next===0)this.next=t+.02;let count=0;
+  while(this.next<t+.12&&count++<8){for(const note of symphonyArrangement(this.track,this.step++,this.anomalies===false?{...scene,fear:0}:scene))this.tone(note,this.next);this.next+=60/this.track.bpm/4;}
+  if(this.ambientNext<t-.18||this.ambientNext===0)this.ambientNext=t+.03;
+  if(this.ambientNext<t+.12){for(const note of symphonyAmbience(this.anomalies===false?{...scene,fear:0}:scene,this.pulse++))this.tone(note,this.ambientNext,'ambient');const nearby=game.boss||game.objects?.slice(game.cursor??0,(game.cursor??0)+30).find(o=>!o.done&&isEnemy(o.kind)&&o.z-game.z>0&&o.z-game.z<65);if(nearby&&this.pulse%2===1){const f=42+scene.dimension*4;this.tone({f,to:f*.71,d:.85,v:.035,type:'triangle',attack:.18},this.ambientNext,'ambient');}this.ambientNext+=1.55;}
+ }
+ radio(message){if(!/^(ADA|MARA|VEGA|SALVAT):/.test(message)||!this.ctx||!this.active||!this.enabled)return;const t=this.ctx.currentTime;if(t-(this.lastFx.radio??-Infinity)<1.2)return;this.lastFx.radio=t;this.tone({f:810,to:420,d:.12,v:.035,type:'triangle'},t,'effects');this.tone({f:190,to:240,d:.25,v:.024,type:'sawtooth'},t+.14,'effects');}
+}

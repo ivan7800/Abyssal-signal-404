@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {AbyssGame} from '../src/abyss/game.js';
+import {DESCENT_MISSIONS} from '../src/abyss/descent.js';
+import {attackBands} from '../src/abyss/leviathan.js';
+import {polishImport,polishExport,polishNormalize} from '../src/abyss/polish.js';
+import {studioParse,studioPreset} from '../src/studio/model.js';
+const read=p=>readFileSync(p,'utf8');
+test('release version consistent and cache isolated by scope',()=>{const v=JSON.parse(read('package.json')).version;assert.equal(v,'1.0.0-rc.1');assert.ok(read('sw.js').includes('release-'+v));assert.ok(read('sw.js').includes('self.registration.scope'));assert.ok(read('studio.html').includes(v));});
+test('manifest raster icons and precache deployment match',()=>{for(const n of [192,512]){const p=`icon-${n}.png`,b=readFileSync(p);assert.equal(b.readUInt32BE(16),n);assert.equal(b.readUInt32BE(20),n);assert.ok(JSON.parse(read('manifest.webmanifest')).icons.some(i=>i.src===p));assert.ok(read('sw.js').includes(p));assert.ok(read('.github/workflows/pages.yml').includes(p));}});
+test('public deployment requires explicit redistribution approval',()=>assert.ok(read('.github/workflows/pages.yml').includes("vars.REDISTRIBUTION_APPROVED == 'true'")));
+test('untrusted save and level fields are discarded, not executed',()=>{const data=polishNormalize({training:true});const r=JSON.parse(polishExport(data));r.progress.__proto__={bad:true};r.progress.script='alert(1)';assert.deepEqual(polishImport(JSON.stringify(r)),data);const m=studioPreset();m.script='alert(1)';m.objects[0].script='alert(2)';const safe=studioParse(JSON.stringify(m));assert.ok(!Object.hasOwn(safe,'script'));assert.ok(!Object.hasOwn(safe.objects[0],'script'));});
+for(const difficulty of ['relaxed','classic'])test(`DESCENT 30 routes in ${difficulty}`,()=>{for(const [i,m] of DESCENT_MISSIONS.entries()){const g=new AbyssGame(i,difficulty,m,{id:'standard',tier:1});for(let t=0;t<120*180&&g.status==='playing';t++){let target=g.boss?.x??g.objects.find(o=>!o.done&&o.kind==='gate'&&o.z>g.z)?.x??0;if(g.attack)target=[-9,-7,-3,0,3,7,9].filter(v=>attackBands(g.attack).every(b=>Math.abs(v-b.x)>b.width+.4)).sort((a,b)=>Math.abs(a-g.x)-Math.abs(b-g.x))[0];g.step(1/120,{target,fire:true})}assert.equal(g.status,'won',m.name);}});

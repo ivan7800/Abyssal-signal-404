@@ -1,0 +1,26 @@
+# Complete Edition 1.0.0-rc.1 — aceptación
+
+Candidata local del motor especializado en raíles SPECTRAL ENGINE 404 y su juego de referencia ABYSSAL SIGNAL 404. No es una certificación GOLD ni una autorización de distribución. Conserva los modos, la arquitectura y los identificadores de guardado de POLISH. No se declara una API estable de motor generalista.
+
+## Instalación y aceptación manual
+1. Extraer todo el ZIP. Abrir JUGAR.html o ejecutar start-windows.bat / bash start-linux.sh. Abrir STUDIO.html para el editor. No hace falta administrador.
+2. En un navegador actualizado de Windows o Linux, confirmar que el menú indica WEBGL cuando está disponible. Jugar la Academia completa; comprobar teclado y mando físico, sonido, pausa y reanudación, cambio de pantalla y pérdida de foco. Probar también el modo software y los tres niveles gráficos.
+3. Completar TRANSMISSION al menos una vez, comprobar decisiones, diario y finales; repetir para los tres finales. Completar DESCENT en una dificultad adecuada, comprobar armas y niveles; probar Supervivencia. Registrar duración, rendimiento y errores observados, no solo victorias.
+4. Exportar progreso JSON, cerrar navegador, abrir de nuevo, verificar guardado y restaurar la copia con confirmación. Probar copia inválida. El guardado a mitad de incursión no está implementado.
+5. En STUDIO crear un nivel, editar objetos y zonas, guardar borrador, exportar, importar y probar. Confirmar que no cambia la campaña. Repetir con móvil y controles táctiles; mando del editor no implementado.
+6. Para la prueba HTTP local: `python3 -m http.server 8080 --bind 127.0.0.1` (Windows: `py -3 -m http.server 8080 --bind 127.0.0.1`). Visitar http://127.0.0.1:8080. Probar instalación PWA si el navegador la ofrece; precargar y comprobar offline tras completar la instalación. No se ha certificado PWA todavía.
+
+## Publicación
+El ZIP Hypersignal original no incluye LICENSE. Antes de subir incluso a un repositorio público, confirmar titularidad y permisos de redistribución, avisos y licencia aplicable. No se inventa una licencia. Mantener el repositorio local/privado hasta aclarar estos derechos. Si el usuario está autorizado, crear repositorio, subir el contenido extraído, ejecutar CI, configurar Pages como GitHub Actions y establecer la variable del repositorio `REDISTRIBUTION_APPROVED=true` solo tras confirmar autorización. La variable únicamente habilita el workflow; no sustituye los permisos jurídicos. Comprobar resultado de Actions, URL publicada, PWA y partidas reales. Ningún repositorio se ha creado ni publicado en esta entrega.
+
+## Criterios de promoción a GOLD
+- [x] Regresión Node: 240/240.
+- [x] Simulación de los 30 recorridos en las tres dificultades.
+- [x] HTML autónomo reproducible; juego y editor en Chromium software.
+- [ ] WebGL en hardware real y rendimiento.
+- [ ] Aceptación humana de campañas, equilibrio, gráficos y mezcla musical.
+- [ ] Mando físico, táctil y persistencia real.
+- [ ] HTTP, PWA y despliegue probado.
+- [ ] Autorización de redistribución, licencia y aceptación del propietario.
+
+No se puede inferir la duración real de la campaña ni calidad comercial de las simulaciones.

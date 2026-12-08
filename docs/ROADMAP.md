@@ -1,0 +1,12 @@
+# Hoja de ruta propuesta
+- 0.1 GENESIS — Separación inicial y prototipo jugable. Completada.
+- 0.2 DARK MATTER — Materiales parametrizables, perfiles de escena, arquitectura y nave propias, enemigos oscuros y ojos luminosos. Completada. Validación WebGL pendiente.
+- 0.3 LEVIATHAN — Jefes diferenciados, patrones, tentáculos y animaciones. Completada.
+- 0.4 MADNESS — Cuatro estados de cordura, nueve anomalías, cinco clases, deformación perceptiva y opciones de accesibilidad. Completada.
+- 0.5 SPECTRAL STUDIO — Editor visual y exportación de niveles. Completada; editor especializado en raíles, no generalista.
+- 0.6 TRANSMISSION — Narrativa, personajes, decisiones, cuatro variantes de ruta, nueve documentos y tres finales escritos. Completada.
+- 0.7 DESCENT — 30 rutas, diez dimensiones y guardianes, cuatro armas, tres rangos y cinco logros. Completada; supervivencia añadida en 0.9.
+- 0.8 COSMIC SYMPHONY — 25 partituras procedurales, capas adaptativas, ambiente, mezcla de tres canales. Completada.
+- 0.9 POLISH — Tutorial, supervivencia, copias y accesibilidad. Completada.
+- 1.0 RC1 — Auditoría de distribución y regresión. Candidata actual, pendiente de aceptación.
+- 1.0 GOLD — Solo tras campaña completa, pruebas y aceptación de publicación. DESCENT tiene 30 rutas y diez dimensiones; los tres finales pertenecen a TRANSMISSION. Duración objetivo y aceptación humana no verificadas.
