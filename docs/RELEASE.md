@@ -1,3 +1,7 @@
+# COMBAT EVOLUTION 1.0.0-rc.12 — candidata de combate
+
+Controles opcionales: Mayús/LB impulso, Ctrl/LT freno, Q/X + dirección esquiva, E/Y barrera, F/RB misil. La energía y los enfriamientos se reinician en cada incursión. El impulso y el frenado se desactivan contra guardianes; la barrera absorbe un impacto, no concede invulnerabilidad permanente. Verificar controles reales y equilibrio. No es GOLD. Las cifras de CI inferiores son históricas.
+
 # DARK UNIVERSE 1.0.0-rc.11 — candidata gráfica
 
 RC11 añade diez familias de geometría procedural, con detalle limitado por calidad y movimiento reducido. Se conservan las colisiones y los formatos de guardado. Las cifras de CI de RC10 citadas a continuación son históricas, no resultados de RC11. Verificar CI, despliegue y rendimiento físico antes de promover a GOLD. La autorización de publicación registrada y el mecanismo de suspensión administrativa permanecen sin cambios.

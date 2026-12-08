@@ -44,3 +44,6 @@
 
 /* ENDGAME archive */
 #endArchive p{margin:6px 0;line-height:1.55}#endReward{color:#9ce6dc;font-weight:700}#endArchive details{margin-top:8px}#endArchive .controls p{border-bottom:1px solid #66858a35;padding:4px 0}
+
+/* RC12 optional cockpit actions */
+#combatHud{margin-top:5px}#combatHud .combatbar i{background:linear-gradient(90deg,#2394b6,#9de9ee)}#combatStatus{font-size:9px;color:#a6e2e8}#touch{flex-wrap:wrap;justify-content:center;gap:5px}#touch button{flex:0 1 auto;padding:7px 10px;font-size:11px}#touch button[data-action="barrier"],#touch button[data-action="secondary"]{border-color:#6da7b7}@media(max-width:600px){#touch{left:6px;right:56px;bottom:12px}#touch button{min-width:42px;min-height:44px;padding:5px 7px;font-size:10px}}

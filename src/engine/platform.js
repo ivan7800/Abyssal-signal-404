@@ -50,3 +50,6 @@ export class PointerActions{
   has(action){for(const value of this.active.values())if(value===action)return true;return false}
   clear(){this.active.clear()}
 }
+
+// Fixed standard mapping for the optional RC12 flight actions; legacy padInput remains unchanged.
+export function combatPadInput(p){const pressed=i=>!!p?.buttons?.[i]?.pressed;return {thrust:pressed(4),brake:pressed(6),evade:pressed(2),barrier:pressed(3),secondary:pressed(5)};}

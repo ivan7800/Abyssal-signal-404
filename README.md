@@ -1,3 +1,7 @@
+## v1.0.0-rc.12 — COMBAT EVOLUTION
+
+Energía táctica por incursión, impulso y frenado (solo trayecto), esquiva direccional sin teletransporte, barrera de un impacto y misil secundario. Seis perfiles de nave con prestaciones distintas. Teclado, mando estándar y táctil. Conserva los controles originales y las reglas de puntuación; sin cambios de guardado. Pendiente aceptación humana y equilibrado físico. No es GOLD.
+
 ## v1.0.0-rc.11 — DARK UNIVERSE
 
 Diez familias de arquitectura procedural originales para DESCENT, con siluetas y escala diferenciadas, variación espacial determinista, tres presupuestos gráficos y modo de movimiento reducido. Conserva rutas, colisiones, progreso y compatibilidad con los tres sectores clásicos. Esta candidata no es GOLD; quedan por validar apariencia y rendimiento físico.
