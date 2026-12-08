@@ -57,3 +57,6 @@ Pruebas de logros y normalización, aislamiento de partidas personalizadas, regi
 
 ## RC10 FINAL ACCEPTANCE
 RC9 main: Quality 328/328, compilación reproducible; Pages omitido. RC10 incorpora regresiones de importación incompleta, perfiles inválidos, comprobación de módulos/HTML y navegación. Browser acceptance será una prueba independiente con Chromium automatizado, incluyendo PWA local; no equivale a hardware físico ni a una partida humana. Consultar el resultado real de cada workflow, no asumir éxito.
+
+## Cierre de RC10 en main
+Commit db073b2cba90785c361ae1fee74ddd7d349b1f61. [Quality: 333/333](https://github.com/ivan7800/Abyssal-signal-404/actions/runs/48147210107). [Browser acceptance: ambos renderizadores](https://github.com/ivan7800/Abyssal-signal-404/actions/runs/48147210186). [Pages: omitido](https://github.com/ivan7800/Abyssal-signal-404/actions/runs/48147210164). La ampliación de la prueba de navegador comprueba arranques de los modos oficiales, eventos táctiles emulados y apertura directa de los HTML; consultar el resultado de su ejecución. No sustituye mando o GPU físicos ni una partida humana.

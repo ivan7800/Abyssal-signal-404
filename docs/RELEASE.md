@@ -15,14 +15,16 @@ El ZIP Hypersignal original no incluye LICENSE. Antes de subir incluso a un repo
 
 ## Criterios de promoción a GOLD
 - [x] Regresión Node de RC9: 328/328 (CI de main 48145540959).
-- [ ] Resultado efectivo de RC10: consultar Quality y Browser acceptance.
+- [x] RC10 en main (db073b2): Quality 333/333, ejecución 48147210107.
 - [x] Simulación de los 30 recorridos en las tres dificultades.
 - [x] HTML autónomo reproducible en RC9; comprobación Chromium software de las primeras candidatas.
-- [ ] Aceptación de navegador RC10 (consultar workflow).
+- [x] RC10 en main: Browser acceptance, ejecución 48147210186; WebGL emulado y Canvas 2D.
 - [ ] WebGL en hardware real y rendimiento.
 - [ ] Aceptación humana de campañas, equilibrio, gráficos y mezcla musical.
-- [ ] Mando físico, táctil y persistencia real.
-- [ ] HTTP, PWA y despliegue probado.
+- [x] Persistencia en navegador y restauración JSON automatizadas.
+- [ ] Mando físico y táctil en dispositivo real.
+- [x] HTTP local y recarga offline automatizados.
+- [ ] Instalación PWA manual y despliegue público verificado.
 - [ ] Autorización de redistribución, licencia y aceptación del propietario.
 
 No se puede inferir la duración real de la campaña ni calidad comercial de las simulaciones.
@@ -50,3 +52,6 @@ Elegir un final de CHRONICLES, completar los tres desafíos y NG+, comprobar est
 
 ## RC10 — criterios de cierre
 No promover a GOLD hasta obtener evidencia de Quality y Browser acceptance, pruebas físicas y aceptación del propietario. El repositorio es público; la aprobación de Pages sigue siendo una condición separada. No se ha recibido una licencia explícita del código de origen. Se conserva el bloqueo de Pages; no se añade una licencia por inferencia. Las estadísticas siguen contando desde RC9. Los guardados son editables por el propio jugador; los logros locales no son una medida antitrampas.
+
+## Acta de aceptación del propietario (pendiente de completar)
+Commit evaluado: __________. Fecha: __________. Equipo/GPU/controlador: __________. Sistema/navegador: __________. Resolución/calidad: __________. FPS observados y estabilidad: __________. Campaña y duración: __________. Mando físico/táctil: __________. Audio y legibilidad: __________. Incidencias bloqueantes: __________. Aceptación humana: sí/no. Titularidad y permisos de redistribución confirmados por el propietario: sí/no. Licencia decidida por el propietario: __________. URL de Pages y ejecución de despliegue: __________. No marcar campos sin evidencia. Las pruebas nuevas de arranque de modos, tacto emulado y file:// deben comprobarse en Browser acceptance; no equivalen a aceptación física.
