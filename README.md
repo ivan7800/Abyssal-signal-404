@@ -1,5 +1,5 @@
 # SPECTRAL ENGINE 404 + ABYSSAL SIGNAL 404
-## v1.0.0-rc.7 — ARSENAL (BEYOND THE VOID)
+## v1.0.0-rc.8 — ARSENAL (BEYOND THE VOID)
 
 No es una certificación GOLD. La publicación está bloqueada por defecto hasta confirmar derechos de redistribución. Consulta `docs/RELEASE.md`.
 
@@ -65,3 +65,6 @@ Tres modos: expedición libre (rutas encadenadas, límite técnico de 1.000.000 
 
 ### RC7 CHRONICLES
 DESCENT se convierte en la continuación narrativa del prólogo TRANSMISSION: diez dimensiones, treinta capítulos con títulos y transmisiones propias, cincuenta documentos, nueve decisiones interdimensionales y cinco desenlaces de la nueva campaña. Las puertas de transmisión recuperan documentos al alcanzar los umbrales de 2 y 5 escaneos (solo 5 en cada núcleo); la victoria los archiva. Los capítulos completados se pueden repetir para recuperar expedientes omitidos. Tras cada uno de los primeros nueve guardianes se debe elegir entre protección (reparación y guardia adicionales) e investigación (ruta invertida, fuego rápido y enemigo adicional). El último capítulo abre la elección de desenlace: sellar, transmitir, retorno (30 documentos), exilio (como máximo tres decisiones de protección) o amanecer (45 documentos y cuatro a siete decisiones de protección). El prólogo conserva sus tres finales y nueve documentos. El progreso narrativo de CHRONICLES comienza en cero incluso al importar partidas anteriores; se conservan armas, naves, puntuaciones, economía y demás modos. Reiniciar la historia solo borra su expediente. Los documentos se muestran en texto; no se añaden voces grabadas ni cinemáticas animadas. Las rutas y guardianes reutilizan el motor y geometría de DESCENT y sus variantes.
+
+### RC8 CINEMATIC
+Iluminación local del suelo alrededor de proyectiles, puertas, impactos y guardianes; densidad de niebla por dimensión y cordura; capas procedurales de nebulosa en WebGL y gradientes en Canvas 2D; doce perfiles visuales y sonoros de armamento; seis siluetas de nave con motores y superficies diferenciados; partículas, trazas y desintegración de guardianes tras victoria. Calidad baja/equilibrada/alta y movimiento reducido limitan el número de efectos; la opción halo desactiva también la iluminación local. Tarjetas de capítulo, contacto, fase y extracción sin alterar controles ni tiempos de simulación. Interfaz de menú renovada, transiciones breves, controles de teclado y estilos adaptativos. El editor comparte el renderizador. No hay texturas fotográficas, iluminación con sombras físicas, nuevas grabaciones de voz ni películas cinemáticas. Las tarjetas narrativas y efectos son procedurales. La animación de derrota del guardián avanza mientras está visible el resultado. No se afirma una mejora medida de FPS sin pruebas en hardware.

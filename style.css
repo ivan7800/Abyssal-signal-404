@@ -14,3 +14,30 @@
 /* POLISH: responsive cockpit and keyboard-visible controls. */
 #panel{width:min(680px,95%);padding:clamp(16px,3vw,30px);border-radius:16px;border-color:#75929a;box-shadow:0 24px 90px #000b,inset 0 1px #b1dbd84d;scrollbar-color:#506c73 #101820;background:linear-gradient(145deg,#172b34f7,#0b1119f7)}
 #panel h1{font-size:clamp(30px,6vw,48px);margin:12px 0 8px}#panel h1 span{display:inline;margin-left:.13em}#panel .primary{border-radius:9px;min-height:48px;background:linear-gradient(110deg,#26565f,#367c79);transition:background .18s,transform .18s}#panel .primary:hover:not(:disabled){transform:translateY(-1px);background:#326e74}#panel button:focus-visible,#panel select:focus-visible,#panel input:focus-visible,#panel summary:focus-visible{outline:2px solid #a1e9dc;outline-offset:3px}#trainingHud{position:absolute;top:125px;left:50%;transform:translateX(-50%);width:min(600px,94%);padding:10px 12px;color:#d0f2e9;background:#10292dee;border:1px solid #76aaa8;border-radius:8px;font-size:12px;line-height:1.55;text-align:center;pointer-events:none}#specialPanel{padding:8px 12px;margin:10px 0;border:1px solid #48666e;border-radius:8px;background:#0d1d25}.backup{display:block;margin-top:12px}.backup input{display:block;width:100%;margin-top:5px;font-size:12px}.hud small{letter-spacing:.08em}#musicCue{font-size:9px;opacity:.85}@media(max-width:600px){#panel h1 span{display:block;margin-left:0}#trainingHud{top:100px;font-size:10px}}@media(prefers-reduced-motion:reduce){#panel .primary{transition:none}#panel .primary:hover:not(:disabled){transform:none}}
+
+/* CINEMATIC: legible cockpit, responsive navigation and non-blocking title cards. */
+:root{--accent:#9ce6dc;--panel-line:#52767e}
+#panel{width:min(760px,95%);border:1px solid var(--panel-line);background:linear-gradient(155deg,#1a303bf7,#0b141dfb 62%,#111b27f8);box-shadow:0 24px 100px #000c,inset 0 1px #b4e1dd55}
+#panel .eyebrow{letter-spacing:.21em;color:var(--accent);padding-bottom:10px;border-bottom:1px solid #6fa7a73b}
+#panel h1{letter-spacing:-.045em;text-shadow:0 0 26px #7fdbd52e}
+#panel h1 em{color:#e99c81}#panel .tag{font-weight:700;color:#c5dedc}
+#panel section:not([hidden]){margin:12px 0;padding:12px;border:1px solid #7aa4aa40;border-radius:10px;background:#0b1821ad}
+#panel select{background:#10232d;border-color:#4b6b76;min-height:39px}
+#panel button:not(.primary){background:linear-gradient(145deg,#19323e,#11232d);border-color:#4c7180;min-height:40px}
+#panel button:hover:not(:disabled){border-color:#9ce6dc}
+#panel .fields>*,#chronicleChoices>*{min-width:0;overflow-wrap:anywhere}
+#chroniclePanel h2{font-size:12px;letter-spacing:.1em;color:var(--accent)}
+#chronicleFiles p,#unknownList p{line-height:1.55;border-bottom:1px solid #66858a35;padding:0 0 10px}
+#cinemaNotice{position:absolute;z-index:2;left:50%;top:19%;transform:translateX(-50%);width:min(650px,86%);text-align:center;pointer-events:none;padding:14px 18px;background:linear-gradient(90deg,transparent,#0b1725dc 22%,#0b1725dc 78%,transparent);border-top:1px solid #89c9c84d;border-bottom:1px solid #89c9c84d}
+#cinemaNotice small{display:block;color:#9ad5d4;font-size:10px;letter-spacing:.17em}
+#cinemaNotice strong{display:block;color:#f2f5ee;text-shadow:0 2px 8px #000;font-size:clamp(15px,3vw,26px);margin-top:5px}
+:root[data-motion=full] #cinemaNotice:not([hidden]){animation:cinema-enter .42s ease-out}
+:root[data-motion=full] #panel:not([hidden]){animation:panel-enter .22s ease-out}
+@keyframes cinema-enter{from{opacity:0;translate:0 -5px}to{opacity:1;translate:0 0}}
+@keyframes panel-enter{from{opacity:.5}to{opacity:1}}
+:root[data-game-state=result] #cinemaNotice{top:9%;z-index:0}
+#panel{z-index:3}.pause,#touch{z-index:2}
+@media(max-width:600px){#panel{width:95%;padding:16px}#panel .fields{grid-template-columns:1fr 1fr}#cinemaNotice{top:20%;padding:8px}#cinemaNotice small{font-size:8px}}
+@media(prefers-reduced-motion:reduce){#cinemaNotice,#panel{animation:none!important}}
+:root[data-motion=reduced] #panel,:root[data-motion=reduced] #cinemaNotice{animation:none!important}
+:root[data-motion=reduced] #panel button,:root[data-motion=reduced] .bar i{transition:none!important}

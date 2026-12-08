@@ -35,3 +35,6 @@
 
 - RC7 CHRONICLES — 30 capítulos integrados en DESCENT, 50 documentos, 9 decisiones y 5 desenlaces. Pendiente aceptación humana.
 - RC8 CINEMATIC — dirección visual, interfaz y efectos.
+
+- RC8 CINEMATIC — iluminación local, atmósfera, doce perfiles de proyectiles, seis siluetas, efectos y presentación narrativa no bloqueante. Pendiente aceptación visual y rendimiento físico.
+- RC9 ENDGAME — desafíos, estadísticas, nueva partida+ y contenido final.
