@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPECTRAL STUDIO 404</title><style>:root{color-scheme:dark;font:14px system-ui,sans-serif;background:#0b0e16;color:#e4e9f1;--panel:#131925;--line:#293547;--accent:#70e1d3}*{box-sizing:border-box}body{margin:0}header,footer{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:25px;margin:3px 0;letter-spacing:2px}h1 b{color:var(--accent)}sup{font-size:11px;color:#8f9dad}h2{font-size:15px;margin:8px 0 15px}small,.muted{color:#a1adbe;font-size:12px;line-height:1.55}main{display:grid;grid-template-columns:245px minmax(0,1fr) 275px;gap:12px;padding:12px}aside,.workspace{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}label{display:grid;gap:5px;margin:9px 0;color:#aab8ca;font-size:12px}input,select,textarea,button,a{font:inherit}input,select,textarea{width:100%;min-width:0;background:#0b111c;color:#eff4ff;border:1px solid #344256;border-radius:6px;padding:8px}input[type=checkbox]{width:auto}input[type=color]{height:38px;padding:3px}input[type=range]{accent-color:var(--accent)}textarea{min-height:75px;resize:vertical}button,a{cursor:pointer;padding:9px 12px;border:1px solid #38465c;border-radius:7px;background:#1d293a;color:#e5edf8;text-decoration:none}button:hover,a:hover{border-color:var(--accent)}button:disabled{opacity:.35;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.primary,button.active{background:#1b4d50;border-color:#4ac3b9;color:#b8fff5}form>button{width:100%;margin-top:5px}.pair,.toolbar,.transport,nav{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.pair>*{flex:1}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.preview-head h2{margin:5px 0 12px}#backend{font:11px monospace;color:var(--accent)}.viewport{position:relative;background:#05070d;border:1px solid #38465c;border-radius:8px;overflow:hidden;height:clamp(240px,36vw,460px)}#view{display:block;width:100%;height:100%}#overlay{position:absolute;top:10px;left:10px;right:10px;pointer-events:none;white-space:pre-line;font:12px/1.5 monospace;color:#f1fff8;text-shadow:0 1px 5px #000;background:#05080c99;padding:6px;border-radius:5px}.transport{margin-top:12px}.transport label{display:flex;align-items:center;margin:0}.timeline{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}#map{display:block;width:100%;height:140px;border-radius:6px;cursor:crosshair;background:#090e18}#status{padding:10px;border-left:3px solid var(--accent);background:#101721;overflow-wrap:anywhere}#status.error{border-color:#f17676;color:#ffb4b4}#counts{font:12px/1.7 monospace;color:#9eb1c5}hr{border:0;border-top:1px solid var(--line);margin:18px 0}.touch{display:flex;gap:6px;margin-top:8px}.touch button{flex:1;touch-action:none}footer{color:#8f9dad;font-size:12px}@media(max-width:1050px){main{grid-template-columns:220px minmax(0,1fr)}main>aside:last-child{grid-column:1/-1}}@media(max-width:650px){main{display:flex;flex-direction:column}header{align-items:flex-start;flex-direction:column}.workspace{order:-1}h1{font-size:20px}}
-</style></head><body><header><div><small>404 / CREATION TOOLS</small><h1>SPECTRAL <b>STUDIO</b> <sup>1.0 RC5</sup></h1></div><div class="toolbar"><a href="JUGAR.html">Campaña ↗</a><button id="export">Exportar JSON</button><button id="import">Importar JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div></header><main><aside><h2>Proyecto</h2><label>Plantilla<select id="preset"><option value="0">La señal</option><option value="1">El corredor</option><option value="2">La carne matemática</option></select></label><button id="load">Cargar plantilla</button><form id="project"><label>Nombre<input name="name" required maxlength="80"></label><label>Subtítulo<input name="subtitle" required maxlength="120"></label><label>Longitud<input name="length" type="number" min="400" max="6000" required></label><label>Entidad<select name="bossType"><option value="0">Receptor</option><option value="1">Testigo</option><option value="2">Boca</option></select></label><label>Nombre del jefe<input name="boss" required maxlength="80"></label><label>Vida del jefe<input name="hp" type="number" min="4" max="120" required></label><label>Material<select name="palette"><option value="0">Acero</option><option value="1">Obsidiana</option><option value="2">Carne</option></select></label><div class="pair"><label>Niebla<input name="fog" type="color"></label><label>Luz<input name="accent" type="color"></label></div><button>Aplicar proyecto</button></form><hr><h2>Generación procedural</h2><form id="generate"><label>Semilla<input name="seed" type="number" min="0" max="4294967295" value="404" required></label><label>Separación<input name="spacing" type="number" min="65" max="180" value="100" required></label><button>Regenerar objetos</button></form><p class="muted">Sustituye los objetos, conserva zonas, jefe y anomalías.</p></aside><section class="workspace"><div class="preview-head"><div><small>VIEWPORT / MOTOR REAL</small><h2 id="levelName">Vista 3D</h2></div><span id="backend">Inicializando</span></div><div class="viewport"><canvas id="view" aria-label="Vista tridimensional del nivel"></canvas><div id="overlay" aria-live="polite"></div></div><div class="transport"><button id="play" class="primary">▶ Probar nivel</button><button id="stop" disabled>■ Detener</button><button id="bossPreview">Ver jefe</button><label>Dificultad<select id="difficulty"><option value="relaxed">Exploración</option><option value="balanced">Incursión</option><option value="classic">Pesadilla</option></select></label><label><input id="sound" type="checkbox" checked> Audio</label></div><div class="touch"><button data-key="a">◀</button><button data-key="d">▶</button><button data-key="w">Salto</button><button data-key=" ">Fuego</button></div><p class="muted">A/D o flechas · Espacio: disparar · W: saltar · Esc: detener. La prueba no cambia el progreso de campaña.</p><div class="timeline"><div class="preview-head"><h2>Mapa longitudinal</h2><span id="cursorLabel"></span></div><canvas id="map" width="900" height="180" aria-label="Mapa del nivel"></canvas><label>Posición de cámara<input id="scrub" type="range" min="0" max="1000" value="0"></label><small>Azul: puertas · rojo: enemigos · dorado: otros objetos. Pulsa el mapa para mover la cámara.</small></div><p id="status" role="status">Listo.</p><div class="toolbar"><button id="undo">Deshacer</button><button id="redo">Rehacer</button><button id="saveLocal">Guardar borrador</button><button id="restoreLocal">Recuperar borrador</button></div></section><aside><h2>Inspector</h2><nav id="tabs"><button data-tab="zones" class="active">Zonas</button><button data-tab="objects">Objetos</button><button data-tab="anomalies">Ecos</button><button data-tab="messages">Radio</button></nav><label>Elemento<select id="items" size="7"></select></label><div class="toolbar"><button id="add">+ Añadir</button><button id="remove">Eliminar</button></div><form id="edit"></form><p class="muted">Aplica los cambios antes de exportar. Los cambios inválidos no alteran el nivel.</p><div id="counts"></div></aside></main><footer>SPECTRAL ENGINE 404 / Editor de niveles sobre raíles · v1.0.0-rc.5</footer><script type="module">
+</style></head><body><header><div><small>404 / CREATION TOOLS</small><h1>SPECTRAL <b>STUDIO</b> <sup>1.0 RC6</sup></h1></div><div class="toolbar"><a href="JUGAR.html">Campaña ↗</a><button id="export">Exportar JSON</button><button id="import">Importar JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div></header><main><aside><h2>Proyecto</h2><label>Plantilla<select id="preset"><option value="0">La señal</option><option value="1">El corredor</option><option value="2">La carne matemática</option></select></label><button id="load">Cargar plantilla</button><form id="project"><label>Nombre<input name="name" required maxlength="80"></label><label>Subtítulo<input name="subtitle" required maxlength="120"></label><label>Longitud<input name="length" type="number" min="400" max="6000" required></label><label>Entidad<select name="bossType"><option value="0">Receptor</option><option value="1">Testigo</option><option value="2">Boca</option></select></label><label>Nombre del jefe<input name="boss" required maxlength="80"></label><label>Vida del jefe<input name="hp" type="number" min="4" max="120" required></label><label>Material<select name="palette"><option value="0">Acero</option><option value="1">Obsidiana</option><option value="2">Carne</option></select></label><div class="pair"><label>Niebla<input name="fog" type="color"></label><label>Luz<input name="accent" type="color"></label></div><button>Aplicar proyecto</button></form><hr><h2>Generación procedural</h2><form id="generate"><label>Semilla<input name="seed" type="number" min="0" max="4294967295" value="404" required></label><label>Separación<input name="spacing" type="number" min="65" max="180" value="100" required></label><button>Regenerar objetos</button></form><p class="muted">Sustituye los objetos, conserva zonas, jefe y anomalías.</p></aside><section class="workspace"><div class="preview-head"><div><small>VIEWPORT / MOTOR REAL</small><h2 id="levelName">Vista 3D</h2></div><span id="backend">Inicializando</span></div><div class="viewport"><canvas id="view" aria-label="Vista tridimensional del nivel"></canvas><div id="overlay" aria-live="polite"></div></div><div class="transport"><button id="play" class="primary">▶ Probar nivel</button><button id="stop" disabled>■ Detener</button><button id="bossPreview">Ver jefe</button><label>Dificultad<select id="difficulty"><option value="relaxed">Exploración</option><option value="balanced">Incursión</option><option value="classic">Pesadilla</option></select></label><label><input id="sound" type="checkbox" checked> Audio</label></div><div class="touch"><button data-key="a">◀</button><button data-key="d">▶</button><button data-key="w">Salto</button><button data-key=" ">Fuego</button></div><p class="muted">A/D o flechas · Espacio: disparar · W: saltar · Esc: detener. La prueba no cambia el progreso de campaña.</p><div class="timeline"><div class="preview-head"><h2>Mapa longitudinal</h2><span id="cursorLabel"></span></div><canvas id="map" width="900" height="180" aria-label="Mapa del nivel"></canvas><label>Posición de cámara<input id="scrub" type="range" min="0" max="1000" value="0"></label><small>Azul: puertas · rojo: enemigos · dorado: otros objetos. Pulsa el mapa para mover la cámara.</small></div><p id="status" role="status">Listo.</p><div class="toolbar"><button id="undo">Deshacer</button><button id="redo">Rehacer</button><button id="saveLocal">Guardar borrador</button><button id="restoreLocal">Recuperar borrador</button></div></section><aside><h2>Inspector</h2><nav id="tabs"><button data-tab="zones" class="active">Zonas</button><button data-tab="objects">Objetos</button><button data-tab="anomalies">Ecos</button><button data-tab="messages">Radio</button></nav><label>Elemento<select id="items" size="7"></select></label><div class="toolbar"><button id="add">+ Añadir</button><button id="remove">Eliminar</button></div><form id="edit"></form><p class="muted">Aplica los cambios antes de exportar. Los cambios inválidos no alteran el nivel.</p><div id="counts"></div></aside></main><footer>SPECTRAL ENGINE 404 / Editor de niveles sobre raíles · v1.0.0-rc.6</footer><script type="module">
 const GRAPHICS = Object.freeze({low:.75,balanced:1,high:1.6});
 function graphicsScale(preset='balanced',dpr=1,software=false){
   const limit=Object.hasOwn(GRAPHICS,preset)?GRAPHICS[preset]:GRAPHICS.balanced;
@@ -876,6 +876,98 @@ class UnknownGame extends AbyssGame{
  }
 }
 
+// Thirty relics: ten families, three magnitudes. Stacks are bounded and each effect is applied to simulation.
+const rogueFamilies=[
+ ['cadence','Refrigeración','reduce el intervalo de disparo',.09],
+ ['damage','Potencia','aumenta el daño por proyectil',.35],
+ ['steer','Maniobra','aumenta la velocidad lateral',.10],
+ ['armor','Blindaje','prolonga la invulnerabilidad tras impacto',.12],
+ ['focus','Cordura','reduce el desgaste mental',.10],
+ ['gate','Resonancia','recupera cordura adicional en puertas',3],
+ ['repair','Restauración','recupera integridad al iniciar una ruta',1],
+ ['score','Eco','multiplica puntos obtenidos',.12],
+ ['range','Velocidad de proyectil','acelera los proyectiles',.12],
+ ['salvage','Absorción','recupera cordura al destruir enemigos',2]
+];
+const ROGUE_RELICS=Object.freeze(rogueFamilies.flatMap(([family,name,detail,value],i)=>[1,2,3].map(tier=>Object.freeze({id:'r'+i+'-'+tier,family,tier,name:name+' '+['I','II','III'][tier-1],detail,value:value*tier}))));
+const ROGUE_PATHS=Object.freeze([{id:'pilot',name:'Piloto',detail:'Maniobra y protección'},{id:'gunner',name:'Artillero',detail:'Cadencia y daño'},{id:'scholar',name:'Investigador',detail:'Cordura y puntuación'}].map(Object.freeze));
+const rogueDiff=['relaxed','balanced','classic'];
+const rogueModes=['rogue','daily','bossrush'];
+const rogueInt=(v,max)=>Number.isSafeInteger(v)?Math.max(0,Math.min(max,v)):0;
+function rogueDay(date=new Date()){return date.toISOString().slice(0,10);}
+function rogueSeed(text){let n=2166136261;for(const c of String(text))n=Math.imul(n^c.charCodeAt(0),16777619)>>>0;return n;}
+function rogueRandom(seed){let n=seed>>>0;return ()=>{n=(Math.imul(n,1664525)+1013904223)>>>0;return n/4294967296;};}
+function rogueNormalize(raw){
+ const out={best:{},rush:{},daily:{},path:ROGUE_PATHS.some(p=>p.id===raw?.path)?raw.path:'pilot'};
+ const record=r=>({depth:rogueInt(r?.depth,1000000),score:rogueInt(r?.score,1e9)});
+ for(const d of rogueDiff){out.best[d]=record(raw?.best?.[d]);out.rush[d]=record(raw?.rush?.[d]);}
+ const days=Object.keys(raw?.daily??{}).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort().slice(-30);
+ for(const d of days)out.daily[d]=record(raw.daily[d]);
+ return out;
+}
+function rogueRank(raw){return Math.min(3,Math.floor(Math.max(...Object.values(rogueNormalize(raw).best).map(r=>r.depth))/3));}
+function rogueStart(mode,difficulty,seed,raw,day=rogueDay(),starter=null){
+ if(!rogueModes.includes(mode))throw new RangeError('Modo inválido');
+ const d=mode==='daily'?'balanced':rogueDiff.includes(difficulty)?difficulty:'balanced',meta=rogueNormalize(raw);
+ const relics=mode==='rogue'&&ROGUE_RELICS.some(r=>r.id===starter&&r.tier===1)?[starter]:[];
+ return {mode,difficulty:d,seed:mode==='daily'?rogueSeed(day):seed>>>0,day:mode==='daily'?day:'',depth:0,score:0,shields:5,sanity:100,relics,path:meta.path,rank:mode==='rogue'?rogueRank(meta):0,offers:[],ended:false,won:false};
+}
+function rogueOffers(run){
+ const rng=rogueRandom(rogueSeed(run.seed+':offer:'+run.depth)),pool=ROGUE_RELICS.filter(r=>!run.relics.includes(r.id)),out=[];
+ while(pool.length&&out.length<3){const i=Math.floor(rng()*pool.length);out.push(pool.splice(i,1)[0].id);}
+ return out;
+}
+function rogueChoose(run,id){if(run.ended||!run.offers.includes(id)||run.relics.includes(id))return run;return {...run,relics:[...run.relics,id],offers:[]};}
+function rogueEffects(run){
+ const e={cadence:0,damage:0,steer:0,armor:0,focus:0,gate:0,repair:0,score:0,range:0,salvage:0};
+ for(const r of ROGUE_RELICS)if(run.relics.includes(r.id))e[r.family]+=r.value;
+ const rank=run.rank||0;if(run.path==='pilot'){e.steer+=rank*.07;e.armor+=rank*.08;}if(run.path==='gunner'){e.cadence+=rank*.04;e.damage+=rank*.15;}if(run.path==='scholar'){e.focus+=rank*.06;e.score+=rank*.06;}
+ return {...e,cadence:Math.min(.55,e.cadence),focus:Math.min(.8,e.focus),repair:Math.min(2,e.repair),gate:Math.min(12,e.gate),salvage:Math.min(10,e.salvage)};
+}
+function rogueMission(run){
+ const rng=rogueRandom(rogueSeed(run.seed+':route:'+run.depth)),rush=run.mode==='bossrush',dim=rush?run.depth%10:Math.floor(rng()*10);
+ const boss=rush||run.depth%3===2,base=DESCENT_MISSIONS[dim*3+(boss?2:0)],length=rush?520:1050+Math.floor(rng()*400)+Math.min(500,run.depth*15);
+ const modifier=rush?'Arena':['Normal','Élite','Fractura','Recursos escasos'][Math.floor(rng()*4)];
+ const objects=[],add=(kind,x,z,extra={})=>objects.push({kind,x,z,phase:0,...extra});
+ const kinds=Object.keys(ENEMIES);
+ for(let z=100,j=0;z<length-(boss?220:90);z+=110,j++){
+  const x=j===0?0:Math.round((rng()-.5)*8);add('gate',x,z);
+  if(!rush&&j>0){add(kinds[Math.floor(rng()*kinds.length)],-x,z+34,{elite:modifier==='Élite'&&j%2===0});if(j%3===1)add('rock',x>0?-9:9,z+60);}
+  if(!rush&&modifier!=='Recursos escasos'&&j%4===0)add('repair',x,z+22);
+ }
+ const zones=[{...base.zones[0],start:0,k:0,amp:0,ring:false}];
+ if(!rush&&modifier==='Fractura')zones.push({...base.zones[1],start:Math.floor(length*.45),k:.035,amp:.3,ring:false});
+ return {...base,name:(rush?'BOSS RUSH':'EXPEDICIÓN')+' · '+(run.depth+1)+' · '+base.name,subtitle:modifier,length,zones,objects,bossEncounter:boss,hp:base.hp+Math.min(18,Math.floor(run.depth/3)*2),messages:['MARA: sector '+(run.depth+1)+' · '+modifier,'VEGA: conserva recursos para el siguiente umbral.','ADA: aproximación al punto de extracción.'],anomalies:[]};
+}
+class RogueGame extends AbyssGame{
+ constructor(run){
+  if(run.ended||run.offers.length)throw new Error('Elige una mejora antes de continuar');
+  const m=rogueMission(run);super(m.dimension*3+(m.bossEncounter?2:0),run.difficulty,m,{id:'standard',tier:1});
+  this.rogueRun=run;this.relicEffects=rogueEffects(run);const e=this.relicEffects;
+  this.shields=Math.min(5,run.shields+e.repair);this.sanity=run.sanity;this.difficulty.recovery=0;
+  this.steerBase*=1+e.steer;this.difficulty.inv*=1+e.armor;this.sanityDrain*=1-e.focus;
+  this.weaponProfile.cadence*=1-e.cadence;this.weaponProfile.damage=1+e.damage;this.weaponProfile.speed=180*(1+e.range);
+  for(const o of this.objects)if(o.elite&&ENEMIES[o.kind])o.hp+=2;
+ }
+ award(points){super.award(points*(1+(this.relicEffects?.score??0)));}
+ damageEnemy(o,pose,damage=1){const before=o.done;super.damageEnemy(o,pose,damage);if(!before&&o.done&&this.relicEffects)this.sanity=clamp(this.sanity+this.relicEffects.salvage,0,100);}
+ step(dt,input={}){const gates=this.gates;super.step(dt,input);if(this.gates>gates)this.sanity=clamp(this.sanity+(this.gates-gates)*this.relicEffects.gate,0,100);}
+}
+function rogueAdvance(run,g){
+ if(run.ended||run.offers.length||!['won','lost'].includes(g.status)||g.rogueRun!==run)return run;
+ const depth=run.depth+Number(g.status==='won'),limit=run.mode==='daily'?3:run.mode==='bossrush'?10:1000000;
+ const ended=g.status==='lost'||depth>=limit;
+ const next={...run,depth,score:Math.min(1e9,run.score+Math.round(g.score)),shields:clamp(g.shields,0,5),sanity:clamp(g.sanity,0,100),ended,won:ended&&g.status==='won',offers:[]};
+ if(!ended&&g.status==='won')next.offers=rogueOffers(next);return next;
+}
+function rogueRecord(raw,run){
+ const out=rogueNormalize(raw),next={depth:rogueInt(run.depth,1000000),score:rogueInt(run.score,1e9)};
+ const map=run.mode==='daily'?out.daily:run.mode==='bossrush'?out.rush:out.best,key=run.mode==='daily'?run.day:run.difficulty;
+ if(!rogueModes.includes(run.mode)||!key)return out;
+ const prev=map[key];if(!prev||next.depth>prev.depth||next.depth===prev.depth&&next.score>prev.score)map[key]=next;
+ return rogueNormalize(out);
+}
+
 // Original procedural score, authored motifs in semitones. No external audio assets.
 const symphonyRows=[
  ['lazaro','Estación bajo el agua',68,35,'industrial',[0,1,6,0],[0,7,0,1],[12,13,19,18]],
@@ -958,7 +1050,7 @@ class AbyssRenderer extends Renderer{
  eye(a,l,x,y,z,r,accent){this.diamond(a,x,y,z,r,[.21,.095,.10]);this.diamond(a,x,y,z-r*.76,r*.48,accent);this.diamond(a,x,y,z-r*1.08,r*.20,[.98,.83,.64]);}
  enemy(a,l,o,g,z){const p=darkPalette(g),red=[.96,.14,.12],bone=[.70,.57,.43],black=[.22,.13,.19];
  if(o.bossPart){const c=g.guardian?.color??red;this.beam(a,[g.boss.x,1.4,z+.9],[o.x,1.4,z],.17,p.metal,6);this.ring(a,l,o.x,1.4,z,.94,.13,c,0);this.eye(a,l,o.x,1.4,z-.15,.72,[.34,.96,.91]);for(let i=0;i<o.hp;i++)this.diamond(a,o.x+(i-(o.hp-1)/2)*.34,2.48,z,.12,c);return;}
- if(!o.boss){const ai=a.length,li=l.length;super.enemy(a,l,o,g,z);for(const [buf,start] of [[a,ai],[l,li]])for(let i=start;i<buf.length;i+=6){const lum=Math.max(buf[i+3],buf[i+4],buf[i+5]);const c=blend(black,p.accent,lum*.55);buf[i+3]=c[0];buf[i+4]=c[1];buf[i+5]=c[2];}const pose=enemyPose(o,g.z,g.zones);this.eye(a,l,pose.x,pose.y,z-.65,.4,red);return;}
+ if(!o.boss){if(o.elite){this.ring(a,l,o.x,1.4,z,1.9,.12,[1,.65,.16],0);}const ai=a.length,li=l.length;super.enemy(a,l,o,g,z);for(const [buf,start] of [[a,ai],[l,li]])for(let i=start;i<buf.length;i+=6){const lum=Math.max(buf[i+3],buf[i+4],buf[i+5]);const c=blend(black,p.accent,lum*.55);buf[i+3]=c[0];buf[i+4]=c[1];buf[i+5]=c[2];}const pose=enemyPose(o,g.z,g.zones);this.eye(a,l,pose.x,pose.y,z-.65,.4,red);return;}
  this.leviathan(a,l,o,g,z);
  }
  leviathan(a,l,o,g,z){
@@ -1090,7 +1182,7 @@ function survivalMission(wave){const index=SURVIVAL_ROUTES[wave];if(index===unde
 function survivalNormalize(raw){const r={};for(const id of ['relaxed','balanced','classic']){const p=raw?.[id];r[id]={waves:Number.isInteger(p?.waves)?Math.max(0,Math.min(10,p.waves)):0,score:Number.isSafeInteger(p?.score)?Math.max(0,Math.min(1e9,p.score)):0};}return r;}
 function survivalRecord(raw,difficulty,waves,score){const r=survivalNormalize(raw);if(!Object.hasOwn(r,difficulty)||!Number.isInteger(waves)||waves<0||waves>10||!Number.isSafeInteger(score)||score<0)return r;const p=r[difficulty];if(waves>p.waves||waves===p.waves&&score>p.score)r[difficulty]={waves,score:Math.min(1e9,score)};return r;}
 function survivalAdvance(run,g){if(g.status!=='won'&&g.status!=='lost')return run;return {...run,wave:run.wave+Number(g.status==='won'),score:Math.min(1e9,run.score+g.score),shields:Math.min(5,g.shields),sanity:Math.max(0,Math.min(100,g.sanity)),ended:g.status==='lost'||run.wave===9};}
-function polishNormalize(raw){const r=raw&&typeof raw==='object'?raw:{};const records=transmissionNormalize(r.records);return {unlocked:Math.max(Math.min(2,records.length),Number.isInteger(r.unlocked)?Math.max(0,Math.min(2,r.unlocked)):0),best:Number.isSafeInteger(r.best)?Math.max(0,Math.min(1e9,r.best)):0,records,descent:descentNormalize(r.descent),hangar:hangarNormalize(r.hangar,descentNormalize(r.descent).scores.length),tactical:tacticalNormalize(r.tactical),unknown:unknownNormalize(r.unknown),training:r.training===true,survival:survivalNormalize(r.survival)};}
+function polishNormalize(raw){const r=raw&&typeof raw==='object'?raw:{};const records=transmissionNormalize(r.records);return {unlocked:Math.max(Math.min(2,records.length),Number.isInteger(r.unlocked)?Math.max(0,Math.min(2,r.unlocked)):0),best:Number.isSafeInteger(r.best)?Math.max(0,Math.min(1e9,r.best)):0,records,descent:descentNormalize(r.descent),hangar:hangarNormalize(r.hangar,descentNormalize(r.descent).scores.length),tactical:tacticalNormalize(r.tactical),unknown:unknownNormalize(r.unknown),rogue:rogueNormalize(r.rogue),training:r.training===true,survival:survivalNormalize(r.survival)};}
 function polishImport(text){if(typeof text!=='string'||text.length>250000)throw new Error('Archivo demasiado grande');const raw=JSON.parse(text);if(raw?.format!=='abyssal-signal-save'||raw.version!==1||!raw.progress||typeof raw.progress!=='object'||Array.isArray(raw.progress))throw new Error('Formato de guardado no reconocido');return polishNormalize(raw.progress);}
 function polishExport(save){return JSON.stringify({format:'abyssal-signal-save',version:1,progress:polishNormalize(save)},null,2);}
 
