@@ -42,8 +42,8 @@ export function unknownSecretMission(index,raw){
 export function createUnknown(m){return {sites:m.unknownSites.map(s=>({...s,done:false,announced:false})),records:[],artifacts:[],event:null,eventCount:0,seed:m.unknownSeed>>>0,nextEvent:.21};}
 function unknownRand(u){u.seed=(Math.imul(u.seed,1664525)+1013904223)>>>0;return u.seed/4294967296;}
 export class UnknownGame extends AbyssGame{
- constructor(index,difficulty,loadout,secret=null,raw=null){
-  super(index,difficulty,secret===null?unknownMission(index):unknownSecretMission(secret,raw),loadout);
+ constructor(index,difficulty,loadout,secret=null,raw=null,missionOverride=null){
+  super(index,difficulty,missionOverride??(secret===null?unknownMission(index):unknownSecretMission(secret,raw)),loadout);
   this.unknown=createUnknown(this.mission);this.secretIndex=secret;
  }
  get discoveryHint(){
