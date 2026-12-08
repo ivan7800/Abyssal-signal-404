@@ -53,3 +53,23 @@ export class PointerActions{
 
 // Fixed standard mapping for the optional RC12 flight actions; legacy padInput remains unchanged.
 export function combatPadInput(p){const pressed=i=>!!p?.buttons?.[i]?.pressed;return {thrust:pressed(4),brake:pressed(6),evade:pressed(2),barrier:pressed(3),secondary:pressed(5),investigate:pressed(11)};}
+
+// RC17: a separate validated controller map, preserving legacy helper contracts.
+export const COMMAND_MAPPING=Object.freeze({fire:0,jump:1,pause:9,thrust:4,brake:6,evade:2,barrier:3,secondary:5,investigate:11});
+export function commandPrefs(raw){
+ const mapping={...COMMAND_MAPPING};for(const k of Object.keys(mapping)){const n=raw?.mapping?.[k];if(Number.isInteger(n)&&n>=0&&n<=11)mapping[k]=n;}
+ const valid=new Set(Object.values(mapping)).size===Object.keys(mapping).length;
+ return {theme:['lazaro','abyss','amber'].includes(raw?.theme)?raw.theme:'lazaro',deadzone:Number.isFinite(raw?.deadzone)?Math.max(.05,Math.min(.4,raw.deadzone)):.15,touch:['auto','on','off'].includes(raw?.touch)?raw.touch:'auto',mapping:valid?mapping:{...COMMAND_MAPPING}};
+}
+export function commandPadInput(p,prefs){
+ const q=commandPrefs(prefs),m=q.mapping,pressed=i=>!!p?.buttons?.[i]?.pressed;
+ const axis=Number(pressed(15))-Number(pressed(14))||stickAxis(p?.axes?.[0],q.deadzone);
+ const fire=pressed(m.fire)||(m.fire===0&&!Object.values(m).includes(7)&&pressed(7));
+ return {axis,fire,jump:pressed(m.jump),start:pressed(m.pause),thrust:pressed(m.thrust),brake:pressed(m.brake),evade:pressed(m.evade),barrier:pressed(m.barrier),secondary:pressed(m.secondary),investigate:pressed(m.investigate)};
+}
+export function commandMenuStep(p,prev={}){
+ const b=i=>!!p?.buttons?.[i]?.pressed;
+ const now={up:b(12),down:b(13),left:b(14),right:b(15),accept:b(0)};
+ const action=Object.keys(now).find(k=>now[k]&&!prev[k])??null;
+ return {now,action};
+}

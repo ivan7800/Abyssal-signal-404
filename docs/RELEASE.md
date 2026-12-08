@@ -1,3 +1,7 @@
+# COMMAND CENTER 1.0.0-rc.17 — candidata de interfaz
+
+Mapa de diez dimensiones, visor de nave proyectado en SVG, perfiles de armas, bestiario textual, temas y reasignación de mando. Preferencias independientes del progreso. Cruceta y A para navegación; se conservan teclado y controles existentes. Pendiente aceptación física. No es GOLD. Las cifras de CI inferiores son históricas.
+
 # SPECTRAL AUDIO 1.0.0-rc.16 — candidata sonora
 
 Cuatro mezclas: cinematográfica, atmosférica, táctica y clásica. Diez perfiles acústicos y sonidos de motor sintetizados; panorama estéreo si Web Audio lo permite, sin requerir recursos externos. Se mantiene la mezcla clásica y los controles originales. Verificar escucha, volumen y rendimiento en hardware físico. No es GOLD. Las cifras de CI inferiores son históricas.

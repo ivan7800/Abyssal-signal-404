@@ -1,3 +1,7 @@
+## v1.0.0-rc.17 — COMMAND CENTER
+
+Mapa navegable de CHRONICLES, visor de nave con proyección geométrica y rotación, perfil de proyectiles, bestiario consultable, tres temas, nueve botones de mando reasignables, zona muerta y visibilidad táctil. Conserva desbloqueos y guardados. No es GOLD.
+
 ## v1.0.0-rc.16 — SPECTRAL AUDIO
 
 Diez perfiles acústicos originales, capas adaptativas por cordura y combate, motores reactivos, panorama estéreo opcional, reducción temporal de música durante radio y cuatro mezclas seleccionables. Conserva las 25 composiciones y tres volúmenes independientes. Sin muestras externas. No es GOLD.
