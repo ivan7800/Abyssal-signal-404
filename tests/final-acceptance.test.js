@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync,existsSync} from 'node:fs';
+import {execFileSync} from 'node:child_process';
+import {polishImport,polishExport,polishNormalize} from '../src/abyss/polish.js';
+import {descentFireProfile} from '../src/abyss/descent.js';
+import {transmissionEnding} from '../src/abyss/transmission.js';
+const read=p=>readFileSync(p,'utf8');
+test('incomplete or damaged v1 backups are rejected before confirmation',()=>{for(const progress of [{},{training:true},[],{...polishNormalize(null),descent:{scores:[10,null],weapon:'standard'}},{...polishNormalize(null),records:{}}])assert.throws(()=>polishImport(JSON.stringify({format:'abyssal-signal-save',version:1,progress})));const old=polishNormalize({training:true,descent:{scores:[100],weapon:'standard'}});const legacy=JSON.parse(polishExport(old));for(const k of ['hangar','tactical','unknown','rogue','chronicles','endgame'])delete legacy.progress[k];assert.equal(polishImport(JSON.stringify(legacy)).descent.scores.length,1);});
+test('invalid profile IDs and nonfinite tiers use a safe standard profile',()=>{for(const id of ['__proto__','constructor','toString','bad',null]){const p=descentFireProfile({id,tier:Infinity});assert.equal(p.id,'standard');assert.equal(p.tier,1);assert.ok(Array.isArray(p.offsets)&&Number.isFinite(p.cadence));}assert.equal(descentFireProfile({id:'laser',tier:2.9}).tier,2);});
+test('legacy ending lookup never returns inherited properties',()=>{assert.equal(transmissionEnding([{},{},{choice:'__proto__'}]),null);assert.equal(transmissionEnding([{},{},{choice:'constructor'}]),null);assert.equal(transmissionEnding(null),null);});
+test('standalone scripts parse and every DOM ID is unique',()=>{for(const p of ['JUGAR.html','STUDIO.html']){const html=read(p),code=html.match(/<script type="module">\s*([\s\S]*?)<\/script>/)[1];execFileSync(process.execPath,['--input-type=module','--check'],{input:code});const ids=[...html.slice(0,html.indexOf('<script type="module">')).matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length,p);}});
+test('static precache includes all runtime imports, files and manifest icons',()=>{const cache=[...read('sw.js').match(/const FILES=\[(.*?)\]/s)[1].matchAll(/'([^']+)'/g)].map(m=>m[1]);for(const p of cache)assert.ok(existsSync(p),p);for(const p of cache.filter(x=>x.endsWith('.js')&&x!=='./sw.js')){for(const [,rel] of read(p).matchAll(/^import\s+.*?\sfrom\s+['"]([^'"]+)['"]/gm)){const path=new URL(rel,'file:///'+p.slice(2)).pathname;assert.ok(cache.includes('.'+path),p+' -> '+path);}}});

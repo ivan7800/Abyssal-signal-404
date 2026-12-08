@@ -1,6 +1,6 @@
-# ARSENAL 1.0.0-rc.2 — aceptación
+# BEYOND THE VOID 1.0.0-rc.10 — aceptación final
 
-Candidata local del motor especializado en raíles SPECTRAL ENGINE 404 y su juego de referencia ABYSSAL SIGNAL 404. No es una certificación GOLD ni una autorización de distribución. Conserva los modos, la arquitectura y los identificadores de guardado de POLISH. No se declara una API estable de motor generalista.
+Candidata de estabilización del motor especializado en raíles SPECTRAL ENGINE 404 y su juego de referencia ABYSSAL SIGNAL 404. No es una certificación GOLD ni una autorización de distribución. Conserva los modos, la arquitectura y los identificadores de guardado de POLISH. No se declara una API estable de motor generalista.
 
 ## Instalación y aceptación manual
 1. Extraer todo el ZIP. Abrir JUGAR.html o ejecutar start-windows.bat / bash start-linux.sh. Abrir STUDIO.html para el editor. No hace falta administrador.
@@ -14,9 +14,11 @@ Candidata local del motor especializado en raíles SPECTRAL ENGINE 404 y su jueg
 El ZIP Hypersignal original no incluye LICENSE. Antes de subir incluso a un repositorio público, confirmar titularidad y permisos de redistribución, avisos y licencia aplicable. No se inventa una licencia. Mantener el repositorio local/privado hasta aclarar estos derechos. Si el usuario está autorizado, crear repositorio, subir el contenido extraído, ejecutar CI, configurar Pages como GitHub Actions y establecer la variable del repositorio `REDISTRIBUTION_APPROVED=true` solo tras confirmar autorización. La variable únicamente habilita el workflow; no sustituye los permisos jurídicos. Comprobar resultado de Actions, URL publicada, PWA y partidas reales. El repositorio de destino es https://github.com/ivan7800/Abyssal-signal-404. La comprobación de despliegue sigue siendo independiente de la subida de código.
 
 ## Criterios de promoción a GOLD
-- [x] Regresión Node: 252/252.
+- [x] Regresión Node de RC9: 328/328 (CI de main 48145540959).
+- [ ] Resultado efectivo de RC10: consultar Quality y Browser acceptance.
 - [x] Simulación de los 30 recorridos en las tres dificultades.
-- [x] HTML autónomo reproducible; juego y editor en Chromium software.
+- [x] HTML autónomo reproducible en RC9; comprobación Chromium software de las primeras candidatas.
+- [ ] Aceptación de navegador RC10 (consultar workflow).
 - [ ] WebGL en hardware real y rendimiento.
 - [ ] Aceptación humana de campañas, equilibrio, gráficos y mezcla musical.
 - [ ] Mando físico, táctil y persistencia real.
@@ -45,3 +47,6 @@ Comprobar las doce armas, las seis naves, los impactos, la derrota de los guardi
 
 ## RC9 ENDGAME — aceptación adicional
 Elegir un final de CHRONICLES, completar los tres desafíos y NG+, comprobar estadísticas y logros tras victorias y derrotas, exportar/importar el progreso. Probar niveles JSON válidos e inválidos y confirmar que no alteran las estadísticas ni la economía; probar teclado, mando y táctil. Verificar los dos reconocimientos de texto y los finales registrados tras reiniciar historia. Mantener el requisito de autorización de redistribución.
+
+## RC10 — criterios de cierre
+No promover a GOLD hasta obtener evidencia de Quality y Browser acceptance, pruebas físicas y aceptación del propietario. El repositorio es público; la aprobación de Pages sigue siendo una condición separada. No se ha recibido una licencia explícita del código de origen. Se conserva el bloqueo de Pages; no se añade una licencia por inferencia. Las estadísticas siguen contando desde RC9. Los guardados son editables por el propio jugador; los logros locales no son una medida antitrampas.

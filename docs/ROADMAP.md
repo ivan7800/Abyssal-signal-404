@@ -41,3 +41,5 @@
 
 - RC9 ENDGAME — NG+ de treinta rutas, tres desafíos, cincuenta logros, registro, bestiario e importación de niveles STUDIO. Pendiente aceptación humana.
 - 1.0 GOLD — auditoría final y publicación autorizada.
+
+- RC10 FINAL ACCEPTANCE — estabilización y pruebas de navegador. GOLD queda condicionado a aceptación y derechos.
