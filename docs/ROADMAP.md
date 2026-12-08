@@ -45,3 +45,5 @@
 - RC10 FINAL ACCEPTANCE — estabilización y pruebas de navegador. GOLD queda condicionado a aceptación y derechos.
 
 - RC11 DARK UNIVERSE — diez arquitecturas propias y presupuestos de detalle; aceptación visual física pendiente.
+
+- RC12 COMBAT EVOLUTION — energía, impulso, frenado, esquiva, barrera y misil; variantes de nave. IA coordinada, rutas ramificadas y equilibrio manual quedan pendientes.
