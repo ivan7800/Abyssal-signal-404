@@ -36,3 +36,6 @@
 
 ## RC3 TACTICAL
 Pruebas añadidas para los contratos, condiciones de fallo, persistencia y simulación en Incursión. La primera CI integrada detectó una colisión en la trayectoria de infiltración; se corrigió la posición de los obstáculos fuera del corredor entre balizas. Consultar GitHub Actions para el resultado efectivo de CI. Pendientes: evaluación humana, pruebas de navegador y GPU física, mando y despliegue. No se certifica GOLD.
+
+## RC4 ABOMINATION
+Regresión de los diez perfiles, zonas seguras, impacto real contra módulos, umbrales, cadencia, geometría y audio. Consultar CI para resultado efectivo. Pendientes: evaluación humana y GPU física, mando y despliegue. Los módulos son dos blancos laterales, no hitboxes de todos los apéndices; el daño al núcleo no exige destruirlos.
