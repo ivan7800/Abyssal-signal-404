@@ -45,3 +45,6 @@ Pruebas de recogida real, bloqueo por cordura, miméticos, normalización, aisla
 
 ## RC6 ROGUELITE
 Pruebas de semilla y geometría, elección de reliquias, acumulación de efectos, récords, especializaciones, migración JSON, desafío diario y Boss Rush. Consultar Actions para el resultado efectivo. Pendientes: pruebas humanas y hardware físico. Las reliquias son variantes de diez efectos, no treinta mecánicas independientes; no hay clasificación online ni persistencia de una expedición activa.
+
+## RC7 CHRONICLES
+Validación de los 30 capítulos y variantes de ruta, desbloqueo narrativo, recopilación por escaneos y victoria, decisiones, cinco desenlaces y migración de partidas. Consultar Actions para el resultado efectivo. El expediente narrativo empieza en el primer capítulo; no se inventan documentos para partidas antiguas. Quedan pendientes verificación de navegador, aceptación humana y hardware físico. Las escenas son textos de radio y menú, no cinemáticas ni voces grabadas.

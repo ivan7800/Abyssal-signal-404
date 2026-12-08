@@ -32,3 +32,6 @@
 
 - RC6 ROGUELITE — generación por semilla, expediciones, desafío diario, Boss Rush, treinta reliquias en diez familias y especializaciones permanentes. Pendiente aceptación humana.
 - RC7 CHRONICLES — integración narrativa de DESCENT.
+
+- RC7 CHRONICLES — 30 capítulos integrados en DESCENT, 50 documentos, 9 decisiones y 5 desenlaces. Pendiente aceptación humana.
+- RC8 CINEMATIC — dirección visual, interfaz y efectos.

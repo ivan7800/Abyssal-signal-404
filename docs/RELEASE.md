@@ -36,3 +36,6 @@ Recoger señales en las primeras rutas de cada dimensión, artefactos en las seg
 
 ## RC6 ROGUELITE — aceptación adicional
 Superar varios sectores encadenados, elegir cada tipo de reliquia y confirmar cambios de atributos; comprobar abandono voluntario, derrota, desafío diario y los diez guardianes. Verificar los récords y las especializaciones en exportación/importación, la independencia de la economía de DESCENT y los controles en teclado, táctil y mando. Mantener el requisito de autorización de redistribución.
+
+## RC7 CHRONICLES — aceptación adicional
+Verificar el prólogo TRANSMISSION por separado. Completar los capítulos de DESCENT, recuperar expedientes, escoger las nueve decisiones y revisar las variantes del próximo umbral. Repetir un capítulo para completar documentos y comprobar los requisitos de cada final. Reiniciar solo CHRONICLES y verificar conservación de hangar, armas, récords y UNKNOWN. Revisar la lectura de radio y diario, pausa y accesibilidad. Mantener el requisito de autorización de redistribución.
