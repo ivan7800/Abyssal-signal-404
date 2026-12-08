@@ -1,3 +1,7 @@
+## v1.0.0-rc.14 — TITANS
+
+Diez anatomías ampliadas, apéndices que reaccionan a fases y módulos destruidos, ataques especiales de fase final con franjas compartidas con la simulación, presentaciones y efectos de derrota diferenciados. Conserva colisiones, progreso y perfiles clásicos. Pendiente aceptación visual y equilibrio humano. No es GOLD.
+
 ## v1.0.0-rc.13 — THE UNSPEAKABLE
 
 Diez encuentros de horror por dimensión, geometría propia, pistas y análisis opcional por energía táctica. Ignorar el encuentro no penaliza; investigar restaura cordura y añade una nota de radio de sesión. Sin cambios de guardados ni colisiones. Pendiente aceptación humana; no es GOLD.

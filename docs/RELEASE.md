@@ -1,3 +1,7 @@
+# TITANS 1.0.0-rc.14 — candidata de guardianes
+
+En DESCENT y modos derivados, los diez guardianes disponen de apéndices reactivos y ataques especiales en su última fase. Las franjas siguen siendo la referencia física; la geometría nueva no colisiona. Verificar los diez enfrentamientos y la destrucción de módulos en GPU física. No es GOLD. Las cifras de CI inferiores son históricas.
+
 # THE UNSPEAKABLE 1.0.0-rc.13 — candidata de horror
 
 Encuentros opcionales en dimensiones identificadas. R / R3 / ANA investiga una vez por encuentro si hay 30 energía; +8 cordura, nota de sesión. Sin penalización por ignorar. La opción de anomalías desactiva geometría y los ecos de audio tienen control separado; el aviso de análisis permanece legible. No es GOLD. Las cifras de CI inferiores son históricas.

@@ -49,3 +49,5 @@
 - RC12 COMBAT EVOLUTION — energía, impulso, frenado, esquiva, barrera y misil; variantes de nave. IA coordinada, rutas ramificadas y equilibrio manual quedan pendientes.
 
 - RC13 THE UNSPEAKABLE — diez encuentros y análisis opcional, sin bloqueo de progreso. Pendiente aceptación audiovisual.
+
+- RC14 TITANS — anatomía reactiva, ataques finales y derrotas diferenciadas; pendiente aceptación física.
