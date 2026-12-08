@@ -27,3 +27,6 @@ No se puede inferir la duración real de la campaña ni calidad comercial de las
 
 ## RC3 TACTICAL — aceptación adicional
 Completar los doce contratos, comprobar rangos y objetivos secundarios, fallar voluntariamente infiltración, escolta y contrarreloj, verificar que los récords sobreviven a exportación/importación y que los fragmentos/desbloqueos de DESCENT no cambian. Confirmar legibilidad del HUD con teclado, mando y táctil. La autorización de redistribución sigue siendo requisito independiente.
+
+## RC4 ABOMINATION — aceptación adicional
+Derrotar los diez guardianes de DESCENT con distintos armamentos. Probar destrucción de cada módulo lateral por separado y victoria directa sobre núcleo, fases, efectos de ataques, legibilidad y sonido. Verificar regresión de TRANSMISSION, TACTICAL y supervivencia. No publicar Pages sin confirmación de los derechos.

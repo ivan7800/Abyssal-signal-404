@@ -23,3 +23,6 @@
 
 - RC3 TACTICAL — doce contratos independientes, objetivos comprobados por simulación, rangos y récords.
 - RC4 ABOMINATION — guardianes independientes y puntos débiles.
+
+- RC4 ABOMINATION — diez perfiles de guardianes, dos módulos destructibles por encuentro y hasta cuatro fases. Pendiente aceptación humana.
+- RC5 UNKNOWN — secretos y exploración.
