@@ -1,3 +1,7 @@
+# DARK UNIVERSE 1.0.0-rc.11 — candidata gráfica
+
+RC11 añade diez familias de geometría procedural, con detalle limitado por calidad y movimiento reducido. Se conservan las colisiones y los formatos de guardado. Las cifras de CI de RC10 citadas a continuación son históricas, no resultados de RC11. Verificar CI, despliegue y rendimiento físico antes de promover a GOLD. La autorización de publicación registrada y el mecanismo de suspensión administrativa permanecen sin cambios.
+
 # BEYOND THE VOID 1.0.0-rc.10 — aceptación final
 
 Candidata de estabilización del motor especializado en raíles SPECTRAL ENGINE 404 y su juego de referencia ABYSSAL SIGNAL 404. No es una certificación GOLD ni una autorización de distribución. Conserva los modos, la arquitectura y los identificadores de guardado de POLISH. No se declara una API estable de motor generalista.

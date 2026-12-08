@@ -43,3 +43,5 @@
 - 1.0 GOLD — auditoría final y publicación autorizada.
 
 - RC10 FINAL ACCEPTANCE — estabilización y pruebas de navegador. GOLD queda condicionado a aceptación y derechos.
+
+- RC11 DARK UNIVERSE — diez arquitecturas propias y presupuestos de detalle; aceptación visual física pendiente.

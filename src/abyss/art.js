@@ -16,6 +16,19 @@ const TAU=Math.PI*2;
 export const darkPalette=g=>{const p=DARK_PALETTES[g.mission?.palette??g.level]||DARK_PALETTES[0];return g.mission?.lighting?{...p,...g.mission.lighting}:p;};
 export function darkVisual(g,reduced=false,enabled=true){const v=visualProfile(g,reduced,enabled),p=darkPalette(g);return {...v,fogColor:p.fog,tint:p.tint,cosmic:1,glow:enabled?(reduced?.16:.38):0,motion:reduced?0:v.motion*.35,focal:reduced?1.48:1.45-v.motion*.10,phase:0};}
 export function darkMaterial(style,j,row,p){const motif=['rails','diamond','triangles','cells','bands','circuit','chevrons','lattice'][style]||'rails';const v=.82+.17*((j+row)&1)+.09*Math.sin(row*.7+j*2);return {motif,fill:scale(p.floor,v),edge:scale(p.edge,j%3===0?.85:.48),detail:scale(p.accent,row%5===0?.48:.23)};}
+
+// RC11: authored geometry, not just palette swaps. World positions are deterministic;
+// the navigation corridor and simulation are untouched.
+export const DARK_UNIVERSE=Object.freeze([
+ ['Lázaro inundado','bulkhead',24],['Obsidiana','shards',31],
+ ['Carne matemática','ribs',22],['Océano negro','vents',35],
+ ['Ciudad invertida','towers',38],['Catedral del vacío','arches',27],
+ ['Los que observan','ocelli',29],['Máquina de Dios','reactors',32],
+ ['Universo muerto','wrecks',43],['El origen','membrane',30]
+].map(([name,shape,spacing],id)=>Object.freeze({id,name,shape,spacing})));
+export function universeProfile(g){const id=g.mission?.dimension;return Number.isInteger(id)&&id>=0&&id<DARK_UNIVERSE.length?DARK_UNIVERSE[id]:null;}
+export function universeDetail(quality,reduced=false){return quality==='low'||reduced?0:quality==='balanced'?1:2;}
+
 export class AbyssRenderer extends Renderer{
  get customScenery(){return true;}
  sceneProfile(g,reduced,enabled){const atmos=cinemaAtmosphere(g,this.quality,reduced),v={...darkVisual(g,reduced,enabled),fogDensity:atmos.density,atmosphere:atmos.nebula,phase:atmos.phase};if(reduced||this.anomalies===false||g.boss||g.status!=='playing')return v;const e=g.madness?.active,k=perceptionIntensity(g.sanity),a=anomalyEnvelope(e);return {...v,focal:v.focal*(1+.025*k*Math.sin(g.time*.8)+((e?.kind==='fold')?.035*a*Math.sin(g.time*.65):0)),tint:blend(v.tint,[.65,.18,.28],Math.min(.3,k*.22+a*.08))};}
@@ -116,7 +129,60 @@ export class AbyssRenderer extends Renderer{
  for(let i=0;i<q.engines;i++){const x=(i-(q.engines-1)/2)*.46,z=q.tail-.07;this.quad(a,p(x-.14,.03,z),p(x+.14,.03,z),p(x+.14,.31,z),p(x-.14,.31,z),cyan);if(!reduced)this.tri(a,p(x-.12,.15,z),p(x+.12,.15,z),p(x,.15,z-1.1-Math.max(0,g.speed-49)*.012),cyan);}
  }
  draw(g,reduced=false,enabled=true){this.stable=reduced;this.cinemaLights=enabled?cinemaLights(g,cinemaBudget(this.quality,reduced)):[];return super.draw(g,reduced,enabled)}
- decorate(a,l,g,reduced){const p=darkPalette(g),level=g.mission?.artType??g.level??0;const span=level===0?25:level===1?32:22,base=Math.floor(g.z/span);const detail=this.quality==='low'?0:1;
+
+ dimensionScenery(a,l,g,p,world,z,side,q,reduced){
+  const detail=universeDetail(this.quality,reduced),stage=g.mission?.stage??0;
+  const phase=world*.037+stage*.73,variant=.5+.5*Math.sin(phase),x=side*16;
+  const dark=scale(p.metal,.67),rim=blend(p.edge,p.accent,.32),light=scale(p.accent,.83);
+  const pt=(dx,y,dz=0)=>[side*(16+dx),y,z+dz];
+  const beam=(u,v,r,c=dark,n=4)=>this.beam(a,pt(...u),pt(...v),r,c,n);
+  const box=(dx,y,dz,wx,hy,wz,c=dark)=>this.box(a,...pt(dx,y,dz),wx,hy,wz,c);
+  const gem=(dx,y,dz,r,c=rim)=>this.diamond(a,...pt(dx,y,dz),r,c);
+  const line=(u,v,c=light)=>this.line(l,pt(...u),pt(...v),c);
+  const ring=(dx,y,dz,r,c=rim)=>this.ring(a,l,...pt(dx,y,dz),r,.13,c,0);
+  switch(q.shape){
+   case 'bulkhead':
+    box(0,4,0,1.3,4,2.1);box(1.7,2.3,3,1.1,2.3,2.5);
+    beam([0,8,0],[-5,12,0],.58);beam([-5,12,0],[-15,12,0],.45);
+    line([-1.32,1,-1.7],[-1.32,6.8,-1.7]);
+    if(detail){for(let k=0;k<3+detail;k++)box(-1.36,1.3+k*1.1,-.8,.05,.22,.85,rim);beam([1,7,0],[1,7,q.spacing],.22,p.edge);}
+    break;
+   case 'shards':
+    for(let k=0;k<2+detail;k++){const h=5+variant*6+k*1.1,dz=k*5;beam([1+k*1.2,0,dz],[-1.5+k*.8,h,dz+2],1.2-k*.16,dark,5);gem(-1.5+k*.8,h,dz+2,.5,rim);line([1+k*1.2,0,dz],[-1.5+k*.8,h,dz+2]);}
+    if(detail===2)ring(1,8,8,2.1);break;
+   case 'ribs':
+    for(let k=0;k<2+detail;k++){const dz=k*4;beam([2,0,dz],[.6,4,dz],.9,dark,6);beam([.6,4,dz],[-2,8,dz+1],.72,p.metal,6);beam([-2,8,dz+1],[-6,11,dz+2],.42,rim,5);}
+    this.eye(a,l,...pt(0,4.2,-1),.85,[.92,.23,.17]);break;
+   case 'vents':
+    for(let k=0;k<2+detail;k++){const h=3+variant*4+k*.85,dz=k*5;beam([2,0,dz],[1,h,dz],1.15-k*.13,dark,6);ring(1,h,dz,.85,light);gem(1,h+1.6,dz,.26,light);}
+    if(detail)for(let k=0;k<detail*3;k++)gem(1+Math.sin(k*2)*.7,8+k*.85,3+k*.8,.11,scale(light,.62));break;
+   case 'towers':
+    for(let k=0;k<2+detail;k++){const dz=k*7,h=4+variant*4+k;box(2+k*.7,15+h*.5,dz,1.15,h*.5,2);gem(2+k*.7,14.4,dz,.65,rim);line([.8+k*.7,16,dz-1.6],[.8+k*.7,15+h,dz-1.6]);}
+    beam([0,14,0],[-15,14,0],.35,p.edge);break;
+   case 'arches':
+    for(let k=0;k<1+detail;k++){const dz=k*6;beam([1,0,dz],[1,6,dz],.72,p.metal,6);beam([1,6,dz],[-3,11,dz],.55,rim,5);beam([-3,11,dz],[-16,15,dz],.32,p.metal,5);gem(-3,11,dz,.45,light);}
+    ring(1,7,-1,1.6,light);break;
+   case 'ocelli':
+    box(2,5,0,1.8,5,3);for(let k=0;k<2+detail;k++){const y=2.2+k*2.15,dz=(k%2)*2;this.eye(a,l,...pt(.12,y,dz-2.8),.75+k*.12,[.94,.34,.52]);beam([2,y,dz],[4,y+1,dz+4],.24,rim,5);}
+    break;
+   case 'reactors':
+    box(2,3.8,0,1.6,3.8,3);ring(2,4,-3.1,1.4,light);
+    beam([1,7,0],[1,9,0],.65,p.metal,6);beam([1,9,0],[1,9,q.spacing],.5,p.edge,6);
+    for(let k=0;k<2+detail;k++){box(.35,1.5+k*1.2,-2.5,.1,.23,.36,light);beam([3,1+k*1.2,1],[5,1+k*1.2,5],.24,rim,4);}
+    break;
+   case 'wrecks':
+    beam([2,2,-4],[5,6,6],1.35,dark,5);beam([5,6,6],[9,9,10],.55,p.metal,5);
+    for(let k=0;k<2+detail;k++){const dz=k*4;gem(2+k*1.1,4+variant*3+k*.8,dz,.8,p.metal);line([2,2,dz],[5,5,dz+2],rim);}
+    if(detail)box(4,8,10,1.2,.2,2.5,p.edge);break;
+   case 'membrane':
+    for(let k=0;k<2+detail;k++){const dz=k*5,h=6+variant*4;beam([3,0,dz],[1,h*.5,dz+1],.85,dark,6);beam([1,h*.5,dz+1],[-2,h,dz+2],.52,rim,6);gem(-2,h,dz+2,.42,light);}
+    ring(2,6,3,2.1,p.edge);if(detail)ring(2,6,3.5,1.4,light);break;
+  }
+  // Persistent route-edge markers; scenery has no collision or interaction.
+  line([-2.2,.10,-1],[-2.2,.10,2],scale(p.accent,.7));
+ }
+
+ decorate(a,l,g,reduced){const p=darkPalette(g),level=g.mission?.artType??g.level??0;const universe=universeProfile(g),span=universe?.spacing??(level===0?25:level===1?32:22),base=Math.floor(g.z/span);const detail=this.quality==='low'?0:1;
  const budget=cinemaBudget(this.quality,reduced);
  for(let i=0;i<budget.dust;i++){const world=(Math.floor(g.z/4)+i)*4,z=world-g.z,side=i%2?1:-1,x=side*(11.7+Math.sin(world*.137)*3.2),y=2+5*(.5+.5*Math.sin(world*.197));this.diamond(a,x,y,z,.055+i%3*.018,scale(p.tint,.45));}
  if(g.status==='playing')for(const f of (g.fx??[]).filter(f=>['kill','armor','hit'].includes(f.kind)).slice(-budget.bursts)){for(const s of cinemaBurst(f,budget)){const z=s.z-g.z;if(z<-8||z>155)continue;this.diamond(a,s.x,s.y,z,s.size,scale([1,.60,.25],s.fade));if(!reduced)this.line(l,[s.x,s.y,z],[s.x-.3,s.y-.15,z-.8],scale(p.accent,s.fade));}}
@@ -127,6 +193,7 @@ export class AbyssRenderer extends Renderer{
  for(let i=0;i<8;i++){const world=(base+i)*span,z=world-g.z;if(z<-8||z>180)continue;
  for(const side of [-1,1]){
   const x=side*(13.8+pulse*.65);
+  if(universe){this.dimensionScenery(a,l,g,p,world,z,side,universe,reduced);continue;}
   if(level===0){this.box(a,x,3.8,z,.8,3.8,.85,p.metal);this.box(a,x-side*.86,3.5,z,.08,2.5,.4,p.accent);this.beam(a,[x,7.6,z],[side*9.5,10.5,z],.55,p.metal,4);this.beam(a,[side*9.5,10.5,z],[side*.1,10.5,z],.38,p.metal,4);if(detail){for(let k=0;k<3;k++)this.box(a,x-side*.94,1.2+k*.65,z,.06,.12,.43,scale(p.accent,.6));this.beam(a,[x,7.3,z],[x,7.3,z+span],.17,p.edge,4);this.beam(a,[x,6.6,z],[x,6.6,z+span],.10,p.accent,4);for(let n=0;n<3;n++)this.box(a,x+side*.8,.9+n*.4,z+.9,.27,.15,.25,p.edge);}}
   if(level===1){const tip=[side*10.8,8.5+Math.sin(world*.07),z+1];this.beam(a,[x,0,z],tip,1.05,p.metal,5);this.beam(a,tip,[side*5,12,z+3],.48,p.metal,5);this.diamond(a,side*13,4,z-2,.7,p.accent);if(detail)this.beam(a,[x,0,z+6],[side*11,5,z+4],.38,p.edge,5);}
   if(level===2){let prev=[x,0,z];for(let k=1;k<=5;k++){const pt=[side*(13.8-k*.75+Math.sin(world*.11+k)*.45),k*1.55,z+Math.sin(k*.8)*2];this.beam(a,prev,pt,.83-k*.095,p.metal);this.line(l,prev,pt,p.edge);prev=pt;}this.eye(a,l,side*12.6,3.8,z-.7,.74,[.98,.19,.12]);if(detail)this.beam(a,[x,0,z+5],[side*11,4.4,z+3],.4,p.metal);}

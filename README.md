@@ -1,3 +1,7 @@
+## v1.0.0-rc.11 — DARK UNIVERSE
+
+Diez familias de arquitectura procedural originales para DESCENT, con siluetas y escala diferenciadas, variación espacial determinista, tres presupuestos gráficos y modo de movimiento reducido. Conserva rutas, colisiones, progreso y compatibilidad con los tres sectores clásicos. Esta candidata no es GOLD; quedan por validar apariencia y rendimiento físico.
+
 # SPECTRAL ENGINE 404 + ABYSSAL SIGNAL 404
 ## v1.0.0-rc.10 — FINAL ACCEPTANCE (BEYOND THE VOID)
 
