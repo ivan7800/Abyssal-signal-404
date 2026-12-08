@@ -63,3 +63,34 @@ export function cinemaNotice(g,state){
  if(g.time<2.6)return {title:g.mission.chronicleTitle??g.mission.name,detail:g.mission.subtitle??'INICIANDO INCURSIÓN'};
  return null;
 }
+
+// RC15: narrative presentation is independent of progression and save formats.
+export const CINEMA_CAST=Object.freeze({
+ ADA:Object.freeze({name:'Ada Ríos',role:'Piloto de reconocimiento',mark:'AR',pitch:1.04,rate:.92}),
+ MARA:Object.freeze({name:'Mara Vidal',role:'Control de operaciones',mark:'MV',pitch:1.12,rate:.98}),
+ VEGA:Object.freeze({name:'Dra. Inés Vega',role:'Investigación de resonancia',mark:'IV',pitch:.92,rate:.88}),
+ SALVAT:Object.freeze({name:'Salvat',role:'Director del proyecto Lázaro',mark:'S',pitch:.78,rate:.82})
+});
+export const CINEMA_INTRO=Object.freeze([
+ ['17 NOV 1981 · 03:17','La señal','El receptor registra un mensaje fechado mañana. En el módulo de control no queda nadie para explicarlo.'],
+ ['ESTACIÓN LÁZARO · CONTROL','La expedición','Mara conserva el contacto. Vega advierte que las coordenadas cambian. Salvat ha desaparecido después de encender el emisor.'],
+ ['NAVE DE RECONOCIMIENTO · ADA RÍOS','El umbral','Las puertas recuperan fragmentos de transmisión. Escucha las voces, protege la nave y decide qué merece regresar.']
+].map(([label,title,text])=>Object.freeze({label,title,text})));
+const cinemaEpilogues=Object.freeze({
+ 'story:seal':['La última cinta','Mara conserva la grabación bajo llave. Durante años nadie vuelve a abrir el canal.','silence'],
+ 'story:broadcast':['El expediente abierto','Los informes llegan a la prensa. Una estación sin antena responde con tres pulsos.','signal'],
+ 'story:return':['Los nombres','Vega revisa los registros liberados. Esta vez ninguna voz coincide con una fecha futura.','dawn'],
+ 'chronicle:seal':['Estación clausurada','La puerta permanece sellada. En el archivo físico, los nombres de los ausentes sobreviven al silencio.','silence'],
+ 'chronicle:transmit':['La prueba','La comisión recibe las grabaciones. El último pulso no tiene origen detectable.','signal'],
+ 'chronicle:return':['Memorias separadas','Mara termina el inventario. Ninguna cinta reproduce ya su propia voz antes de hablar.','dawn'],
+ 'chronicle:exile':['Al otro lado','Ada vigila el umbral. Salvat apaga el último receptor para que el camino no vuelva a abrirse.','exile'],
+ 'chronicle:dawn':['Una mañana sin eco','La última transmisión termina. Mara espera una repetición que nunca llega.','dawn']
+});
+export function cinemaEpilogue(mode,id){const key=mode+':'+id;if(!Object.hasOwn(cinemaEpilogues,key))return null;const [title,text,scene]=cinemaEpilogues[key];return {title,text,scene};}
+export function cinemaRadio(message){const m=typeof message==='string'?message.match(/^(ADA|MARA|VEGA|SALVAT):\s*(.*)$/s):null;return m?{id:m[1],...CINEMA_CAST[m[1]],text:m[2]}:null;}
+export function cinemaLocalVoice(speech){try{return speech?.getVoices?.().find(v=>v.localService===true&&/^es(?:[-_]|$)/i.test(v.lang))??null;}catch{return null;}}
+export function cinemaSpeak(message,speech,Utterance,volume){
+ const who=cinemaRadio(message),voice=cinemaLocalVoice(speech);
+ if(!who||!voice||typeof Utterance!=='function'||!Number.isFinite(volume)||volume<=0)return false;
+ try{const u=new Utterance(who.text.slice(0,600));u.voice=voice;u.lang=voice.lang;u.pitch=who.pitch;u.rate=who.rate;u.volume=Math.min(1,volume);speech.cancel();speech.speak(u);return true;}catch{return false;}
+}

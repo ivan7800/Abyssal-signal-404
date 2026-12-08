@@ -1,3 +1,7 @@
+# CINEMATIC EXPERIENCE 1.0.0-rc.15 — candidata narrativa
+
+Prólogo accesible desde menú, retratos vectoriales, ocho epílogos asociados a finales existentes y voz española local opcional. Si no hay voz local, permanece texto y señal sonora. Comprobar lectura, pausa, silencio, móvil y voz física. No modifica desbloqueos ni copias. No es GOLD. Las cifras de CI inferiores son históricas.
+
 # TITANS 1.0.0-rc.14 — candidata de guardianes
 
 En DESCENT y modos derivados, los diez guardianes disponen de apéndices reactivos y ataques especiales en su última fase. Las franjas siguen siendo la referencia física; la geometría nueva no colisiona. Verificar los diez enfrentamientos y la destrucción de módulos en GPU física. No es GOLD. Las cifras de CI inferiores son históricas.

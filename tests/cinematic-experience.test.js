@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {CINEMA_CAST,CINEMA_INTRO,cinemaEpilogue,cinemaRadio,cinemaLocalVoice,cinemaSpeak} from '../src/abyss/cinematic.js';
+import {TRANSMISSION_ENDINGS} from '../src/abyss/transmission.js';
+import {CHRONICLE_ENDINGS} from '../src/abyss/chronicles.js';
+import {readFileSync} from 'node:fs';
+test('four authored characters and three introduction scenes',()=>{assert.equal(Object.keys(CINEMA_CAST).length,4);assert.equal(CINEMA_INTRO.length,3);assert.ok(CINEMA_INTRO.every(s=>Object.isFrozen(s)&&s.text.length));});
+test('all eight existing endings receive a distinct epilogue without changing unlocks',()=>{const endings=[...Object.keys(TRANSMISSION_ENDINGS).map(id=>cinemaEpilogue('story',id)),...Object.keys(CHRONICLE_ENDINGS).map(id=>cinemaEpilogue('chronicle',id))];assert.equal(endings.length,8);assert.equal(new Set(endings.map(e=>e.text)).size,8);assert.equal(cinemaEpilogue('story','__proto__'),null);});
+test('radio parsing only recognizes named cast',()=>{assert.equal(cinemaRadio('ADA: hola').name,'Ada Ríos');assert.equal(cinemaRadio('ANÁLISIS · texto'),null);assert.equal(cinemaRadio(null),null);});
+test('voice only uses local Spanish synthesis and falls back without local voice',()=>{const calls=[],local={localService:true,lang:'es-ES'},remote={localService:false,lang:'es-ES'},speech={getVoices:()=>[remote,local],cancel:()=>calls.push('cancel'),speak:u=>calls.push(u)};class U{constructor(text){this.text=text;}}assert.equal(cinemaLocalVoice(speech),local);assert.equal(cinemaSpeak('MARA: vuelve',speech,U,.5),true);assert.equal(calls[1].voice,local);assert.equal(calls[1].text,'vuelve');assert.equal(calls[1].volume,.5);assert.equal(cinemaSpeak('MARA: vuelve',{getVoices:()=>[remote]},U,1),false);assert.equal(cinemaSpeak('ADA: no',speech,U,0),false);});
+test('modular and standalone include narrative panels and fixed version labels',()=>{for(const p of ['index.html','JUGAR.html']){const html=readFileSync(p,'utf8');for(const id of ['cinemaIntro','introNext','cinemaEpilogue','voiceRadio'])assert.ok(html.includes('id="'+id+'"'));assert.ok(html.includes('1.0 RC15'));}});
