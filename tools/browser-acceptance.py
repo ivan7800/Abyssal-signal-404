@@ -18,7 +18,7 @@ threading.Thread(target=server.serve_forever, daemon=True).start()
 URL = f"http://127.0.0.1:{server.server_port}"
 def fixture(js):
     return subprocess.check_output(["node", "--input-type=module", "-e", js], cwd=ROOT)
-backup = fixture("import {polishExport,polishNormalize} from './src/abyss/polish.js'; console.log(polishExport(polishNormalize({training:true,descent:{scores:[10,20,30],weapon:'scatter'},chronicles:{cleared:30,choices:Array(9).fill('protect'),ending:'seal'}})))")
+backup = fixture("import {polishExport,polishNormalize} from './src/abyss/polish.js'; console.log(polishExport(polishNormalize({training:true,descent:{scores:[10,20,30],weapon:'scatter'},chronicles:{cleared:30,choices:Array(9).fill('protect'),ending:'seal'},unknown:{records:['echo-0','echo-1']}})))")
 level = fixture("import {studioPreset} from './src/studio/model.js'; console.log(JSON.stringify(studioPreset()))")
 def mode(page, name):
     page.locator("#mode").select_option(name)
@@ -74,6 +74,16 @@ def acceptance(browser, backend, name):
     expect(page.locator("#weapon")).to_have_value("scatter")
     before=page.evaluate("localStorage.getItem('abyssal-signal-404-v01')")
     assert json.loads(before)["descent"]["scores"]==[10,20,30]
+    # Launch every official mode, rather than only checking the selector.
+    for value in ['descent','tactical','unknown','rogue','daily','bossrush','story','survival','ngplus','challenge']:
+        mode(page,value)
+        expect(page.locator('#start')).to_be_enabled()
+        page.locator('#start').click()
+        state(page,'playing')
+        stop(page)
+        assert page.evaluate("localStorage.getItem('abyssal-signal-404-v01')")==before, value
+    print(name+': ten official mode launches and returns OK',flush=True)
+    mode(page,'descent')
     file_input(page,"#backupImport","invalid.json",b'{"format":"abyssal-signal-save","version":1,"progress":{}}')
     expect(page.locator("#backupStatus")).to_contain_text("No se ha importado")
     assert page.evaluate("localStorage.getItem('abyssal-signal-404-v01')")==before
@@ -118,10 +128,64 @@ def acceptance(browser, backend, name):
     assert not errors, errors
     print(name+": modular/standalone, controls, pause, backup, STUDIO, persistence, offline OK",flush=True)
     ctx.close()
+def mobile_acceptance(browser):
+    ctx=browser.new_context(viewport={"width":844,"height":390},device_scale_factor=1,is_mobile=True,has_touch=True,reduced_motion="reduce")
+    page=ctx.new_page()
+    errors=[]
+    page.on("pageerror",lambda e: errors.append(str(e)))
+    page.goto(URL+"/index.html")
+    ready(page,"software")
+    assert page.evaluate("matchMedia('(pointer:coarse)').matches")
+    expect(page.locator("#start")).to_be_enabled()
+    page.locator("#start").tap()
+    state(page,"playing")
+    expect(page.locator("#touch")).to_be_visible()
+    session=ctx.new_cdp_session(page)
+    for action,label in [("left","Muévete a la izquierda"),("right","Muévete a la derecha"),("fire","Dispara manualmente"),("jump","Salta")]:
+        box=page.locator('[data-action="'+action+'"]').bounding_box()
+        point={"x":box["x"]+box["width"]/2,"y":box["y"]+box["height"]/2}
+        session.send("Input.dispatchTouchEvent",{"type":"touchStart","touchPoints":[point]})
+        page.wait_for_timeout(650)
+        session.send("Input.dispatchTouchEvent",{"type":"touchEnd","touchPoints":[]})
+        expect(page.locator("#trainingHud")).to_contain_text("✓ "+label)
+    page.screenshot(path=str(OUT/"mobile-landscape.png"))
+    page.locator("#pause").tap()
+    state(page,"paused")
+    page.locator("#start").tap()
+    state(page,"playing")
+    page.locator("#pause").tap()
+    state(page,"paused")
+    page.locator("#exit").tap()
+    state(page,"menu")
+    page.set_viewport_size({"width":390,"height":844})
+    expect(page.locator("#start")).to_be_visible()
+    page.screenshot(path=str(OUT/"mobile-portrait.png"))
+    assert not errors,errors
+    ctx.close()
+    # Direct file mode has no server or service worker dependency.
+    ctx=browser.new_context(viewport={"width":1280,"height":900})
+    page=ctx.new_page()
+    page.on("pageerror",lambda e: errors.append(str(e)))
+    page.goto((ROOT/"JUGAR.html").as_uri())
+    ready(page,"software")
+    page.locator("#start").click()
+    state(page,"playing")
+    stop(page)
+    page.goto((ROOT/"STUDIO.html").as_uri())
+    expect(page.locator("#backend")).to_have_text("SOFTWARE")
+    page.locator("#sound").uncheck()
+    page.locator("#play").click()
+    expect(page.locator("#stop")).to_be_enabled()
+    page.locator("#stop").click()
+    assert not errors,errors
+    ctx.close()
+    print("mobile emulation: touch actions, pause, portrait; file:// game and editor OK",flush=True)
+
 try:
     with sync_playwright() as pw:
         software=pw.chromium.launch(args=["--disable-webgl","--disable-dev-shm-usage"])
         acceptance(software,"software","canvas2d")
+        mobile_acceptance(software)
         software.close()
         webgl=pw.chromium.launch(args=["--enable-unsafe-swiftshader","--use-angle=swiftshader","--disable-dev-shm-usage"])
         acceptance(webgl,"webgl","webgl")

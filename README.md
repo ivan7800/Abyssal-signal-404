@@ -74,3 +74,6 @@ Tras elegir un final de CHRONICLES se desbloquean Nueva partida+ (30 rutas refor
 
 ### RC10 FINAL ACCEPTANCE
 Candidata de estabilización: protección frente a copias de seguridad incompletas, selección de armas inválidas, reanudación tras restauración del contexto, foco de controles, paso fijo detenido al terminar y menor frecuencia de renderizado en menú/pausa. No se declaran FPS ni certificación GOLD. Consulta el workflow Quality y Browser acceptance para el resultado efectivo y `docs/RELEASE.md` para los criterios manuales pendientes.
+
+### Aceptación de RC10
+[Quality en main](https://github.com/ivan7800/Abyssal-signal-404/actions/runs/48147210107): 333/333. [Browser acceptance en main](https://github.com/ivan7800/Abyssal-signal-404/actions/runs/48147210186): WebGL emulado, Canvas 2D, guardados y offline local. Completa el acta de `docs/RELEASE.md` antes de promover a GOLD. El código de juego no cambia en la revisión de evidencias y pruebas adicionales de navegador.
