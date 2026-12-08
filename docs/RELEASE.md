@@ -42,3 +42,6 @@ Verificar el prólogo TRANSMISSION por separado. Completar los capítulos de DES
 
 ## RC8 CINEMATIC — aceptación adicional
 Comprobar las doce armas, las seis naves, los impactos, la derrota de los guardianes y las tarjetas de capítulo. Comparar las tres calidades y movimiento reducido en WebGL y Canvas 2D, observar legibilidad de HUD y menús en escritorio y móvil. Medir FPS en hardware físico. Revisar editor y guardados. Se conservan las condiciones de publicación y redistribución.
+
+## RC9 ENDGAME — aceptación adicional
+Elegir un final de CHRONICLES, completar los tres desafíos y NG+, comprobar estadísticas y logros tras victorias y derrotas, exportar/importar el progreso. Probar niveles JSON válidos e inválidos y confirmar que no alteran las estadísticas ni la economía; probar teclado, mando y táctil. Verificar los dos reconocimientos de texto y los finales registrados tras reiniciar historia. Mantener el requisito de autorización de redistribución.

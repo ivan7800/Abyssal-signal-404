@@ -51,3 +51,6 @@ Validación de los 30 capítulos y variantes de ruta, desbloqueo narrativo, reco
 
 ## RC8 CINEMATIC
 Pruebas de perfiles, geometría de proyectiles/naves, límites de partículas, iluminación acotada, niebla, tarjetas narrativas y código de integración. Consultar Actions para el resultado efectivo. El renderizado GPU y Canvas 2D requieren comprobación visual en navegador; la geometría finita no equivale a una captura ni garantiza compilación GLSL en una GPU física. No se modifica la simulación de combate.
+
+## RC9 ENDGAME
+Pruebas de logros y normalización, aislamiento de partidas personalizadas, registro de enemigos realmente derrotados, desbloqueo por final, simulación de 30 rutas NG+ y tres desafíos, importación STUDIO y copia de guardados. Consultar Actions para el resultado efectivo. Pendientes: pruebas reales de navegador, hardware, mando y autorización de redistribución. No se certifica GOLD.
