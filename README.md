@@ -1,3 +1,7 @@
+## v1.0.0-rc.13 — THE UNSPEAKABLE
+
+Diez encuentros de horror por dimensión, geometría propia, pistas y análisis opcional por energía táctica. Ignorar el encuentro no penaliza; investigar restaura cordura y añade una nota de radio de sesión. Sin cambios de guardados ni colisiones. Pendiente aceptación humana; no es GOLD.
+
 ## v1.0.0-rc.12 — COMBAT EVOLUTION
 
 Energía táctica por incursión, impulso y frenado (solo trayecto), esquiva direccional sin teletransporte, barrera de un impacto y misil secundario. Seis perfiles de nave con prestaciones distintas. Teclado, mando estándar y táctil. Conserva los controles originales y las reglas de puntuación; sin cambios de guardado. Pendiente aceptación humana y equilibrado físico. No es GOLD.

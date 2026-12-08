@@ -1,0 +1,15 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {UNSPEAKABLE,createHorror,updateHorror} from '../src/abyss/madness.js';
+import {AbyssGame} from '../src/abyss/game.js';
+import {DESCENT_MISSIONS} from '../src/abyss/descent.js';
+import {AbyssRenderer} from '../src/abyss/art.js';
+import {combatPadInput} from '../src/engine/platform.js';
+const fresh=(id=0)=>new AbyssGame(id*3,'balanced',DESCENT_MISSIONS[id*3]);
+const trigger=g=>{g.z=g.routeLength*.43;updateHorror(g,.01,{});};
+test('ten unique encounters with legacy fallback',()=>{assert.equal(UNSPEAKABLE.length,10);assert.equal(new Set(UNSPEAKABLE.map(e=>e.kind)).size,10);assert.equal(createHorror({dimension:10}).profile,null);assert.equal(new AbyssGame().horror.profile,null);});
+test('investigation is optional and costs energy once, with bounded sanity',()=>{const g=fresh();trigger(g);g.sanity=95;const before=g.combat.energy;updateHorror(g,.01,{investigate:true});assert.equal(g.combat.energy,before-30);assert.equal(g.sanity,100);assert.equal(g.horror.investigated,1);updateHorror(g,.01,{});updateHorror(g,.01,{investigate:true});assert.equal(g.combat.energy,before-30);assert.equal(g.horror.log.length,1);});
+test('ignoring or insufficient energy cannot alter collisions or score',()=>{const g=fresh();g.combat.energy=29;const before=JSON.stringify([g.objects,g.shields,g.score,g.sanity]);trigger(g);updateHorror(g,.01,{investigate:true});assert.equal(g.horror.investigated,0);updateHorror(g,8,{});assert.equal(g.horror.active,null);assert.equal(JSON.stringify([g.objects,g.shields,g.score,g.sanity]),before);trigger(g);assert.equal(g.horror.active,null);});
+test('boss and end state suppress encounter; restart resets it',()=>{const g=fresh();trigger(g);g.startBoss();updateHorror(g,.01,{});assert.equal(g.horror.active,null);g.begin(0,'balanced',DESCENT_MISSIONS[0]);assert.equal(g.horror.triggered,false);});
+test('ten distinct finite meshes and stable reduced motion',()=>{const r=Object.create(AbyssRenderer.prototype),seen=new Set();for(const e of UNSPEAKABLE){const mesh=age=>{const a=[],l=[];r.drawHorror(a,l,{...e,side:1,age,duration:7},true);assert.ok(a.length+l.length>0&&a.length%18===0&&l.length%12===0);assert.ok(a.every(Number.isFinite)&&l.every(Number.isFinite));return [a,l];};const m=mesh(2);assert.deepEqual(m,mesh(3));seen.add(JSON.stringify(m));}assert.equal(seen.size,10);});
+test('R3 mapping and null input',()=>{assert.equal(combatPadInput(null).investigate,false);const buttons=Array.from({length:16},()=>({pressed:false}));buttons[11].pressed=true;assert.equal(combatPadInput({buttons}).investigate,true);});
