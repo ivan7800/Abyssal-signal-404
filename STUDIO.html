@@ -1,5 +1,5 @@
 <!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SPECTRAL STUDIO 404</title><style>:root{color-scheme:dark;font:14px system-ui,sans-serif;background:#0b0e16;color:#e4e9f1;--panel:#131925;--line:#293547;--accent:#70e1d3}*{box-sizing:border-box}body{margin:0}header,footer{padding:18px 24px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}h1{font-size:25px;margin:3px 0;letter-spacing:2px}h1 b{color:var(--accent)}sup{font-size:11px;color:#8f9dad}h2{font-size:15px;margin:8px 0 15px}small,.muted{color:#a1adbe;font-size:12px;line-height:1.55}main{display:grid;grid-template-columns:245px minmax(0,1fr) 275px;gap:12px;padding:12px}aside,.workspace{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;min-width:0}label{display:grid;gap:5px;margin:9px 0;color:#aab8ca;font-size:12px}input,select,textarea,button,a{font:inherit}input,select,textarea{width:100%;min-width:0;background:#0b111c;color:#eff4ff;border:1px solid #344256;border-radius:6px;padding:8px}input[type=checkbox]{width:auto}input[type=color]{height:38px;padding:3px}input[type=range]{accent-color:var(--accent)}textarea{min-height:75px;resize:vertical}button,a{cursor:pointer;padding:9px 12px;border:1px solid #38465c;border-radius:7px;background:#1d293a;color:#e5edf8;text-decoration:none}button:hover,a:hover{border-color:var(--accent)}button:disabled{opacity:.35;cursor:not-allowed}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:2px}.primary,button.active{background:#1b4d50;border-color:#4ac3b9;color:#b8fff5}form>button{width:100%;margin-top:5px}.pair,.toolbar,.transport,nav{display:flex;gap:7px;flex-wrap:wrap;align-items:center}.pair>*{flex:1}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px}.preview-head h2{margin:5px 0 12px}#backend{font:11px monospace;color:var(--accent)}.viewport{position:relative;background:#05070d;border:1px solid #38465c;border-radius:8px;overflow:hidden;height:clamp(240px,36vw,460px)}#view{display:block;width:100%;height:100%}#overlay{position:absolute;top:10px;left:10px;right:10px;pointer-events:none;white-space:pre-line;font:12px/1.5 monospace;color:#f1fff8;text-shadow:0 1px 5px #000;background:#05080c99;padding:6px;border-radius:5px}.transport{margin-top:12px}.transport label{display:flex;align-items:center;margin:0}.timeline{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}#map{display:block;width:100%;height:140px;border-radius:6px;cursor:crosshair;background:#090e18}#status{padding:10px;border-left:3px solid var(--accent);background:#101721;overflow-wrap:anywhere}#status.error{border-color:#f17676;color:#ffb4b4}#counts{font:12px/1.7 monospace;color:#9eb1c5}hr{border:0;border-top:1px solid var(--line);margin:18px 0}.touch{display:flex;gap:6px;margin-top:8px}.touch button{flex:1;touch-action:none}footer{color:#8f9dad;font-size:12px}@media(max-width:1050px){main{grid-template-columns:220px minmax(0,1fr)}main>aside:last-child{grid-column:1/-1}}@media(max-width:650px){main{display:flex;flex-direction:column}header{align-items:flex-start;flex-direction:column}.workspace{order:-1}h1{font-size:20px}}
-</style></head><body><header><div><small>404 / CREATION TOOLS</small><h1>SPECTRAL <b>STUDIO</b> <sup>1.0 RC2</sup></h1></div><div class="toolbar"><a href="JUGAR.html">Campaña ↗</a><button id="export">Exportar JSON</button><button id="import">Importar JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div></header><main><aside><h2>Proyecto</h2><label>Plantilla<select id="preset"><option value="0">La señal</option><option value="1">El corredor</option><option value="2">La carne matemática</option></select></label><button id="load">Cargar plantilla</button><form id="project"><label>Nombre<input name="name" required maxlength="80"></label><label>Subtítulo<input name="subtitle" required maxlength="120"></label><label>Longitud<input name="length" type="number" min="400" max="6000" required></label><label>Entidad<select name="bossType"><option value="0">Receptor</option><option value="1">Testigo</option><option value="2">Boca</option></select></label><label>Nombre del jefe<input name="boss" required maxlength="80"></label><label>Vida del jefe<input name="hp" type="number" min="4" max="120" required></label><label>Material<select name="palette"><option value="0">Acero</option><option value="1">Obsidiana</option><option value="2">Carne</option></select></label><div class="pair"><label>Niebla<input name="fog" type="color"></label><label>Luz<input name="accent" type="color"></label></div><button>Aplicar proyecto</button></form><hr><h2>Generación procedural</h2><form id="generate"><label>Semilla<input name="seed" type="number" min="0" max="4294967295" value="404" required></label><label>Separación<input name="spacing" type="number" min="65" max="180" value="100" required></label><button>Regenerar objetos</button></form><p class="muted">Sustituye los objetos, conserva zonas, jefe y anomalías.</p></aside><section class="workspace"><div class="preview-head"><div><small>VIEWPORT / MOTOR REAL</small><h2 id="levelName">Vista 3D</h2></div><span id="backend">Inicializando</span></div><div class="viewport"><canvas id="view" aria-label="Vista tridimensional del nivel"></canvas><div id="overlay" aria-live="polite"></div></div><div class="transport"><button id="play" class="primary">▶ Probar nivel</button><button id="stop" disabled>■ Detener</button><button id="bossPreview">Ver jefe</button><label>Dificultad<select id="difficulty"><option value="relaxed">Exploración</option><option value="balanced">Incursión</option><option value="classic">Pesadilla</option></select></label><label><input id="sound" type="checkbox" checked> Audio</label></div><div class="touch"><button data-key="a">◀</button><button data-key="d">▶</button><button data-key="w">Salto</button><button data-key=" ">Fuego</button></div><p class="muted">A/D o flechas · Espacio: disparar · W: saltar · Esc: detener. La prueba no cambia el progreso de campaña.</p><div class="timeline"><div class="preview-head"><h2>Mapa longitudinal</h2><span id="cursorLabel"></span></div><canvas id="map" width="900" height="180" aria-label="Mapa del nivel"></canvas><label>Posición de cámara<input id="scrub" type="range" min="0" max="1000" value="0"></label><small>Azul: puertas · rojo: enemigos · dorado: otros objetos. Pulsa el mapa para mover la cámara.</small></div><p id="status" role="status">Listo.</p><div class="toolbar"><button id="undo">Deshacer</button><button id="redo">Rehacer</button><button id="saveLocal">Guardar borrador</button><button id="restoreLocal">Recuperar borrador</button></div></section><aside><h2>Inspector</h2><nav id="tabs"><button data-tab="zones" class="active">Zonas</button><button data-tab="objects">Objetos</button><button data-tab="anomalies">Ecos</button><button data-tab="messages">Radio</button></nav><label>Elemento<select id="items" size="7"></select></label><div class="toolbar"><button id="add">+ Añadir</button><button id="remove">Eliminar</button></div><form id="edit"></form><p class="muted">Aplica los cambios antes de exportar. Los cambios inválidos no alteran el nivel.</p><div id="counts"></div></aside></main><footer>SPECTRAL ENGINE 404 / Editor de niveles sobre raíles · v1.0.0-rc.2</footer><script type="module">
+</style></head><body><header><div><small>404 / CREATION TOOLS</small><h1>SPECTRAL <b>STUDIO</b> <sup>1.0 RC3</sup></h1></div><div class="toolbar"><a href="JUGAR.html">Campaña ↗</a><button id="export">Exportar JSON</button><button id="import">Importar JSON</button><input id="file" type="file" accept=".json,application/json" hidden></div></header><main><aside><h2>Proyecto</h2><label>Plantilla<select id="preset"><option value="0">La señal</option><option value="1">El corredor</option><option value="2">La carne matemática</option></select></label><button id="load">Cargar plantilla</button><form id="project"><label>Nombre<input name="name" required maxlength="80"></label><label>Subtítulo<input name="subtitle" required maxlength="120"></label><label>Longitud<input name="length" type="number" min="400" max="6000" required></label><label>Entidad<select name="bossType"><option value="0">Receptor</option><option value="1">Testigo</option><option value="2">Boca</option></select></label><label>Nombre del jefe<input name="boss" required maxlength="80"></label><label>Vida del jefe<input name="hp" type="number" min="4" max="120" required></label><label>Material<select name="palette"><option value="0">Acero</option><option value="1">Obsidiana</option><option value="2">Carne</option></select></label><div class="pair"><label>Niebla<input name="fog" type="color"></label><label>Luz<input name="accent" type="color"></label></div><button>Aplicar proyecto</button></form><hr><h2>Generación procedural</h2><form id="generate"><label>Semilla<input name="seed" type="number" min="0" max="4294967295" value="404" required></label><label>Separación<input name="spacing" type="number" min="65" max="180" value="100" required></label><button>Regenerar objetos</button></form><p class="muted">Sustituye los objetos, conserva zonas, jefe y anomalías.</p></aside><section class="workspace"><div class="preview-head"><div><small>VIEWPORT / MOTOR REAL</small><h2 id="levelName">Vista 3D</h2></div><span id="backend">Inicializando</span></div><div class="viewport"><canvas id="view" aria-label="Vista tridimensional del nivel"></canvas><div id="overlay" aria-live="polite"></div></div><div class="transport"><button id="play" class="primary">▶ Probar nivel</button><button id="stop" disabled>■ Detener</button><button id="bossPreview">Ver jefe</button><label>Dificultad<select id="difficulty"><option value="relaxed">Exploración</option><option value="balanced">Incursión</option><option value="classic">Pesadilla</option></select></label><label><input id="sound" type="checkbox" checked> Audio</label></div><div class="touch"><button data-key="a">◀</button><button data-key="d">▶</button><button data-key="w">Salto</button><button data-key=" ">Fuego</button></div><p class="muted">A/D o flechas · Espacio: disparar · W: saltar · Esc: detener. La prueba no cambia el progreso de campaña.</p><div class="timeline"><div class="preview-head"><h2>Mapa longitudinal</h2><span id="cursorLabel"></span></div><canvas id="map" width="900" height="180" aria-label="Mapa del nivel"></canvas><label>Posición de cámara<input id="scrub" type="range" min="0" max="1000" value="0"></label><small>Azul: puertas · rojo: enemigos · dorado: otros objetos. Pulsa el mapa para mover la cámara.</small></div><p id="status" role="status">Listo.</p><div class="toolbar"><button id="undo">Deshacer</button><button id="redo">Rehacer</button><button id="saveLocal">Guardar borrador</button><button id="restoreLocal">Recuperar borrador</button></div></section><aside><h2>Inspector</h2><nav id="tabs"><button data-tab="zones" class="active">Zonas</button><button data-tab="objects">Objetos</button><button data-tab="anomalies">Ecos</button><button data-tab="messages">Radio</button></nav><label>Elemento<select id="items" size="7"></select></label><div class="toolbar"><button id="add">+ Añadir</button><button id="remove">Eliminar</button></div><form id="edit"></form><p class="muted">Aplica los cambios antes de exportar. Los cambios inválidos no alteran el nivel.</p><div id="counts"></div></aside></main><footer>SPECTRAL ENGINE 404 / Editor de niveles sobre raíles · v1.0.0-rc.3</footer><script type="module">
 const GRAPHICS = Object.freeze({low:.75,balanced:1,high:1.6});
 function graphicsScale(preset='balanced',dpr=1,software=false){
   const limit=Object.hasOwn(GRAPHICS,preset)?GRAPHICS[preset]:GRAPHICS.balanced;
@@ -639,6 +639,112 @@ class AbyssGame extends RailGame{
  activate(kind){if(kind==='pulse'&&this.boss)return;super.activate(kind);}
 }
 
+const tacticalCards=[
+ ['assault','Asalto','Destruye tres núcleos hostiles',3,'kill'],
+ ['escape','Huida','Cruza cuatro umbrales para romper la persecución',4,'gate'],
+ ['rescue','Rescate','Recoge tres cápsulas de supervivientes',3,'pickup'],
+ ['stealth','Infiltración','Cruza tres sensores sin disparar ni recibir daño',3,'gate'],
+ ['research','Investigación','Escanea cuatro anomalías y conserva 40% de cordura',4,'gate'],
+ ['escort','Escolta','Mantén la formación en cuatro balizas (mínimo tres)',3,'gate'],
+ ['deadline','Contrarreloj','Cruza dos balizas y alcanza la salida antes del colapso',2,'gate'],
+ ['sabotage','Sabotaje','Destruye cuatro reactores protegidos',4,'kill'],
+ ['pursuit','Persecución','Intercepta dos entidades móviles antes de que escapen',2,'kill'],
+ ['ambush','Emboscada','Destruye cinco atacantes y recibe como máximo tres impactos',5,'kill'],
+ ['relic','Recolección','Recupera cuatro reliquias de energía',4,'pickup'],
+ ['leviathan','Leviatán','Cruza tres umbrales internos y destruye el guardián',3,'gate']
+];
+const TACTICAL_MISSIONS=Object.freeze(tacticalCards.map(([id,title,brief,required,kind],i)=>{
+ const base=DESCENT_MISSIONS[(i%10)*3+(id==='leviathan'?2:0)];
+ const count=id==='escort'?4:required,length=1100+(id==='leviathan'?400:0),objects=[];
+ const add=(kind,x,z,role)=>objects.push({kind,x,z,phase:0,...(role?{tacticalRole:role}:{})});
+ const lanes=[0,-3,3,0,-3];
+ for(let j=0;j<count;j++){
+  const z=155+j*160,x=lanes[j];
+  if(kind==='kill')add(id==='pursuit'?'comet':id==='ambush'?'orb':'anchor',x,z,'primary');
+  else if(kind==='pickup')add('repair',x,z,'primary');
+  else add('gate',x,z,'primary');
+  if(['sabotage','ambush'].includes(id))add('orb',x===0?5:-x,z+48);
+  if(['stealth','escape','escort','deadline'].includes(id))add('rock',j%2===0?9:-9,z+55);
+ }
+ add('gate',0,80,'secondary');add('gate',0,length-(id==='leviathan'?240:125),'secondary');
+ if(id==='deadline'){for(const z of [290,610,820])add('boost',0,z);}
+ if(id==='research')add('shield',0,880);
+ const tactical=Object.freeze({id,title,brief,required,kind,count});
+ return Object.freeze({...base,name:'TACTICAL '+String(i+1).padStart(2,'0')+' · '+title,subtitle:brief,length,bossEncounter:id==='leviathan',zones:[{name:title,start:0,style:base.zones[0].style,k:0,amp:0,hue:base.zones[0].hue,ring:false}],objects:objects.sort((a,b)=>a.z-b.z),messages:['MARA: '+brief,'VEGA: comprueba las balizas y el objetivo del HUD.','ADA: aproximación al punto de extracción.'],anomalies:[],tactical});
+}));
+const rankValue={C:1,B:2,A:3,S:4};
+function tacticalNormalize(raw){
+ const out={};
+ for(const d of ['relaxed','balanced','classic']){
+  const rows=raw?.[d];out[d]=TACTICAL_MISSIONS.map((_,i)=>{
+   const r=rows?.[i];return r&&Object.hasOwn(rankValue,r.rank)&&Number.isSafeInteger(r.score)&&r.score>=0?{rank:r.rank,score:Math.min(1e9,r.score)}:null;
+  });
+ }
+ return out;
+}
+function tacticalRecord(raw,difficulty,index,result){
+ const out=tacticalNormalize(raw);
+ if(!Object.hasOwn(out,difficulty)||!Number.isInteger(index)||index<0||index>=TACTICAL_MISSIONS.length||!result||!Object.hasOwn(rankValue,result.rank)||!Number.isSafeInteger(result.score)||result.score<0)return out;
+ const prev=out[difficulty][index],next={rank:result.rank,score:Math.min(1e9,result.score)};
+ if(!prev||rankValue[next.rank]>rankValue[prev.rank]||next.rank===prev.rank&&next.score>prev.score)out[difficulty][index]=next;
+ return out;
+}
+class TacticalGame extends AbyssGame{
+ constructor(index,difficulty,loadout){
+  const m=TACTICAL_MISSIONS[index];if(!m)throw new RangeError('Contrato inválido');
+  super(index,difficulty,m,loadout);
+  this.contract=m.tactical;this.contractTargets=this.objects.filter(o=>o.tacticalRole);
+  this.completedTargets=new Set();this.hits=0;this.escortHull=3;this.pressure=0;this.detected=false;this.contractFailure='';this.contractResult=null;
+  this.deadline=m.length/this.difficulty.base*1.03;
+  if(this.contract.id==='stealth')this.difficulty.autofire=false;
+ }
+ mark(o){if(o&&o.tacticalRole)this.completedTargets.add(o.id);}
+ get primary(){return this.contractTargets?.filter(o=>o.tacticalRole==='primary'&&this.completedTargets.has(o.id)).length??0;}
+ get secondary(){return this.contractTargets?.filter(o=>o.tacticalRole==='secondary'&&this.completedTargets.has(o.id)).length??0;}
+ emit(kind,x=this.x,z=this.z){
+  super.emit(kind,x,z);
+  if(!this.contract)return;
+  if(kind==='gate')this.mark(this.contractTargets.find(o=>o.kind==='gate'&&o.z===z));
+  if(kind==='hit'){this.hits++;if(this.contract.id==='stealth')this.detected=true;}
+  if(kind==='fire'&&this.contract.id==='stealth')this.detected=true;
+ }
+ damageEnemy(o,pose,damage=1){super.damageEnemy(o,pose,damage);if(this.contract&&o.done&&o.hp===0)this.mark(o);}
+ activate(kind){super.activate(kind);if(this.contract&&kind==='repair')this.mark(this.contractTargets.find(o=>o.kind===kind&&o.done&&o.z<=this.z&&this.z-o.z<10&&!this.completedTargets.has(o.id)));}
+ fail(reason){this.contractFailure=reason;this.status='lost';this.events=this.events.filter(e=>e!=='win');}
+ get objective(){
+  if(!this.contract)return super.objective;
+  if(this.contractFailure)return this.contractFailure;
+  const c=this.contract,extra=c.id==='deadline'?' · '+Math.max(0,this.deadline-this.time).toFixed(1)+' s':c.id==='escort'?' · Escolta '+this.escortHull+'/3':c.id==='escape'?' · Amenaza '+this.pressure+'/3':c.id==='stealth'?' · SILENCIO':c.id==='ambush'?' · Impactos '+this.hits+'/3':'';
+  return c.title.toUpperCase()+' · '+this.primary+'/'+c.required+extra+(this.boss?' · núcleo del guardián':'');
+ }
+ get guidance(){
+  if(!this.contract||this.boss)return '';
+  const o=this.contractTargets.find(o=>!o.done&&o.z>this.z);
+  if(!o)return 'EXTRACCIÓN →';
+  const x=o.tacticalRole==='primary'&&this.contract.kind==='kill'?enemyPose(o,this.z,this.zones).x:o.x,d=lateralDelta(x,this.x,this.z,this.zones);
+  return (d<-1?'←':d>1?'→':'◆')+' '+Math.round(Math.max(0,o.z-this.z))+' m · '+(o.tacticalRole==='secondary'?'BONUS · CRUZA':this.contract.kind==='kill'?'DISPARA':this.contract.kind==='pickup'?'RECOGE':'CRUZA');
+ }
+ step(dt,input={}){
+  if(this.status!=='playing')return;
+  const prev=this.z;super.step(dt,input);const c=this.contract;
+  if(this.status==='lost')return;
+  for(const o of this.contractTargets){
+   if(o.tacticalRole!=='primary'||o.z<=prev||o.z>this.z||this.completedTargets.has(o.id))continue;
+   if(c.id==='escort')this.escortHull--;
+   if(c.id==='escape'){this.pressure++;if(this.pressure>=3){this.fail('La entidad ha alcanzado la nave.');return;}}
+  }
+  if(this.detected){this.fail('Infiltración fallida: detectado.');return;}
+  if(c.id==='escort'&&this.escortHull<=0){this.fail('Escolta perdida.');return;}
+  if(c.id==='deadline'&&this.time>this.deadline){this.fail('El túnel ha colapsado.');return;}
+  if(c.id==='ambush'&&this.hits>3){this.fail('Demasiados impactos.');return;}
+  if(this.status!=='won')return;
+  if(this.primary<c.required||(c.id==='research'&&this.sanity<40)){this.fail('Extracción sin completar el objetivo.');return;}
+  const rank=this.hits===0&&this.secondary===2?'S':this.hits<=1&&this.secondary>=1?'A':this.hits<=2?'B':'C';
+  const bonus=({S:3000,A:2000,B:1000,C:500})[rank];this.score+=bonus;
+  this.contractResult={rank,score:this.score,bonus,primary:this.primary,secondary:this.secondary};
+ }
+}
+
 // Original procedural score, authored motifs in semitones. No external audio assets.
 const symphonyRows=[
  ['lazaro','Estación bajo el agua',68,35,'industrial',[0,1,6,0],[0,7,0,1],[12,13,19,18]],
@@ -817,7 +923,7 @@ function survivalMission(wave){const index=SURVIVAL_ROUTES[wave];if(index===unde
 function survivalNormalize(raw){const r={};for(const id of ['relaxed','balanced','classic']){const p=raw?.[id];r[id]={waves:Number.isInteger(p?.waves)?Math.max(0,Math.min(10,p.waves)):0,score:Number.isSafeInteger(p?.score)?Math.max(0,Math.min(1e9,p.score)):0};}return r;}
 function survivalRecord(raw,difficulty,waves,score){const r=survivalNormalize(raw);if(!Object.hasOwn(r,difficulty)||!Number.isInteger(waves)||waves<0||waves>10||!Number.isSafeInteger(score)||score<0)return r;const p=r[difficulty];if(waves>p.waves||waves===p.waves&&score>p.score)r[difficulty]={waves,score:Math.min(1e9,score)};return r;}
 function survivalAdvance(run,g){if(g.status!=='won'&&g.status!=='lost')return run;return {...run,wave:run.wave+Number(g.status==='won'),score:Math.min(1e9,run.score+g.score),shields:Math.min(5,g.shields),sanity:Math.max(0,Math.min(100,g.sanity)),ended:g.status==='lost'||run.wave===9};}
-function polishNormalize(raw){const r=raw&&typeof raw==='object'?raw:{};const records=transmissionNormalize(r.records);return {unlocked:Math.max(Math.min(2,records.length),Number.isInteger(r.unlocked)?Math.max(0,Math.min(2,r.unlocked)):0),best:Number.isSafeInteger(r.best)?Math.max(0,Math.min(1e9,r.best)):0,records,descent:descentNormalize(r.descent),hangar:hangarNormalize(r.hangar,descentNormalize(r.descent).scores.length),training:r.training===true,survival:survivalNormalize(r.survival)};}
+function polishNormalize(raw){const r=raw&&typeof raw==='object'?raw:{};const records=transmissionNormalize(r.records);return {unlocked:Math.max(Math.min(2,records.length),Number.isInteger(r.unlocked)?Math.max(0,Math.min(2,r.unlocked)):0),best:Number.isSafeInteger(r.best)?Math.max(0,Math.min(1e9,r.best)):0,records,descent:descentNormalize(r.descent),hangar:hangarNormalize(r.hangar,descentNormalize(r.descent).scores.length),tactical:tacticalNormalize(r.tactical),training:r.training===true,survival:survivalNormalize(r.survival)};}
 function polishImport(text){if(typeof text!=='string'||text.length>250000)throw new Error('Archivo demasiado grande');const raw=JSON.parse(text);if(raw?.format!=='abyssal-signal-save'||raw.version!==1||!raw.progress||typeof raw.progress!=='object'||Array.isArray(raw.progress))throw new Error('Formato de guardado no reconocido');return polishNormalize(raw.progress);}
 function polishExport(save){return JSON.stringify({format:'abyssal-signal-save',version:1,progress:polishNormalize(save)},null,2);}
 

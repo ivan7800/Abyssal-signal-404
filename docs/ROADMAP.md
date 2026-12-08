@@ -20,3 +20,6 @@
 - RC7 CHRONICLES: narrativa ampliada.
 - RC8 CINEMATIC: efectos, interfaz y audio.
 - GOLD: aceptación humana y técnica.
+
+- RC3 TACTICAL — doce contratos independientes, objetivos comprobados por simulación, rangos y récords.
+- RC4 ABOMINATION — guardianes independientes y puntos débiles.

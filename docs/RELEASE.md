@@ -24,3 +24,6 @@ El ZIP Hypersignal original no incluye LICENSE. Antes de subir incluso a un repo
 - [ ] Autorización de redistribución, licencia y aceptación del propietario.
 
 No se puede inferir la duración real de la campaña ni calidad comercial de las simulaciones.
+
+## RC3 TACTICAL — aceptación adicional
+Completar los doce contratos, comprobar rangos y objetivos secundarios, fallar voluntariamente infiltración, escolta y contrarreloj, verificar que los récords sobreviven a exportación/importación y que los fragmentos/desbloqueos de DESCENT no cambian. Confirmar legibilidad del HUD con teclado, mando y táctil. La autorización de redistribución sigue siendo requisito independiente.
